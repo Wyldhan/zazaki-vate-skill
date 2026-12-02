@@ -1,6 +1,7 @@
 ---
 name: zazaki-kirmancki-vate
-description: Kirmanckî (Zazakî) proofreading, orthography/grammar checking, and Turkish/English-to-Zazaki translation rules based on the Vate standard.
+version: "1.0.0"
+description: Kirmanckî (Zazakî) proofreading, orthography/grammar checking, and Turkish/English-to-Zazaki translation rules based on the Vate standard (Version 1).
 ---
 
 # Kirmanckî (Zazakî) Vate Standard: Proofreading & Translation Skill
