@@ -90,4 +90,4 @@ Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, ya
 - Dilek kipinde `-î` geçerli (`bikerî`, `bivînî`); emir kipinde `-î` yok. `-îme` kalır. Kural ek içindir; kök sözlükteki gibidir.
 - `mekerdêne`: potansiyel olumsuz, `me-` öneki şapkasız.
 
-Ayrıntılı karar günlüğü ve kaynak dosya değişiklikleri proje deposundaki `CHANGELOG.md` içinde tutulur.
+Ayrıntılı karar günlüğü bu depoda yer almaz; sürüm geçmişi için `README.md` dosyasındaki Version history bölümüne bakın.
