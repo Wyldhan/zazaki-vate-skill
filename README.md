@@ -25,4 +25,4 @@ Copy `SKILL.md` into your project's skills directory (e.g., `.agent/skills/`, `.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](LICENSE). The dictionary and affix data are derived from KurdishHunspell (CC BY-SA 4.0).
