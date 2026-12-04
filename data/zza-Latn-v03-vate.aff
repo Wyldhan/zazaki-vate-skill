@@ -1,0 +1,1357 @@
+# =======================================================================================
+# PROFILE: zza-Latn-v03-vate (Vate standard). Derived from zza-Latn-v03 by
+# tools/build_vate_aff.py; every dropped rule is listed in data/aff_changelog.tsv.
+# =======================================================================================
+# =======================================================================================
+#                    Spell detection and correction for Zazaki
+#                          	List of affixes
+#                             Version 0.3 (inclusive: Vate standard + dialects, 2026-09-16; derived from 0.2-extended)
+# =======================================================================================
+#                             <https://github.com/sinaahmadi/KurdishHunspell>
+# =======================================================================================
+# Copyright 2025 Veysel YILDIZHAN & Sina Ahmadi
+# This work is licensed under a Creative Commons Attribution-ShareAlike 4.0 International License.
+# =======================================================================================
+# Flags (shared with the Kurmanji and Sorani Hunspell of the same project where possible):
+#	M: masculine noun          F: feminine noun           A: adjective              R: adverb / uninflected
+#	V: present stem            I: past stem (intransitive) T: past stem (transitive) S: subjunctive/imperative stem (zza only)
+#	X: infinitive (-ene) & verbal noun (-iş) prefixes     W: irregular forms (copula, "bê" come.IMP ...)
+#	Z: proper name             K: plural proper name (zza only)                    B: pronoun
+#	P: adposition              C: conjunction             E: numeral                G: particle (ezafe)
+#	H: punctuation             J: digit (COMPOUNDFLAG, as in kmr/ckb)               !: NOSUGGEST (non-standard variant)
+#	N (generic noun) and D (interjection) are reserved by the project but not used in the zza lexicon.
+#########################################################################################
+# =======================================================================================
+# zza-Latn v0.3 — READ ME FIRST
+# ---------------------------------------------------------------------------------------
+# Profiles:  zza-Latn-v03       inclusive (Vate standard + dialectal affixes)
+#            zza-Latn-v03-vate  Vate-standard (affixes whose readings are only dialectal removed)
+# Both share the same .dic. Built from zza-Latn-v02-genis; every change is listed in
+# zza-Latn-v03_changelog.tsv with its reason and the evidence (VAC yield / false-accept counts).
+#
+# DICTIONARY (.dic) FIELDS — same conventions as kmr-Latn.dic / ckb-Arab.dic (KLPT-compatible)
+#   po:  UD-based tags: noun_masc | noun_fem | noun_fem_masc | adj | adv | propn | pron | adp | num |
+#        punct | part | sconj | cconj | cconj_adv | verb | x (KT40 entry without a POS label)
+#   is:  verbs: {infinitive1 (-ene) | infinitive2 (-iş) | past_stem | present_stem | subjunctive_stem}
+#        [_transitive_active | _intransitive_active]; W forms: present_copula_1sg ...;
+#        adj: feminine; propn: plural
+#   lem: lemma (infinitive)     al: standard form a non-standard variant refers to (KT40 "b.")
+#   Provenance, gender/transitivity details and notes are kept outside the .dic in
+#   zza-Latn-v03_lexicon_provenance.tsv (sources: v0.1.1, KT40, TK40, rules, VAC-induced, v0.3-paradigm).
+# FLAG ! = NOSUGGEST: the word is accepted but never offered as a suggestion (non-standard variant).
+#
+# AFFIX (.aff) MORPHOLOGICAL FIELDS
+#   is:-x(F1|F2) inflectional suffix   ds:-x(F) derivational suffix
+#   ip:x-(F)     inflectional prefix   dp:x-(F) preverb / derivational prefix / LVC nominal
+#   mp:x(F)      morphophonology (GLIDE, EPENTHESIS, stem-final deletion, contraction, ELISION)
+#   nt: note     src:v0.2 rule added in v0.2
+#   All functions a morph can have are listed (Vate reading first; "dial" = dialectal).
+#   Glosses follow the Leipzig Glossing Rules: DIR OBL VOC EZ(.OBL/.ATTR) LNK INDF DIM COP LOC ABL
+#   ABSTR NISBA ADJZ ADVZ ORD COMPAR SUPERL PRIV POSS AGT OCC ORIG LANG TREE | PRS SBJV IMP PROH NEG
+#   PST PRF PLPF PRF.SBJV PST.IPFV IRR PTCP INF VN PASS SBJV.STEM PV LVC | 1SG 2SG 3SG.M 3SG.F 1PL 2PL 3PL
+#   Past transitive endings agree with the absolutive object (split ergativity).
+# Sources: Baran (2021) Zazakî Reference Book; Gündüz (2013) Kırmancca/Zazaca Dil Dersleri; Vate (2023)
+#   Rastnuştişê Kirmanckî; Paul (2009) Zazaki; Werner (2012) Southern Zazaki sketch; Todd (2008);
+#   Malmîsanij (2015); Kırkan (2021); corpus evidence: VAC 0.1.0.
+# =======================================================================================
+# v0.3.1 (2026-11-19, VAC): SFX S +5 present forms on the subjunctive stem (-eno/-ena/-enî, -êno/-êna; e.g. ewnîyêno, vijyêno),
+#   evidence: 137+ token types in VAC 2.5. .dic: Kom-40 (Vate) entries, -iş verbal nouns as noun_masc; see zza-Latn-v03_kom40_degisiklik.tsv.
+SET UTF-8
+LANG zza
+FLAG char
+# COMPLEXPREFIXES removed in v0.3: no continuation classes are used; with it Hunspell reversed suffix
+# morphological fields and accepted ~15 spurious prefix+stem strings (ran, demeno, abin ...).
+TRY eanîrêyioktdmbsşlwzxvûuhgpcqçjfHDMKENBASÇWVRXPŞTGLÎZCQÊYFIOÛUJ
+KEY qwertyuiopûş|asdfghjklêîç|zxcvbnm|iî|uû|eê|sş|cç
+WORDCHARS -'0123456789
+ICONV 3
+ICONV ’ '
+ICONV ‘ '
+ICONV ʼ '
+IGNORE ­​‌‍‎‏
+# Compound rule for digits (same as kmr/ckb)
+COMPOUNDFLAG J
+COMPOUNDMIN 1
+COMPOUNDWORDMAX 10
+BREAK 5
+BREAK -
+BREAK ^-
+BREAK -$
+BREAK –
+BREAK —
+NOSUGGEST !
+MAXNGRAMSUGS 6
+REP 109
+REP ch ç
+REP sh ş
+REP ı i
+REP İ Î
+REP ğ g
+REP ö o
+REP ü u
+REP â a
+REP ô o
+REP é ê
+REP i î
+REP î i
+REP u û
+REP û u
+REP e ê
+REP ê e
+REP s ş
+REP ş s
+REP c ç
+REP ç c
+REP iy îy
+REP îy iy
+REP iye îye
+REP iya îya
+REP yi yî
+REP ene êne
+REP ey ê
+REP x h
+REP h x
+REP q k
+REP k q
+REP w v
+REP v w
+REP ı î
+REP uw û
+REP ^vê$ ve
+REP ^hina$ hîna
+REP ^yêno$ yeno
+REP ^wes$ weş
+REP ^dêw$ dew
+REP ^vir$ vîr
+REP ^diyarbekir$ dîyarbekir
+REP ^zazaki$ zazakî
+REP ^miyanê$ mîyanê
+REP ^semêd$ semed
+REP ^pêyser$ peyser
+REP ^yêna$ yena
+REP ^avêr$ aver
+REP ^sas$ şaş
+REP ^nezdî$ nêzdî
+REP ^mecbûr$ mecbur
+REP ^peyen$ peyên
+REP ^hêt$ het
+REP ^dêrd$ derd
+REP ^emîr$ emir
+REP ^mûrad$ murad
+REP ^dêst$ dest
+REP ^sewbina$ sewbîna
+REP ^xebêr$ xeber
+REP ^têyna$ teyna
+REP ^niyadano$ nîyadano
+REP ^rêyna$ reyna
+REP ^hirê$ hîrê
+REP ^tirkiya$ tirkîya
+REP ^biyayîş$ bîyayîş
+REP ^lêyro$ leyro
+REP ^şiyayîş$ şîyayîş
+REP ^têslîm$ teslîm
+REP ^nêwes$ nêweş
+REP ^sêrr$ serr
+REP ^hêywax$ heywax
+REP ^peyene$ peyêne
+REP ^herûnda$ herunda
+REP ^bikime$ bikîme
+REP ^vakûrê$ vakurê
+REP ^peyenî$ peyênî
+REP ^mûhîm$ muhîm
+REP ^cîniya$ cinîya
+REP ^vin$ vîn
+REP ^qedêr$ qeder
+REP ^peyeni$ peyênî
+REP ^dûnya$ dunya
+REP ^zergun$ zergûn
+REP ^pising$ pisîng
+REP ^hergu$ hergû
+REP ^xatîr$ xatir
+REP ^labele$ labelê
+REP ^êz$ ez
+REP ^liya$ lîya
+REP ^aliyê$ alîyê
+REP ^xeyle$ xeylê
+REP ^xex$ xêx
+REP ^tenena$ tenêna
+REP ^hîrîs$ hîris
+REP ^mezêl$ mezel
+REP ^kûtik$ kutik
+REP ^bûro$ buro
+REP ^wayir$ wayîr
+REP ^dişmên$ dişmen
+REP ^çewrês$ çewres
+REP ^saîr$ şaîr
+REP ^otobûse$ otobuse
+REP ^kirmancki$ kirmanckî
+REP ^dismen$ dişmen
+REP ^şiîr$ şîîr
+REP ^çarîne$ çarine
+REP ^wêş$ weş
+REP ^muzikê$ muzîkê
+REP ^axîr$ axir
+MAP 8
+MAP iîıÎİI
+MAP uûüÛÜU
+MAP eêéÊE
+MAP sşŞS
+MAP cçÇC
+MAP gğ
+MAP oö
+MAP aâ
+
+
+
+############### Morphological rules ######################################################
+############### Nouns, adjectives and adverbs ##########################################################
+
+SFX F Y 173
+SFX F e a e mp:-e(stem-final.e.deleted) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F e ê e mp:-e(stem-final.e.deleted) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F e êke e mp:-e(stem-final.e.deleted) is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX F e êka e mp:-e(stem-final.e.deleted) is:-êka(INDF.EZ.F.SG)
+SFX F e ade e mp:-e(stem-final.e.deleted) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F e î e mp:-e(stem-final.e.deleted) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F e anê e mp:-e(stem-final.e.deleted) is:-anê(EZ.OBL.PL)
+SFX F 0 e [^aeêiîouû] is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 a [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 êke [^aeêiîouû] is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX F 0 êka [^aeêiîouû] is:-êka(INDF.EZ.F.SG)
+SFX F 0 ade [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 î [^aeêiîouû] is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL)
+SFX F 0 ye [aêiîouû] mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 ya [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 yê [aêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 yêke [aêiîouû] mp:y(GLIDE) is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX F 0 yêka [aêiîouû] mp:y(GLIDE) is:-êka(INDF.EZ.F.SG)
+SFX F 0 yade [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 yî [aêiîouû] mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 yanê [aêiîouû] mp:y(GLIDE) is:-anê(EZ.OBL.PL)
+SFX F 0 ek [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk))
+SFX F 0 eke [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 ay [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 aya [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 eka [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 ekî [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 ekan [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-an(OBL.PL)
+SFX F 0 an [^aeêiîouû] is:-an(OBL.PL)
+SFX F 0 o [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX F 0 ekê [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 ayê [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 andê [^aeêiîouû] is:-an(OBL.PL) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 erda [^aeêiîouû] is:-er(OBL.F.SG(dial.South,-er)|TREE(-er)|COMPAR(=-êr)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ekêda [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 awa [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:w(GLIDE(w)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 ayan [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-an(OBL.PL)
+SFX F 0 ayke [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 ekanê [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-anê(EZ.OBL.PL)
+SFX F 0 ekêk [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-êk(INDF.SG.DIR)
+SFX F 0 ekêka [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-êka(INDF.EZ.F.SG)
+SFX F 0 ada [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ara [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-ra(ABL(=ra,postposition.clitic)|COM/LOC(=ra))
+SFX F 0 ayanê [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-anê(EZ.OBL.PL)
+SFX F 0 ekên [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced))
+SFX F 0 ekênê [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 eray [^aeêiîouû] is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) is:-ra(ABL(=ra,postposition.clitic)|COM/LOC(=ra)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 erday [^aeêiîouû] is:-er(OBL.F.SG(dial.South,-er)|TREE(-er)|COMPAR(=-êr)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 anî [^aeêiîouû] is:-anî(EZ.OBL.PL(dial)|OBL.PL+COP.2SG)
+SFX F 0 arda [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-r(UNKNOWN) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ayana [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-an(OBL.PL) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 ayênda [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ekda [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ekdê [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 ekere [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-er(OBL.F.SG(dial.South,-er)|TREE(-er)|COMPAR(=-êr)) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 ekêke [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX F 0 er [^aeêiîouû] is:-er(OBL.F.SG(dial.South,-er)|TREE(-er)|COMPAR(=-êr))
+SFX F 0 ayî [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 ayêk [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-êk(INDF.SG.DIR)
+SFX F 0 akan [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-an(OBL.PL)
+SFX F 0 ayanî [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-anî(EZ.OBL.PL(dial)|OBL.PL+COP.2SG)
+SFX F 0 ayêda [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ayêka [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-êka(INDF.EZ.F.SG)
+SFX F 0 ekîya [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX F 0 êyî [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 atîya [^aeêiîouû] ds:-atî(ABSTR(-atî)) mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 ayano [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-an(OBL.PL) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX F 0 aye [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 ayin [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South))
+SFX F 0 dî [^aeêiîouû] is:-dî(LNK.OBL(secondary.ezafe))
+SFX F 0 ekade [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 ekek [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) ds:-ek(DIM(-ek)|INDF(dial,=-êk))
+SFX F 0 ekna [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) ds:-na(ANOTHER(-na)|PRS+1SG/3SG.F(if.verbal))
+SFX F 0 ekêde [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 êda [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 êk [^aeêiîouû] is:-êk(INDF.SG.DIR)
+SFX F 0 êkê [^aeêiîouû] is:-êkê(INDF.EZ.M.SG|INDF.EZ.PL)
+SFX F 0 êkêda [^aeêiîouû] is:-êkê(INDF.EZ.M.SG|INDF.EZ.PL) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 êy [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 êyê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 îme [^aeêiîouû] is:-îme(COP.1PL(dial.North))
+SFX F 0 yan [aêiîouû] mp:y(GLIDE) is:-an(OBL.PL)
+SFX F 0 ke [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 da [aêiîouû] is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 ka [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 kî [aêiîouû] ds:-kî(LANG/MANNER(-kî)|INDF.OBL.M.SG(after.vowel))
+SFX F 0 yay [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 yeray [aêiîouû] mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) is:-ra(ABL(=ra,postposition.clitic)|COM/LOC(=ra)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 kê [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 yabi [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-bi(COP.PST.3SG.M)
+SFX F 0 yekî [aêiîouû] mp:y(GLIDE) ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 yerday [aêiîouû] mp:y(GLIDE) is:-er(OBL.F.SG(dial.South,-er)|TREE(-er)|COMPAR(=-êr)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 k [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel))
+SFX F 0 kade [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 kan [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-an(OBL.PL)
+SFX F 0 y [aêiîouû] mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX F 0 yayên [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced))
+SFX F 0 yayêne [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-êne(VOC.PL|ADJZ(-ên)+F)
+SFX F 0 yayênî [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 yayîşê [aêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) is:-yîşê(VN(-yîş)+EZ)
+SFX F 0 yek [aêiîouû] mp:y(GLIDE) ds:-ek(DIM(-ek)|INDF(dial,=-êk))
+SFX F 0 yera [aêiîouû] mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) is:-ra(ABL(=ra,postposition.clitic)|COM/LOC(=ra))
+SFX F 0 yo [aêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX F 0 yêna [aêiîouû] mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 yêne [aêiîouû] mp:y(GLIDE) is:-êne(VOC.PL|ADJZ(-ên)+F)
+SFX F 0 kêda [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 yanî [aêiîouû] mp:y(GLIDE) is:-anî(EZ.OBL.PL(dial)|OBL.PL+COP.2SG)
+SFX F 0 yêk [aêiîouû] mp:y(GLIDE) is:-êk(INDF.SG.DIR)
+SFX F 0 yeka [aêiîouû] mp:y(GLIDE) ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 kanê [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-anê(EZ.OBL.PL)
+SFX F 0 yin [aêiîouû] mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South))
+SFX F 0 kêka [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-êka(INDF.EZ.F.SG)
+SFX F 0 tî [aêiîouû] ds:-tî(ABSTR(-tî))
+SFX F 0 yêda [aêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe))
+SFX F 0 kêk [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-êk(INDF.SG.DIR)
+SFX F 0 kêke [aêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX F 0 tene [aêiîouû] is:-tene(LEX(tenê.only,unverified))
+SFX F 0 tîya [aêiîouû] ds:-tî(ABSTR(-tî)) mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 tîye [aêiîouû] ds:-tî(ABSTR(-tî)) mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX F 0 yandê [aêiîouû] mp:y(GLIDE) is:-an(OBL.PL) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX F 0 yekê [aêiîouû] mp:y(GLIDE) ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX F 0 yinan [aêiîouû] mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) is:-an(OBL.PL)
+SFX F 0 yinî [aêiîouû] mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX F 0 yîka [aêiîouû] mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX F 0 yîya [aêiîouû] mp:y(GLIDE) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX F 0 ya e mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX F 0 yî e mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) src:v0.2
+SFX F 0 yê e mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX F 0 yan e mp:y(GLIDE) is:-an(OBL.PL) src:v0.2
+SFX F 0 yanê e mp:y(GLIDE) is:-anê(EZ.OBL.PL) src:v0.2
+SFX F 0 yo e mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX F 0 ye e mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) src:v0.2
+SFX F e êk e mp:-e(stem-final.e.deleted) is:-êk(INDF.SG.DIR) src:v0.2
+SFX F e êkê e mp:-e(stem-final.e.deleted) is:-êkê(INDF.EZ.M.SG|INDF.EZ.PL) src:v0.2
+SFX F e êkî e mp:-e(stem-final.e.deleted) is:-êkî(INDF.OBL.M.SG) src:v0.2
+SFX F e êde e mp:-e(stem-final.e.deleted) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe)) src:v0.2
+SFX F e êda e mp:-e(stem-final.e.deleted) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe)) src:v0.2
+SFX F 0 dar [^aeêiîouû] ds:-dar(POSS(-dar,having)) src:v0.2
+SFX F 0 kar [^aeêiîouû] ds:-kar(AGT(-kar)) src:v0.2
+SFX F 0 ker [^aeêiîouû] ds:-ker(AGT(-ker,doer)) src:v0.2
+SFX F 0 çî [^aeêiîouû] ds:-çî(OCC(-çî,occupation)) src:v0.2
+SFX F 0 wan [^aeêiîouû] ds:-wan(KEEPER(-wan)) src:v0.2
+SFX F 0 bar [^aeêiîouû] ds:-bar(AGT/ADJZ(-bar)) src:v0.2
+SFX F 0 ij [^aeêiîouû] ds:-ij(ORIG(-ij,from.place)) src:v0.2
+SFX F 0 ên [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) src:v0.2
+SFX F 0 êne [^aeêiîouû] is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX F 0 ine [^aeêiîouû] ds:-ine(ADJZ(-in)+F|ORD+F) src:v0.2
+SFX F 0 in [^aeêiîouû] ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) src:v0.2
+SFX F 0 kî [^aeêiîouû] ds:-kî(LANG/MANNER(-kî)|INDF.OBL.M.SG(after.vowel)) src:v0.2
+SFX F 0 ane [^aeêiîouû] ds:-ane(ADVZ/ADJZ(-ane,manner)) src:v0.2
+SFX F 0 îye [^aeêiîouû] ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F) src:v0.2
+SFX F 0 ykar [aeêiîouû] mp:y(GLIDE) ds:-kar(AGT(-kar)) src:v0.2
+SFX F 0 yker [aeêiîouû] mp:y(GLIDE) ds:-ker(AGT(-ker,doer)) src:v0.2
+SFX F 0 yçî [aeêiîouû] mp:y(GLIDE) ds:-çî(OCC(-çî,occupation)) src:v0.2
+SFX F 0 ywan [aeêiîouû] mp:y(GLIDE) ds:-wan(KEEPER(-wan)) src:v0.2
+SFX F 0 yij [aeêiîouû] mp:y(GLIDE) ds:-ij(ORIG(-ij,from.place)) src:v0.2
+SFX F 0 yin [aeêiîouû] mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) src:v0.2
+SFX F 0 yêne [aeêiîouû] mp:y(GLIDE) is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX F 0 kî [aeêiîouû] ds:-kî(LANG/MANNER(-kî)|INDF.OBL.M.SG(after.vowel)) src:v0.2
+SFX F 0 ' [^aeêiîouû] mp:'(ELISION(apostrophe)) src:v0.2
+SFX F 0 y' [aeêiîouû] mp:y(GLIDE) mp:'(ELISION(apostrophe)) src:v0.2
+SFX F e an e mp:-e(stem-final.e.deleted) is:-an(OBL.PL) src:v0.2
+SFX F e o e mp:-e(stem-final.e.deleted) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX F e in e mp:-e(stem-final.e.deleted) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) src:v0.2
+SFX F e ên e mp:-e(stem-final.e.deleted) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) src:v0.2
+SFX F e êne e mp:-e(stem-final.e.deleted) is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX F e ine e mp:-e(stem-final.e.deleted) ds:-ine(ADJZ(-in)+F|ORD+F) src:v0.2
+SFX F e da e mp:-e(stem-final.e.deleted) is:-da(LOC(=de,postposition.clitic)|LNK.EZ.F.SG(secondary.ezafe)) src:v0.2
+SFX F e êna e mp:-e(stem-final.e.deleted) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX F e ênê e mp:-e(stem-final.e.deleted) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX F e ênî e mp:-e(stem-final.e.deleted) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) src:v0.2
+
+
+
+SFX M Y 114
+SFX M 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 î [^aeêiîouû] is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M 0 an [^aeêiîouû] is:-an(OBL.PL)
+SFX M 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL)
+SFX M 0 o [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 anî [^aeêiîouû] is:-anî(EZ.OBL.PL(dial)|OBL.PL+COP.2SG)
+SFX M 0 êk [^aeêiîouû] is:-êk(INDF.SG.DIR)
+SFX M 0 dê [^aeêiîouû] is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 êko [^aeêiîouû] is:-êko(INDF.EZ.M.SG.ATTR)
+SFX M 0 yêko [aeêiîouû] mp:y(GLIDE) is:-êko(INDF.EZ.M.SG.ATTR)
+SFX M 0 êkê [^aeêiîouû] is:-êkê(INDF.EZ.M.SG|INDF.EZ.PL)
+SFX M 0 a [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX M 0 andê [^aeêiîouû] is:-an(OBL.PL) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 êde [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 e [^aeêiîouû] is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX M 0 êkî [^aeêiîouû] is:-êkî(INDF.OBL.M.SG)
+SFX M 0 in [^aeêiîouû] ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South))
+SFX M 0 êdê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 êndê [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 ode [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 ek [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk))
+SFX M 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M 0 yêk [aeêiîouû] mp:y(GLIDE) is:-êk(INDF.SG.DIR)
+SFX M 0 yêkê [aeêiîouû] mp:y(GLIDE) is:-êkê(INDF.EZ.M.SG|INDF.EZ.PL)
+SFX M 0 yêde [aeêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 yêndê [aeêiîouû] mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 yode [aeêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 yêkî [aeêiîouû] mp:y(GLIDE) is:-êkî(INDF.OBL.M.SG)
+SFX M 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(EZ.OBL.PL)
+SFX M 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(OBL.PL)
+SFX M 0 îye [^aeêiîouû] ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F)
+SFX M 0 êke [^aeêiîouû] is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX M 0 atî [^aeêiîouû] ds:-atî(ABSTR(-atî))
+SFX M 0 wer [^aeêiîouû] ds:-wer(AGT(-wer,eater))
+SFX M 0 êdo [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-do(LNK.EZ.M.SG.ATTR(secondary.ezafe))
+SFX M 0 îya [^aeêiîouû] ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX M 0 were [^aeêiîouû] ds:-wer(AGT(-wer,eater)) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX M 0 ekî [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M 0 ko [^aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 êka [^aeêiîouû] is:-êka(INDF.EZ.F.SG)
+SFX M 0 êkew [^aeêiîouû] is:-êke(INDF.OBL.F.SG|INDF.F.ATTR) mp:w(GLIDE(w))
+SFX M 0 anên [^aeêiîouû] is:-an(OBL.PL) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced))
+SFX M 0 ayî [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M 0 ayîya [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX M 0 ayîye [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F)
+SFX M 0 eko [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 ane [^aeêiîouû] ds:-ane(ADVZ/ADJZ(-ane,manner))
+SFX M 0 ano [^aeêiîouû] is:-an(OBL.PL) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 atîye [^aeêiîouû] ds:-atî(ABSTR(-atî)) mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial))
+SFX M 0 ayê [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 do [^aeêiîouû] is:-do(LNK.EZ.M.SG.ATTR(secondary.ezafe))
+SFX M 0 eka [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX M 0 ekê [^aeêiîouû] ds:-ek(DIM(-ek)|INDF(dial,=-êk)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 indo [^aeêiîouû] ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) is:-do(LNK.EZ.M.SG.ATTR(secondary.ezafe))
+SFX M 0 êndo [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-do(LNK.EZ.M.SG.ATTR(secondary.ezafe))
+SFX M 0 îyê [^aeêiîouû] is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 îyî [^aeêiîouû] is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M e ê e mp:-e(stem-final.e.deleted) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M e î e mp:-e(stem-final.e.deleted) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M e im e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim))
+SFX M e an e mp:-e(stem-final.e.deleted) is:-an(OBL.PL)
+SFX M e in e mp:-e(stem-final.e.deleted) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South))
+SFX M e imî e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M e imo e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M e imê e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M e inî e mp:-e(stem-final.e.deleted) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M e anê e mp:-e(stem-final.e.deleted) is:-anê(EZ.OBL.PL)
+SFX M e îdê e mp:-e(stem-final.e.deleted) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M e îye e mp:-e(stem-final.e.deleted) ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F)
+SFX M e îyê e mp:-e(stem-final.e.deleted) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M e iman e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-an(OBL.PL)
+SFX M e imdê e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M e imanê e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-anê(EZ.OBL.PL)
+SFX M e imêko e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-êko(INDF.EZ.M.SG.ATTR)
+SFX M e imêdo e mp:-e(stem-final.e.deleted) mp:im(STEM.ALLOMORPH(-e~-im,e.g.çime~çim)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-do(LNK.EZ.M.SG.ATTR(secondary.ezafe))
+SFX M 0 k [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel))
+SFX M 0 y [aeêiîouû] mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX M 0 kî [aeêiîouû] ds:-kî(LANG/MANNER(-kî)|INDF.OBL.M.SG(after.vowel))
+SFX M 0 kê [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX M 0 dê [aeêiîouû] is:-dê(LNK.EZ.M.SG(secondary.ezafe)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 ko [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX M 0 hî [aeêiîouû] mp:h(GLIDE(h,dial)) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival))
+SFX M 0 tî [aeêiîouû] ds:-tî(ABSTR(-tî))
+SFX M 0 kan [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-an(OBL.PL)
+SFX M 0 kêk [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-êk(INDF.SG.DIR)
+SFX M 0 kêde [aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX M 0 tîya [aeêiîouû] ds:-tî(ABSTR(-tî)) mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX M 0 yêk e mp:y(GLIDE) is:-êk(INDF.SG.DIR) src:v0.2
+SFX M 0 yêkî e mp:y(GLIDE) is:-êkî(INDF.OBL.M.SG) src:v0.2
+SFX M 0 yêko e mp:y(GLIDE) is:-êko(INDF.EZ.M.SG.ATTR) src:v0.2
+SFX M 0 dar [^aeêiîouû] ds:-dar(POSS(-dar,having)) src:v0.2
+SFX M 0 kar [^aeêiîouû] ds:-kar(AGT(-kar)) src:v0.2
+SFX M 0 ker [^aeêiîouû] ds:-ker(AGT(-ker,doer)) src:v0.2
+SFX M 0 çî [^aeêiîouû] ds:-çî(OCC(-çî,occupation)) src:v0.2
+SFX M 0 wan [^aeêiîouû] ds:-wan(KEEPER(-wan)) src:v0.2
+SFX M 0 bar [^aeêiîouû] ds:-bar(AGT/ADJZ(-bar)) src:v0.2
+SFX M 0 ij [^aeêiîouû] ds:-ij(ORIG(-ij,from.place)) src:v0.2
+SFX M 0 ên [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) src:v0.2
+SFX M 0 êne [^aeêiîouû] is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX M 0 ine [^aeêiîouû] ds:-ine(ADJZ(-in)+F|ORD+F) src:v0.2
+SFX M 0 kî [^aeêiîouû] ds:-kî(LANG/MANNER(-kî)|INDF.OBL.M.SG(after.vowel)) src:v0.2
+SFX M 0 ydar [aeêiîouû] mp:y(GLIDE) ds:-dar(POSS(-dar,having)) src:v0.2
+SFX M 0 ykar [aeêiîouû] mp:y(GLIDE) ds:-kar(AGT(-kar)) src:v0.2
+SFX M 0 yker [aeêiîouû] mp:y(GLIDE) ds:-ker(AGT(-ker,doer)) src:v0.2
+SFX M 0 yij [aeêiîouû] mp:y(GLIDE) ds:-ij(ORIG(-ij,from.place)) src:v0.2
+SFX M 0 yin [aeêiîouû] mp:y(GLIDE) ds:-in(ADJZ(-in,material)|ABSTR(-in,dial.South)) src:v0.2
+SFX M 0 yêne [aeêiîouû] mp:y(GLIDE) is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX M 0 ' [^aeêiîouû] mp:'(ELISION(apostrophe)) src:v0.2
+SFX M 0 y' [aeêiîouû] mp:y(GLIDE) mp:'(ELISION(apostrophe)) src:v0.2
+SFX M 0 ya e mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX M 0 yêne e mp:y(GLIDE) is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX M 0 yên e mp:y(GLIDE) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) src:v0.2
+
+
+
+############### ADJECTIVES ###############
+
+SFX A Y 82
+SFX A 0 a [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX A 0 alu [^aeêiîouû] ds:-alu(ADJZ(-alu,unverified))
+SFX A 0 alun [^aeêiîouû] ds:-alu(ADJZ(-alu,unverified)) is:-n(UNKNOWN)
+SFX A 0 aluna [^aeêiîouû] ds:-alu(ADJZ(-alu,unverified)) ds:-na(ANOTHER(-na)|PRS+1SG/3SG.F(if.verbal))
+SFX A 0 an [^aeêiîouû] is:-an(PL.OBL(agreement))
+SFX A 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL)
+SFX A 0 ay [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced))
+SFX A 0 e [^aeêiîouû] is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG)
+SFX A 0 ek [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek))
+SFX A 0 eka [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX A 0 ekan [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-an(PL.OBL(agreement))
+SFX A 0 eke [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG)
+SFX A 0 eko [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX A 0 ekê [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX A 0 ekênî [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 ekênîya [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX A 0 ekêr [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-êr(COMPAR(-êr))
+SFX A 0 ekêre [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-êr(COMPAR(-êr)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG)
+SFX A 0 ekî [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 ekîya [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX A 0 ekîye [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F)
+SFX A 0 ekîyê [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX A 0 ik [^aeêiîouû] ds:-ik(DIM(-ik))
+SFX A 0 ika [^aeêiîouû] ds:-ik(DIM(-ik)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX A 0 ikan [^aeêiîouû] ds:-ik(DIM(-ik)) is:-an(PL.OBL(agreement))
+SFX A 0 ikî [^aeêiîouû] ds:-ik(DIM(-ik)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 iye [^aeêiîouû] ds:-iye(ABSTR.F(=-îye))
+SFX A 0 kek [^aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) ds:-ek(DIM/ENDEAR(-ek))
+SFX A 0 kekî [^aeêiîouû] is:-k(INDF(after.vowel)|DIM(after.vowel)) ds:-ek(DIM/ENDEAR(-ek)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 o [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX A 0 oyî [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) mp:y(GLIDE) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX A 0 êk [^aeêiîouû] is:-êk(INDF.SG.DIR)
+SFX A 0 êka [^aeêiîouû] is:-êka(INDF.EZ.F.SG)
+SFX A 0 êke [^aeêiîouû] is:-êke(INDF.OBL.F.SG|INDF.F.ATTR)
+SFX A 0 ênîya [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX A 0 êr [^aeêiîouû] ds:-êr(COMPAR(-êr))
+SFX A 0 êrî [^aeêiîouû] ds:-êr(COMPAR(-êr)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 êya [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South))
+SFX A 0 î [^aeêiîouû] is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M)
+SFX A 0 îbî [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(COP.PST(2SG.M/3SG.F)|PLPF)
+SFX A 0 îkîya [^aeêiîouû] is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) is:-k(INDF(after.vowel)|DIM(after.vowel)) ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX A 0 îya [^aeêiîouû] ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG)
+SFX A 0 îyade [^aeêiîouû] ds:-îya(ABSTR.F(-îye)+EZ.F.SG|NISBA+EZ.F.SG) is:-de(LOC(=de,postposition.clitic)|LNK.EZ.PL(secondary.ezafe))
+SFX A 0 îye [^aeêiîouû] ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F)
+SFX A 0 îyo [^aeêiîouû] is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M)
+SFX A 0 îyê [^aeêiîouû] is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South))
+SFX A 0 ye [aeêiîouû] mp:y(GLIDE) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG) src:v0.2
+SFX A 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX A 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX A 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) src:v0.2
+SFX A 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(PL.OBL(agreement)) src:v0.2
+SFX A 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(EZ.OBL.PL) src:v0.2
+SFX A 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX A 0 yêr [aeêiîouû] mp:y(GLIDE) ds:-êr(COMPAR(-êr)) src:v0.2
+SFX A 0 yêre [aeêiîouû] mp:y(GLIDE) ds:-êr(COMPAR(-êr)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG) src:v0.2
+SFX A 0 yîye [aeêiîouû] mp:y(GLIDE) ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F) src:v0.2
+SFX A 0 êre [^aeêiîouû] ds:-êr(COMPAR(-êr)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG) src:v0.2
+SFX A 0 ane [^aeêiîouû] ds:-ane(ADVZ/ADJZ(-ane,manner)) src:v0.2
+SFX A 0 ine [^aeêiîouû] ds:-ine(ADJZ(-in)+F|ORD+F) src:v0.2
+SFX A 0 ên [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) src:v0.2
+SFX A 0 êne [^aeêiîouû] is:-êne(VOC.PL|ADJZ(-ên)+F) src:v0.2
+SFX A 0 êna [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX A 0 ênê [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX A 0 ênî [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) src:v0.2
+SFX A 0 ênan [^aeêiîouû] ds:-ên(ADJZ(-ên,relational/material)|INDF(dial.South,=-êk)|VOC.PL(reduced)) is:-an(PL.OBL(agreement)) src:v0.2
+SFX A 0 ekanê [^aeêiîouû] ds:-ek(DIM/ENDEAR(-ek)) is:-anê(EZ.OBL.PL) src:v0.2
+SFX A e a e mp:-e(stem-final.e.deleted) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX A e ê e mp:-e(stem-final.e.deleted) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX A e î e mp:-e(stem-final.e.deleted) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) src:v0.2
+SFX A e an e mp:-e(stem-final.e.deleted) is:-an(PL.OBL(agreement)) src:v0.2
+SFX A e anê e mp:-e(stem-final.e.deleted) is:-anê(EZ.OBL.PL) src:v0.2
+SFX A e êr e mp:-e(stem-final.e.deleted) ds:-êr(COMPAR(-êr)) src:v0.2
+SFX A e êre e mp:-e(stem-final.e.deleted) ds:-êr(COMPAR(-êr)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG) src:v0.2
+SFX A e îye e mp:-e(stem-final.e.deleted) ds:-îye(ABSTR.F(-îye)|ADJZ(-î)+F) src:v0.2
+SFX A e ek e mp:-e(stem-final.e.deleted) ds:-ek(DIM/ENDEAR(-ek)) src:v0.2
+SFX A e eke e mp:-e(stem-final.e.deleted) ds:-ek(DIM/ENDEAR(-ek)) is:-e(F(agreement)|EZ.F.SG.ATTR(secondary)|OBL.F.SG) src:v0.2
+SFX A e eka e mp:-e(stem-final.e.deleted) ds:-ek(DIM/ENDEAR(-ek)) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX A e ekê e mp:-e(stem-final.e.deleted) ds:-ek(DIM/ENDEAR(-ek)) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX A e ekî e mp:-e(stem-final.e.deleted) ds:-ek(DIM/ENDEAR(-ek)) is:-î(PL.DIR(agreement)|OBL.M.SG|ABSTR(-î)|COP.2SG.M) src:v0.2
+SFX A 0 ' [^aeêiîouû] mp:'(ELISION(apostrophe)) src:v0.2
+SFX A 0 y' [aeêiîouû] mp:y(GLIDE) mp:'(ELISION(apostrophe)) src:v0.2
+
+
+############### Verbs ##########################################################
+
+PFX V Y 71
+PFX V 0 bi . ip:bi-(SBJV|IMP)
+PFX V 0 nê . ip:nê-(NEG)
+PFX V 0 me . ip:me-(PROH|NEG.SBJV)
+PFX V 0 anê . dp:a-(PV:a-(back/open/again)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 danê . dp:da-(PV:da-(down/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 denê . dp:de-(PV:de-(in/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 panê . dp:pa-(PV:pa-(onto/at)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 ranê . dp:ra-(PV:ra-(up/forth/open)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 ronê . dp:ro-(PV:ro-(down)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 tanê . dp:ta-(PV:ta-(towards/back)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 wenê . dp:we-(PV:we-(out/up)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 pênê . dp:pê-(PV:pê-(together/attached)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêa . ip:nê-(NEG) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêde . ip:nê-(NEG) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêpa . ip:nê-(NEG) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêpo . ip:nê-(NEG) dp:po-(PV:po-(=pa-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêra . ip:nê-(NEG) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêro . ip:nê-(NEG) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêta . ip:nê-(NEG) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêto . ip:nê-(NEG) dp:to-(PV:to-(=ta-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêwe . ip:nê-(NEG) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 nêpê . ip:nê-(NEG) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 a . dp:a-(PV:a-(back/open/again))
+PFX V 0 da . dp:da-(PV:da-(down/into))
+PFX V 0 de . dp:de-(PV:de-(in/into))
+PFX V 0 pa . dp:pa-(PV:pa-(onto/at))
+PFX V 0 po . dp:po-(PV:po-(=pa-,dial))
+PFX V 0 ra . dp:ra-(PV:ra-(up/forth/open))
+PFX V 0 ro . dp:ro-(PV:ro-(down))
+PFX V 0 ta . dp:ta-(PV:ta-(towards/back))
+PFX V 0 to . dp:to-(PV:to-(=ta-,dial))
+PFX V 0 we . dp:we-(PV:we-(out/up))
+PFX V 0 meda . ip:me-(PROH|NEG.SBJV) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mede . ip:me-(PROH|NEG.SBJV) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mepa . ip:me-(PROH|NEG.SBJV) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mepo . ip:me-(PROH|NEG.SBJV) dp:po-(PV:po-(=pa-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mera . ip:me-(PROH|NEG.SBJV) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mero . ip:me-(PROH|NEG.SBJV) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 meta . ip:me-(PROH|NEG.SBJV) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 meto . ip:me-(PROH|NEG.SBJV) dp:to-(PV:to-(=ta-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mewe . ip:me-(PROH|NEG.SBJV) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 mepê . ip:me-(PROH|NEG.SBJV) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 ame . dp:a-(PV:a-(back/open/again)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 dame . dp:da-(PV:da-(down/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 deme . dp:de-(PV:de-(in/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 pame . dp:pa-(PV:pa-(onto/at)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 rame . dp:ra-(PV:ra-(up/forth/open)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 rome . dp:ro-(PV:ro-(down)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 tame . dp:ta-(PV:ta-(towards/back)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 weme . dp:we-(PV:we-(out/up)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 pême . dp:pê-(PV:pê-(together/attached)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bia . ip:bi-(SBJV|IMP) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bida . ip:bi-(SBJV|IMP) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bide . ip:bi-(SBJV|IMP) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bipa . ip:bi-(SBJV|IMP) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bipo . ip:bi-(SBJV|IMP) dp:po-(PV:po-(=pa-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bira . ip:bi-(SBJV|IMP) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 biro . ip:bi-(SBJV|IMP) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bita . ip:bi-(SBJV|IMP) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 biwe . ip:bi-(SBJV|IMP) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 bipê . ip:bi-(SBJV|IMP) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 abi . dp:a-(PV:a-(back/open/again)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 dabi . dp:da-(PV:da-(down/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 debi . dp:de-(PV:de-(in/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 pabi . dp:pa-(PV:pa-(onto/at)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 rabi . dp:ra-(PV:ra-(up/forth/open)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 robi . dp:ro-(PV:ro-(down)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 tabi . dp:ta-(PV:ta-(towards/back)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 webi . dp:we-(PV:we-(out/up)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 pêbi . dp:pê-(PV:pê-(together/attached)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX V 0 ni . ip:ni-(NEG(dial)) src:v0.2
+
+SFX V Y 30
+SFX V e ê e mp:-e(stem-final.e.deleted) nt:present.stem+ending.without.-(e)n-=subjunctive/imperative(with.bi-/me-) is:-ê(1PL.SBJV|2PL.SBJV|3PL.SBJV|IMP.2PL)
+SFX V e îme e mp:-e(stem-final.e.deleted) nt:present.stem+ending.without.-(e)n-=subjunctive/imperative(with.bi-/me-) is:-îme(1PL.SBJV(dial))
+SFX V e îye e mp:-e(stem-final.e.deleted) ds:-îye(PASS(-îye-,present.stem))
+SFX V e îyê e mp:-e(stem-final.e.deleted) is:-îy(PL(dial)|PASS(-îy-)) is:-ê(2SG|1PL|2PL|3PL)
+SFX V e a e mp:-e(stem-final.e.deleted) nt:present.stem+ending.without.-(e)n-=subjunctive/imperative(with.bi-/me-) is:-a(1SG.SBJV|3SG.F.SBJV(dial)|2SG.F.SBJV(dial))
+SFX V e o e mp:-e(stem-final.e.deleted) nt:present.stem+ending.without.-(e)n-=subjunctive/imperative(with.bi-/me-) is:-o(3SG.SBJV|3SG.M.SBJV)
+SFX V 0 na . is:-n(PRS(-n-,imperfective)) is:-a(1SG|2SG.F|3SG.F)
+SFX V 0 nî . is:-n(PRS(-n-,imperfective)) is:-î(2SG)
+SFX V 0 no . is:-n(PRS(-n-,imperfective)) is:-o(3SG.M)
+SFX V 0 nê . is:-n(PRS(-n-,imperfective)) is:-ê(2SG|1PL|2PL|3PL)
+SFX V 0 n e is:-n(PRS(-n-,imperfective))
+SFX V 0 no e is:-n(PRS(-n-,imperfective)) is:-o(3SG.M)
+SFX V 0 na e is:-n(PRS(-n-,imperfective)) is:-a(1SG|2SG.F|3SG.F)
+SFX V 0 nîy e is:-n(PRS(-n-,imperfective)) is:-îy(PL(dial)|PASS(-îy-))
+SFX V 0 nîme e is:-n(PRS(-n-,imperfective)) is:-îme(1PL(dial.North))
+SFX V 0 nena e is:-n(PRS(-n-,imperfective)) is:-en(PRS(-en-,imperfective)|INF(short,-en,dial)) is:-a(1SG|2SG.F|3SG.F)
+SFX V e iro e mp:-e(stem-final.e.deleted) mp:ir(SBJV.STEM(-ir-augment)) is:-o(3SG.M)
+SFX V e ira e mp:-e(stem-final.e.deleted) mp:ir(SBJV.STEM(-ir-augment)) is:-a(1SG|2SG.F|3SG.F)
+SFX V e irê e mp:-e(stem-final.e.deleted) mp:ir(SBJV.STEM(-ir-augment)) is:-ê(2SG|1PL|2PL|3PL)
+SFX V e irên e mp:-e(stem-final.e.deleted) mp:ir(SBJV.STEM(-ir-augment)) is:-ên(IRR(-ên))
+SFX V 0 ro . mp:r(SBJV.STEM(-r-augment,e.g.ke->ker)) is:-o(3SG.M)
+SFX V 0 ra . mp:r(SBJV.STEM(-r-augment,e.g.ke->ker)) is:-a(1SG|2SG.F|3SG.F)
+SFX V 0 rê . mp:r(SBJV.STEM(-r-augment,e.g.ke->ker)) is:-ê(2SG|1PL|2PL|3PL)
+SFX V 0 rên . mp:r(SBJV.STEM(-r-augment,e.g.ke->ker)) is:-ên(IRR(-ên))
+SFX V ye no ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) is:-o(3SG.M) src:v0.2
+SFX V ye na ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) is:-a(1SG|2SG.F|3SG.F) src:v0.2
+SFX V ye nê ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) is:-ê(2SG|1PL|2PL|3PL) src:v0.2
+SFX V ye nî ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) is:-î(2SG) src:v0.2
+SFX V ye nîme ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) is:-îme(1PL(dial.North)) src:v0.2
+SFX V ye n ye mp:-ye(deleted;îye+en>în.contraction,dial) is:-n(PRS(-n-,imperfective)) src:v0.2
+
+
+PFX I Y 70
+PFX I 0 nê . ip:nê-(NEG)
+PFX I 0 bi . ip:bi-(SBJV|IMP)
+PFX I 0 me . ip:me-(PROH|NEG.SBJV)
+PFX I 0 anê . dp:a-(PV:a-(back/open/again)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 danê . dp:da-(PV:da-(down/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 denê . dp:de-(PV:de-(in/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 panê . dp:pa-(PV:pa-(onto/at)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 ranê . dp:ra-(PV:ra-(up/forth/open)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 ronê . dp:ro-(PV:ro-(down)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 tanê . dp:ta-(PV:ta-(towards/back)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 wenê . dp:we-(PV:we-(out/up)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 pênê . dp:pê-(PV:pê-(together/attached)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêa . ip:nê-(NEG) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêda . ip:nê-(NEG) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêde . ip:nê-(NEG) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêpa . ip:nê-(NEG) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêpo . ip:nê-(NEG) dp:po-(PV:po-(=pa-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêra . ip:nê-(NEG) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêro . ip:nê-(NEG) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêta . ip:nê-(NEG) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêwe . ip:nê-(NEG) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 nêpê . ip:nê-(NEG) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 a . dp:a-(PV:a-(back/open/again))
+PFX I 0 da . dp:da-(PV:da-(down/into))
+PFX I 0 de . dp:de-(PV:de-(in/into))
+PFX I 0 pa . dp:pa-(PV:pa-(onto/at))
+PFX I 0 po . dp:po-(PV:po-(=pa-,dial))
+PFX I 0 ra . dp:ra-(PV:ra-(up/forth/open))
+PFX I 0 ro . dp:ro-(PV:ro-(down))
+PFX I 0 ta . dp:ta-(PV:ta-(towards/back))
+PFX I 0 to . dp:to-(PV:to-(=ta-,dial))
+PFX I 0 we . dp:we-(PV:we-(out/up))
+PFX I 0 mea . ip:me-(PROH|NEG.SBJV) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 meda . ip:me-(PROH|NEG.SBJV) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mede . ip:me-(PROH|NEG.SBJV) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mepa . ip:me-(PROH|NEG.SBJV) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mera . ip:me-(PROH|NEG.SBJV) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mero . ip:me-(PROH|NEG.SBJV) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 meta . ip:me-(PROH|NEG.SBJV) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 meto . ip:me-(PROH|NEG.SBJV) dp:to-(PV:to-(=ta-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mewe . ip:me-(PROH|NEG.SBJV) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 mepê . ip:me-(PROH|NEG.SBJV) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 ame . dp:a-(PV:a-(back/open/again)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 dame . dp:da-(PV:da-(down/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 deme . dp:de-(PV:de-(in/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 pame . dp:pa-(PV:pa-(onto/at)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 rame . dp:ra-(PV:ra-(up/forth/open)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 rome . dp:ro-(PV:ro-(down)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 tame . dp:ta-(PV:ta-(towards/back)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 weme . dp:we-(PV:we-(out/up)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 pême . dp:pê-(PV:pê-(together/attached)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bia . ip:bi-(SBJV|IMP) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bida . ip:bi-(SBJV|IMP) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bide . ip:bi-(SBJV|IMP) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bipa . ip:bi-(SBJV|IMP) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bira . ip:bi-(SBJV|IMP) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 biro . ip:bi-(SBJV|IMP) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bita . ip:bi-(SBJV|IMP) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 biwe . ip:bi-(SBJV|IMP) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 bipê . ip:bi-(SBJV|IMP) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 abi . dp:a-(PV:a-(back/open/again)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 dabi . dp:da-(PV:da-(down/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 debi . dp:de-(PV:de-(in/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 pabi . dp:pa-(PV:pa-(onto/at)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 rabi . dp:ra-(PV:ra-(up/forth/open)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 robi . dp:ro-(PV:ro-(down)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 tabi . dp:ta-(PV:ta-(towards/back)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 webi . dp:we-(PV:we-(out/up)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 pêbi . dp:pê-(PV:pê-(together/attached)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX I 0 ni . ip:ni-(NEG(dial)) src:v0.2
+
+SFX I Y 107
+SFX I 0 a [^aeêiîouû] is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX I 0 î [^aeêiîouû] is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 e [^aeêiîouû] is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 êne [^aeêiîouû] is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual))
+SFX I 0 ê [^aeêiîouû] is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX I 0 o [^aeêiîouû] is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX I 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 ye [aeêiîouû] mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 yêne [aeêiîouû] mp:y(GLIDE) is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual))
+SFX I 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX I 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 bîya [^b] is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX I 0 bîyî [^b] is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 bîye [^b] is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 bî [^b] is:-bî(PLPF(pluperfect)|COP.PST)
+SFX I 0 bîyê [^b] is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX I 0 bîyo [^b] is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 ibîya [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX I 0 ibîyî [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 ibîye [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 ibî [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF(pluperfect)|COP.PST)
+SFX I 0 ibîyê [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX I 0 ibîyo [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 yo a mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 ye a mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 yê a mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX I 0 bi . is:-bi(PLPF.3SG.M|PLPF(dial))
+SFX I 0 bo . is:-bo(PRF.SBJV(-bo))
+SFX I 0 bîy . is:-bîy(PLPF.PL)
+SFX I 0 ybî a mp:y(GLIDE) is:-bî(PLPF(pluperfect)|COP.PST)
+SFX I 0 yên a mp:y(GLIDE) is:-ên(PST.IPFV(reduced,dial)|IRR(reduced))
+SFX I 0 yêne a mp:y(GLIDE) is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual))
+SFX I 0 bîya . is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX I 0 yîme a mp:y(GLIDE) is:-îme(1PL.PST(dial.North))
+SFX I 0 yaye a mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 bîyî . is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 yayo a mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX I 0 yayê a is:-yayê(IRR(after.vowel)|PTCP+PL.PST)
+SFX I 0 bîme . is:-bî(PLPF(pluperfect)|COP.PST) is:-me(1PL.PST(dial))
+SFX I 0 bîye . is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX I 0 yayî a mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 yîşa a ds:-yîşa(VN+EZ.F)
+SFX I 0 yîşê a ds:-yîşê(VN+EZ)
+SFX I 0 yayîş a mp:y(GLIDE) ds:-ayîş(VN(-ayîş))
+SFX I 0 yayiş a mp:y(GLIDE) ds:-ayiş(VN(-ayiş))
+SFX I i î i mp:-i(stem-final.i.deleted) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX I 0 îbî [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF(pluperfect)|COP.PST) src:v0.2
+SFX I 0 îbîya [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX I 0 îbîyê [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ) src:v0.2
+SFX I 0 îbîyî [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX I 0 îbîyo [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX I 0 îbîye [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX I 0 îbo [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bo(PRF.SBJV(-bo)) src:v0.2
+SFX I 0 îbîy [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bîy(PLPF.PL) src:v0.2
+SFX I 0 îbi [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bi(PLPF.3SG.M|PLPF(dial)) src:v0.2
+SFX I 0 ybî [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF(pluperfect)|COP.PST) src:v0.2
+SFX I 0 ybîya [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX I 0 ybîyê [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ) src:v0.2
+SFX I 0 ybîyî [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX I 0 ybîyo [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX I 0 ybîye [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX I 0 ybîy [aeêiîouû] mp:y(GLIDE) is:-bîy(PLPF.PL) src:v0.2
+SFX I 0 ybi [aeêiîouû] mp:y(GLIDE) is:-bi(PLPF.3SG.M|PLPF(dial)) src:v0.2
+SFX I 0 bîya [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX I 0 bîyî [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX I 0 bîyo [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX I 0 bîye [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX I 0 bo [^aeêiîouû] is:-bo(PRF.SBJV(-bo)) src:v0.2
+SFX I a êne a mp:-a(stem-final.a.deleted.before.-êne) is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual)) src:v0.2
+SFX I a ênîme a mp:-a(stem-final.a.deleted.before.-êne) is:-ênîme(PST.IPFV+1PL(dial)) src:v0.2
+SFX I 0 ênîme [^aeêiîouû] is:-ênîme(PST.IPFV+1PL(dial)) src:v0.2
+SFX I 0 yênîme [aeêiîouû] mp:y(GLIDE) is:-ênîme(PST.IPFV+1PL(dial)) src:v0.2
+SFX I 0 y [aeêiîouû] mp:y(GLIDE(y)) src:v0.2
+SFX I 0 yayo [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX I 0 yaya [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX I 0 yaye [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX I 0 yayê [aeêiîouû] is:-yayê(IRR(after.vowel)|PTCP+PL.PST) src:v0.2
+SFX I 0 yayî [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX I 0 yay [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) src:v0.2
+SFX I 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(1SG.PST(dial)|PTCP.OBL.PL) src:v0.2
+SFX I 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(PTCP.EZ.OBL.PL) src:v0.2
+SFX I 0 yîme [aeêiîouû] mp:y(GLIDE) is:-îme(1PL.PST(dial.North)) src:v0.2
+SFX I 0 an [^aeêiîouû] is:-an(1SG.PST(dial)|PTCP.OBL.PL) src:v0.2
+SFX I 0 anê [^aeêiîouû] is:-anê(PTCP.EZ.OBL.PL) src:v0.2
+SFX I 0 îme [^aeêiîouû] is:-îme(1PL.PST(dial.North)) src:v0.2
+SFX I 0 eyê [^aeêiîouû] is:-eyê(PTCP.PL+EZ) src:v0.2
+SFX I 0 eyî [^aeêiîouû] is:-eyî(PTCP.PL+OBL) src:v0.2
+SFX I 0 eya [^aeêiîouû] is:-eya(PTCP.PL+EZ.F) src:v0.2
+SFX I 0 ene [^aeêiîouû] ds:-ene(INF(-ene)) src:v0.2
+SFX I 0 yox [aeêiîouû] ds:-yox(AGT(-yox)) src:v0.2
+SFX I 0 yoxe [aeêiîouû] mp:y(GLIDE) ds:-oxe(AGT+F) src:v0.2
+SFX I 0 yoxê [aeêiîouû] mp:y(GLIDE) ds:-oxê(AGT+EZ.M/PL) src:v0.2
+SFX I 0 yoxî [aeêiîouû] mp:y(GLIDE) ds:-oxî(AGT+OBL.M/DIR.PL) src:v0.2
+SFX I 0 yoxan [aeêiîouû] mp:y(GLIDE) ds:-oxan(AGT+OBL.PL) src:v0.2
+SFX I 0 yoxanê [aeêiîouû] mp:y(GLIDE) ds:-oxanê(AGT+EZ.OBL.PL) src:v0.2
+SFX I 0 yoxa [aeêiîouû] mp:y(GLIDE) ds:-oxa(AGT+EZ.F) src:v0.2
+SFX I 0 yoxo [aeêiîouû] mp:y(GLIDE) ds:-oxo(AGT+EZ.M.ATTR) src:v0.2
+SFX I 0 ox [^aeêiîouû] ds:-ox(AGT(-ox)) src:v0.2
+SFX I 0 oxe [^aeêiîouû] ds:-oxe(AGT+F) src:v0.2
+SFX I 0 oxê [^aeêiîouû] ds:-oxê(AGT+EZ.M/PL) src:v0.2
+SFX I 0 oxî [^aeêiîouû] ds:-oxî(AGT+OBL.M/DIR.PL) src:v0.2
+SFX I 0 oxan [^aeêiîouû] ds:-oxan(AGT+OBL.PL) src:v0.2
+SFX I 0 oxanê [^aeêiîouû] ds:-oxanê(AGT+EZ.OBL.PL) src:v0.2
+SFX I 0 oxa [^aeêiîouû] ds:-oxa(AGT+EZ.F) src:v0.2
+SFX I 0 oxo [^aeêiîouû] ds:-oxo(AGT+EZ.M.ATTR) src:v0.2
+SFX I 0 ayê [^aeêiîouû] is:-ayê(IRR(counterfactual.past.subjunctive,with.bi-)|PTCP(-ay)+PL.PST)
+
+
+PFX T Y 138
+PFX T 0 nê . ip:nê-(NEG)
+PFX T 0 bi . ip:bi-(SBJV|IMP)
+PFX T 0 pê [^aeêiîouû] dp:pê-(PV:pê-(together/attached))
+PFX T 0 nî [^aeêiîouû] ip:nî-(NEG(dial))
+PFX T 0 ci [^aeêiîouû] dp:ci-(PV:ci-(onto/to.it))
+PFX T 0 ca [^aeêiîouû] dp:ca-(LVC.N:ca(place))
+PFX T 0 pe [^aeêiîouû] dp:pe-(PV:pe-(=pê-,dial))
+PFX T 0 ve [^aeêiîouû] dp:ve-(PV:ve-(unverified))
+PFX T 0 şe [^aeêiîouû] dp:şe-(PV/LVC:şe-(unverified))
+PFX T 0 ya [^aeêiîouû] dp:ya-(PV:ya-(unverified))
+PFX T 0 bar [^aeêiîouû] dp:bar-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 doz [^aeêiîouû] dp:doz-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 fam [^aeêiîouû] dp:fam-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 nîa [^aeêiîouû] dp:nîa-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 pey [^aeêiîouû] dp:pey-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 çap [^aeêiîouû] dp:çap-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 bese [^aeêiîouû] dp:bese-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 hes [^aeêiîouû] dp:hes-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 arê [^aeêiîouû] dp:arê-(PV/LVC:arê-(together,collect))
+PFX T 0 ef [^aeêiîouû] dp:ef-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 es [^aeêiîouû] dp:es-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 me [^aeêiîouû] ip:me-(PROH|NEG.SBJV)
+PFX T 0 nas [^aeêiîouû] dp:nas-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qut [^aeêiîouû] dp:qut-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 rêz [^aeêiîouû] dp:rêz-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 sûr [^aeêiîouû] dp:sûr-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 utî [^aeêiîouû] dp:utî-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 cam [^aeêiîouû] dp:cam-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 cax [^aeêiîouû] dp:cax-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 dên [^aeêiîouû] dp:dên-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 hal [^aeêiîouû] dp:hal-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 kay [^aeêiîouû] dp:kay-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 kê [^aeêiîouû] dp:kê-(LVC.N:kê(unverified))
+PFX T 0 la [^aeêiîouû] dp:la-(LVC.N:la(unverified))
+PFX T 0 mor [^aeêiîouû] dp:mor-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 neşr [^aeêiîouû] dp:neşr-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 nîye [^aeêiîouû] dp:nîye-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 pak [^aeêiîouû] dp:pak-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 pan [^aeêiîouû] dp:pan-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qat [^aeêiîouû] dp:qat-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qir [^aeêiîouû] dp:qir-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qul [^aeêiîouû] dp:qul-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qum [^aeêiîouû] dp:qum-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 ray [^aeêiîouû] dp:ray-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 ref [^aeêiîouû] dp:ref-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 sur [^aeêiîouû] dp:sur-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 sîm [^aeêiîouû] dp:sîm-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 çe [^aeêiîouû] dp:çe-(PV/LVC:çe-(unverified))
+PFX T 0 çît [^aeêiîouû] dp:çît-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 çima [^aeêiîouû] dp:çima-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 hîs [^aeêiîouû] dp:hîs-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qeyd [^aeêiîouû] dp:qeyd-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 nîyê [^aeêiîouû] dp:nîyê-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 vîn [^aeêiîouû] dp:vîn-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 belî [^aeêiîouû] dp:belî-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 dua [^aeêiîouû] dp:dua-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 fûm [^aeêiîouû] dp:fûm-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 kaş [^aeêiîouû] dp:kaş-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qal [^aeêiîouû] dp:qal-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 saz [^aeêiîouû] dp:saz-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 are [^aeêiîouû] dp:are-(PV/LVC:arê-(=arê-,dial))
+PFX T 0 belû [^aeêiîouû] dp:belû-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 dard [^aeêiîouû] dp:dard-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 hel [^aeêiîouû] dp:hel-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 kar [^aeêiîouû] dp:kar-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 lone [^aeêiîouû] dp:lone-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 maç [^aeêiîouû] dp:maç-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 nêma [^aeêiîouû] dp:nêma-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 plan [^aeêiîouû] dp:plan-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 qule [^aeêiîouû] dp:qule-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 sera [^aeêiîouû] dp:sera-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 xêz [^aeêiîouû] dp:xêz-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 şaş [^aeêiîouû] dp:şaş-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 awan [^aeêiîouû] dp:awan-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 belu [^aeêiîouû] dp:belu-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 boy [^aeêiîouû] dp:boy-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 buya [^aeêiîouû] dp:buya-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 bî [^aeêiîouû] dp:bî-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 celb [^aeêiîouû] dp:celb-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 defn [^aeêiîouû] dp:defn-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 deni [^aeêiîouû] dp:deni-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 efû [^aeêiîouû] dp:efû-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 far [^aeêiîouû] dp:far-(LVC.N:nominal/adverbial.element.of.light-verb.compound) nt:better.listed.as.compound.lemma.in.dic
+PFX T 0 denê . dp:de-(PV:de-(in/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 panê . dp:pa-(PV:pa-(onto/at)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 ranê . dp:ra-(PV:ra-(up/forth/open)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 ronê . dp:ro-(PV:ro-(down)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 tanê . dp:ta-(PV:ta-(towards/back)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 wenê . dp:we-(PV:we-(out/up)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 pênê . dp:pê-(PV:pê-(together/attached)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêde . ip:nê-(NEG) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêpa . ip:nê-(NEG) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêpo . ip:nê-(NEG) dp:po-(PV:po-(=pa-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêra . ip:nê-(NEG) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêro . ip:nê-(NEG) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêta . ip:nê-(NEG) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêwe . ip:nê-(NEG) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 nêpê . ip:nê-(NEG) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 da . dp:da-(PV:da-(down/into))
+PFX T 0 pa . dp:pa-(PV:pa-(onto/at))
+PFX T 0 ta . dp:ta-(PV:ta-(towards/back))
+PFX T 0 to . dp:to-(PV:to-(=ta-,dial))
+PFX T 0 we . dp:we-(PV:we-(out/up))
+PFX T 0 mea . ip:me-(PROH|NEG.SBJV) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 meda . ip:me-(PROH|NEG.SBJV) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mede . ip:me-(PROH|NEG.SBJV) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mepa . ip:me-(PROH|NEG.SBJV) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mera . ip:me-(PROH|NEG.SBJV) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mero . ip:me-(PROH|NEG.SBJV) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 meta . ip:me-(PROH|NEG.SBJV) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 meto . ip:me-(PROH|NEG.SBJV) dp:to-(PV:to-(=ta-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mewe . ip:me-(PROH|NEG.SBJV) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 mepê . ip:me-(PROH|NEG.SBJV) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 ame . dp:a-(PV:a-(back/open/again)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 dame . dp:da-(PV:da-(down/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 deme . dp:de-(PV:de-(in/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 pame . dp:pa-(PV:pa-(onto/at)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 rome . dp:ro-(PV:ro-(down)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 tame . dp:ta-(PV:ta-(towards/back)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 tome . dp:to-(PV:to-(=ta-,dial)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 weme . dp:we-(PV:we-(out/up)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 pême . dp:pê-(PV:pê-(together/attached)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 bida . ip:bi-(SBJV|IMP) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 bipa . ip:bi-(SBJV|IMP) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 bira . ip:bi-(SBJV|IMP) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 biro . ip:bi-(SBJV|IMP) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 bito . ip:bi-(SBJV|IMP) dp:to-(PV:to-(=ta-,dial)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 biwe . ip:bi-(SBJV|IMP) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 bipê . ip:bi-(SBJV|IMP) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 dabi . dp:da-(PV:da-(down/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 debi . dp:de-(PV:de-(in/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 pabi . dp:pa-(PV:pa-(onto/at)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 rabi . dp:ra-(PV:ra-(up/forth/open)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 robi . dp:ro-(PV:ro-(down)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 tabi . dp:ta-(PV:ta-(towards/back)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 webi . dp:we-(PV:we-(out/up)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 pêbi . dp:pê-(PV:pê-(together/attached)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX T 0 ni . ip:ni-(NEG(dial)) src:v0.2
+
+
+SFX T Y 112
+SFX T 0 e [^aeêiîouû] is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX T 0 î [^aeêiîouû] is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX T 0 êne [^aeêiîouû] is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual))
+SFX T 0 o [^aeêiîouû] is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX T 0 a [^aeêiîouû] is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 ê [^aeêiîouû] is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX T 0 ye [aeêiîouû] mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX T 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX T 0 yêne [aeêiîouû] mp:y(GLIDE) is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual))
+SFX T 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX T 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX T 0 bîyo [^b] is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX T 0 bîya [^b] is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 bîyê [^b] is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX T 0 bî [^b] is:-bî(PLPF(pluperfect)|COP.PST)
+SFX T 0 bîy [^b] is:-bîy(PLPF.PL)
+SFX T 0 ibîyo [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX T 0 ibîya [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 ibîyê [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX T 0 ibî [b] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF(pluperfect)|COP.PST)
+SFX T 0 ibîy [b] mp:i(EPENTHESIS.before.-b-) is:-bîy(PLPF.PL)
+SFX T 0 iş [^aeêiîouû] ds:-iş(VN(-iş,verbal.noun))
+SFX T 0 ên [^aeêiîouû] is:-ên(PST.IPFV(reduced,dial)|IRR(reduced))
+SFX T 0 bi [^aeêiîouû] is:-bi(PLPF.3SG.M|PLPF(dial))
+SFX T 0 bî [^aeêiîouû] is:-bî(PLPF(pluperfect)|COP.PST)
+SFX T 0 îy [^aeêiîouû] is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) mp:y(GLIDE(y))
+SFX T 0 ox [^aeêiîouû] ds:-ox(AGT(-ox))
+SFX T 0 en [^aeêiîouû] is:-en(PRS(-en-,imperfective)|INF(short,-en,dial))
+SFX T 0 ib [^aeêiîouû] is:-ib(PLPF(-ib-))
+SFX T 0 îb [^aeêiîouû] is:-îb(PLPF(-îb-))
+SFX T 0 îş [^aeêiîouû] ds:-îş(VN(-îş))
+SFX T 0 ene [^aeêiîouû] ds:-ene(INF(-ene))
+SFX T 0 îbî [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF(pluperfect)|COP.PST)
+SFX T 0 ibi [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bi(PLPF.3SG.M|PLPF(dial))
+SFX T 0 ibî [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF(pluperfect)|COP.PST)
+SFX T 0 îme [^aeêiîouû] is:-îme(1PL.PST(dial.North))
+SFX T 0 işê [^aeêiîouû] ds:-işê(VN+EZ)
+SFX T 0 enê [^aeêiîouû] ds:-enê(INF+EZ)
+SFX T 0 ena [^aeêiîouû] ds:-ena(INF(-ene)+EZ.F.SG)
+SFX T 0 işî [^aeêiîouû] ds:-işî(VN+OBL.M.SG)
+SFX T 0 bîy [^aeêiîouû] is:-bîy(PLPF.PL)
+SFX T 0 oxê [^aeêiîouû] ds:-oxê(AGT+EZ.M/PL)
+SFX T 0 oxî [^aeêiîouû] ds:-oxî(AGT+OBL.M/DIR.PL)
+SFX T 0 aye [^aeêiîouû] is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive))
+SFX T 0 eyê [^aeêiîouû] is:-eyê(PTCP.PL+EZ)
+SFX T 0 eyî [^aeêiîouû] is:-eyî(PTCP.PL+OBL)
+SFX T 0 îbi [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bi(PLPF.3SG.M|PLPF(dial))
+SFX T 0 éne [^aeêiîouû] is:-éne(PST.IPFV(misspelled.é))
+SFX T 0 ibîy [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bîy(PLPF.PL)
+SFX T 0 îbîy [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bîy(PLPF.PL)
+SFX T 0 bîya [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 enan [^aeêiîouû] ds:-enan(INF+OBL.PL)
+SFX T 0 işan [^aeêiîouû] ds:-işan(VN+OBL.PL)
+SFX T 0 biya [^aeêiîouû] is:-biya(PLPF+1SG/F)
+SFX T 0 bîyo [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object))
+SFX T 0 bîyî [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX T 0 oxan [^aeêiîouû] ds:-oxan(AGT+OBL.PL)
+SFX T 0 işanê [^aeêiîouû] ds:-işanê(VN+EZ.OBL.PL)
+SFX T 0 ibîya [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F)
+SFX T 0 enanê [^aeêiîouû] ds:-enanê(INF+EZ.OBL.PL)
+SFX T 0 eyanê [^aeêiîouû] is:-eyanê(PTCP+EZ.OBL.PL)
+SFX T 0 ibîyê [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ)
+SFX T 0 ibîyî [^aeêiîouû] mp:i(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL)
+SFX T 0 işîya [^aeêiîouû] ds:-işîya(VN+ABSTR+EZ.F)
+SFX T 0 îbîya [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX T 0 îbîyê [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ) src:v0.2
+SFX T 0 îbîyî [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX T 0 îbîyo [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX T 0 îbîye [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX T 0 îbo [^aeêiîouû] mp:î(EPENTHESIS.before.-b-) is:-bo(PRF.SBJV(-bo)) src:v0.2
+SFX T 0 ybî [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF(pluperfect)|COP.PST) src:v0.2
+SFX T 0 ybîya [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX T 0 ybîyê [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ) src:v0.2
+SFX T 0 ybîyî [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX T 0 ybîyo [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX T 0 ybîye [aeêiîouû] mp:y(GLIDE) is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX T 0 ybo [aeêiîouû] mp:y(GLIDE) is:-bo(PRF.SBJV(-bo)) src:v0.2
+SFX T 0 ybîy [aeêiîouû] mp:y(GLIDE) is:-bîy(PLPF.PL) src:v0.2
+SFX T 0 ybi [aeêiîouû] mp:y(GLIDE) is:-bi(PLPF.3SG.M|PLPF(dial)) src:v0.2
+SFX T 0 bîyê [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-ê(PL.PST|1PL/2PL/3PL.PST|3SG.F.PST(dial)|PRF.PL|PTCP.EZ) src:v0.2
+SFX T 0 bîye [^aeêiîouû] is:-bî(PLPF) mp:y(GLIDE) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX T 0 bo [^aeêiîouû] is:-bo(PRF.SBJV(-bo)) src:v0.2
+SFX T a êne a mp:-a(stem-final.a.deleted.before.-êne) is:-êne(PST.IPFV(past.progressive/habitual)|IRR(counterfactual)) src:v0.2
+SFX T a ênîme a mp:-a(stem-final.a.deleted.before.-êne) is:-ênîme(PST.IPFV+1PL(dial)) src:v0.2
+SFX T 0 ênîme [^aeêiîouû] is:-ênîme(PST.IPFV+1PL(dial)) src:v0.2
+SFX T 0 y [aeêiîouû] mp:y(GLIDE(y)) src:v0.2
+SFX T 0 yayo [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-o(PRF.3SG.M|PRF(transitive,M.object)) src:v0.2
+SFX T 0 yaya [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-a(1SG.PST|2SG.F.PST|3SG.F.PST|PRF.F.SG|PTCP.F) src:v0.2
+SFX T 0 yaye [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-e(3SG.F.PST|PTCP.M|PTCP(attributive)) src:v0.2
+SFX T 0 yayê [aeêiîouû] is:-yayê(IRR(after.vowel)|PTCP+PL.PST) src:v0.2
+SFX T 0 yayî [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) is:-î(2SG.M.PST|PL.PST(dial)|3SG.F.PST(dial)|PTCP.PL) src:v0.2
+SFX T 0 yay [aeêiîouû] mp:y(GLIDE) is:-ay(PTCP(resultative,-ay)|PST(glide+2SG/PL)) src:v0.2
+SFX T 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(1SG.PST(dial)|PTCP.OBL.PL) src:v0.2
+SFX T 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(PTCP.EZ.OBL.PL) src:v0.2
+SFX T 0 yîme [aeêiîouû] mp:y(GLIDE) is:-îme(1PL.PST(dial.North)) src:v0.2
+SFX T 0 an [^aeêiîouû] is:-an(1SG.PST(dial)|PTCP.OBL.PL) src:v0.2
+SFX T 0 anê [^aeêiîouû] is:-anê(PTCP.EZ.OBL.PL) src:v0.2
+SFX T 0 eya [^aeêiîouû] is:-eya(PTCP.PL+EZ.F) src:v0.2
+SFX T 0 yox [aeêiîouû] ds:-yox(AGT(-yox)) src:v0.2
+SFX T 0 yoxe [aeêiîouû] mp:y(GLIDE) ds:-oxe(AGT+F) src:v0.2
+SFX T 0 yoxê [aeêiîouû] mp:y(GLIDE) ds:-oxê(AGT+EZ.M/PL) src:v0.2
+SFX T 0 yoxî [aeêiîouû] mp:y(GLIDE) ds:-oxî(AGT+OBL.M/DIR.PL) src:v0.2
+SFX T 0 yoxan [aeêiîouû] mp:y(GLIDE) ds:-oxan(AGT+OBL.PL) src:v0.2
+SFX T 0 yoxanê [aeêiîouû] mp:y(GLIDE) ds:-oxanê(AGT+EZ.OBL.PL) src:v0.2
+SFX T 0 yoxa [aeêiîouû] mp:y(GLIDE) ds:-oxa(AGT+EZ.F) src:v0.2
+SFX T 0 yoxo [aeêiîouû] mp:y(GLIDE) ds:-oxo(AGT+EZ.M.ATTR) src:v0.2
+SFX T 0 oxe [^aeêiîouû] ds:-oxe(AGT+F) src:v0.2
+SFX T 0 oxanê [^aeêiîouû] ds:-oxanê(AGT+EZ.OBL.PL) src:v0.2
+SFX T 0 oxa [^aeêiîouû] ds:-oxa(AGT+EZ.F) src:v0.2
+SFX T 0 oxo [^aeêiîouû] ds:-oxo(AGT+EZ.M.ATTR) src:v0.2
+SFX T 0 ayê [^aeêiîouû] is:-ayê(IRR(counterfactual.past.subjunctive,with.bi-)|PTCP(-ay)+PL.PST)
+
+
+
+PFX W Y 54
+PFX W 0 bi . ip:bi-(SBJV|IMP)
+PFX W 0 nê . ip:nê-(NEG)
+PFX W 0 me . ip:me-(PROH|NEG.SBJV)
+PFX W 0 anê . dp:a-(PV:a-(back/open/again)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 danê . dp:da-(PV:da-(down/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 denê . dp:de-(PV:de-(in/into)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 panê . dp:pa-(PV:pa-(onto/at)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 ranê . dp:ra-(PV:ra-(up/forth/open)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 ronê . dp:ro-(PV:ro-(down)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 tanê . dp:ta-(PV:ta-(towards/back)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 wenê . dp:we-(PV:we-(out/up)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 pênê . dp:pê-(PV:pê-(together/attached)) ip:nê-(NEG) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêde . ip:nê-(NEG) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêpa . ip:nê-(NEG) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêra . ip:nê-(NEG) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêro . ip:nê-(NEG) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêta . ip:nê-(NEG) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêwe . ip:nê-(NEG) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 nêpê . ip:nê-(NEG) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 da . dp:da-(PV:da-(down/into))
+PFX W 0 de . dp:de-(PV:de-(in/into))
+PFX W 0 ra . dp:ra-(PV:ra-(up/forth/open))
+PFX W 0 ro . dp:ro-(PV:ro-(down))
+PFX W 0 ta . dp:ta-(PV:ta-(towards/back))
+PFX W 0 to . dp:to-(PV:to-(=ta-,dial))
+PFX W 0 mea . ip:me-(PROH|NEG.SBJV) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 meda . ip:me-(PROH|NEG.SBJV) dp:da-(PV:da-(down/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 mepa . ip:me-(PROH|NEG.SBJV) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 mero . ip:me-(PROH|NEG.SBJV) dp:ro-(PV:ro-(down)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 meta . ip:me-(PROH|NEG.SBJV) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 mewe . ip:me-(PROH|NEG.SBJV) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 mepê . ip:me-(PROH|NEG.SBJV) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 dame . dp:da-(PV:da-(down/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 deme . dp:de-(PV:de-(in/into)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 pame . dp:pa-(PV:pa-(onto/at)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 rame . dp:ra-(PV:ra-(up/forth/open)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 rome . dp:ro-(PV:ro-(down)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 tame . dp:ta-(PV:ta-(towards/back)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 weme . dp:we-(PV:we-(out/up)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 pême . dp:pê-(PV:pê-(together/attached)) ip:me-(PROH|NEG.SBJV) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bia . ip:bi-(SBJV|IMP) dp:a-(PV:a-(back/open/again)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bide . ip:bi-(SBJV|IMP) dp:de-(PV:de-(in/into)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bipa . ip:bi-(SBJV|IMP) dp:pa-(PV:pa-(onto/at)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bira . ip:bi-(SBJV|IMP) dp:ra-(PV:ra-(up/forth/open)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bita . ip:bi-(SBJV|IMP) dp:ta-(PV:ta-(towards/back)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 biwe . ip:bi-(SBJV|IMP) dp:we-(PV:we-(out/up)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 bipê . ip:bi-(SBJV|IMP) dp:pê-(PV:pê-(together/attached)) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 dabi . dp:da-(PV:da-(down/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 debi . dp:de-(PV:de-(in/into)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 pabi . dp:pa-(PV:pa-(onto/at)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 rabi . dp:ra-(PV:ra-(up/forth/open)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 robi . dp:ro-(PV:ro-(down)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 webi . dp:we-(PV:we-(out/up)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+PFX W 0 pêbi . dp:pê-(PV:pê-(together/attached)) ip:bi-(SBJV|IMP) mp:PV+MOOD/NEG.order(preverb.precedes.bi-/nê-/me-)
+ 
+
+SFX W Y 3
+SFX W 0 a . is:-a(COP.1SG/2SG.F/3SG.F|1SG.SBJV)
+SFX W 0 o . is:-o(COP.3SG.M|3SG.SBJV)
+SFX W 0 ê . is:-ê(IMP.2PL|COP.PL|PL.SBJV)
+
+
+
+##########################################################################################
+# END OF MORPHOLOGICAL RULES FOR NOUNS, VERBS, ADJECTIVES AND ADVERBS
+##########################################################################################
+
+
+
+
+############################### Numerals###################################################
+
+# Number compounding rule allowing digit repetition
+
+SFX E Y 18
+SFX E 0 0 [0-9] mp:0(no.overt.suffix)
+SFX E 0 in [^aeêiîouû] ds:-in(ORD(-in/-în))
+SFX E 0 ina [^aeêiîouû] ds:-in(ORD(-in/-în)) is:-a(EZ.F.SG)
+SFX E 0 inan [^aeêiîouû] ds:-in(ORD(-in/-în)) is:-an(OBL.PL)
+SFX E 0 ine [^aeêiîouû] ds:-in(ORD(-in/-în)) is:-e(F|OBL.F.SG)
+SFX E 0 inê [^aeêiîouû] ds:-in(ORD(-in/-în)) is:-ê(EZ.M.SG|EZ.PL)
+SFX E 0 inî [^aeêiîouû] ds:-in(ORD(-in/-în)) is:-î(OBL.M.SG|DIR.PL)
+SFX E 0 yin [aeêiîouû] ds:-yin(ORD(-yin,after.vowel))
+SFX E 0 yina [aeêiîouû] ds:-yin(ORD(-yin,after.vowel)) is:-a(EZ.F.SG)
+SFX E 0 yinan [aeêiîouû] ds:-yin(ORD(-yin,after.vowel)) is:-an(OBL.PL)
+SFX E 0 yine [aeêiîouû] ds:-yin(ORD(-yin,after.vowel)) is:-e(F|OBL.F.SG)
+SFX E 0 yinê [aeêiîouû] ds:-yin(ORD(-yin,after.vowel)) is:-ê(EZ.M.SG|EZ.PL)
+SFX E 0 yinî [aeêiîouû] ds:-yin(ORD(-yin,after.vowel)) is:-î(OBL.M.SG|DIR.PL)
+SFX E i îyin . mp:-i(stem-final.i.deleted) ds:-îyin(ORD(-îyin))
+SFX E i îyina . mp:-i(stem-final.i.deleted) ds:-îyin(ORD(-îyin)) is:-a(EZ.F.SG)
+SFX E i îyinan . mp:-i(stem-final.i.deleted) ds:-îyin(ORD(-îyin)) is:-an(OBL.PL)
+SFX E i îyinê . mp:-i(stem-final.i.deleted) ds:-îyin(ORD(-îyin)) is:-ê(EZ.M.SG|EZ.PL)
+SFX E i îyinî . mp:-i(stem-final.i.deleted) ds:-îyin(ORD(-îyin)) is:-î(OBL.M.SG|DIR.PL)
+
+############################ ADPOSITIONS' ‘EZAFE’#########################################
+
+
+
+#SFX P Y 2
+#SFX P 0 ê [^aeêiîouû] .
+#SFX P 0 yê [aeêiîouû] .
+
+
+############################ PRONOUN' ‘OBLIQE’############################################
+
+
+SFX B Y 11
+SFX B 0 i [^aeêiîouû] is:-i(OBL(pronoun))
+SFX B 0 î [^aeêiîouû] is:-î(OBL(pronoun)|COP.2SG.M)
+SFX B 0 e [^aeêiîouû] is:-e(OBL.F(pronoun))
+SFX B 0 an [^aeêiîouû] is:-an(OBL.PL(pronoun))
+SFX B 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL(pronoun))
+SFX B 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX B 0 o [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX B 0 a [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX B 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(OBL(pronoun)|COP.2SG.M) src:v0.2
+SFX B 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX B 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+
+
+
+############################ PUNCTUATION##################################################
+
+
+#PFX H Y 1
+#PFX H 0 1
+
+#SFX H Y 1
+#SFX H 0 1
+
+
+
+############################ LOCATION ##################################################
+
+
+#SFX J Y 4
+#SFX J 0 ij [^aeêiîouû] sfx:-ij_attributive .
+#SFX J 0 yij [aêîouû] sfx:-ij_attributive .
+#SFX J e ij e sfx:-ij sfx:-ij_attributive .
+#SFX J i ij i sfx:-ij sfx:-ij_attributive .
+
+
+
+PFX A Y 3
+PFX A 0 nê . ip:nê-(NEG) src:v0.2
+PFX A 0 ne . ip:ne-(NEG(adjectival/lexical)) src:v0.2
+PFX A 0 bê . dp:bê-(PRIV(without)) src:v0.2
+
+PFX X Y 4
+PFX X 0 nê . ip:nê-(NEG) src:v0.2
+PFX X 0 ni . ip:ni-(NEG(dial)) src:v0.2
+PFX X 0 me . ip:me-(PROH|NEG.SBJV) src:v0.2
+PFX X 0 bi . ip:bi-(SBJV|IMP) src:v0.2
+
+SFX Z Y 17
+SFX Z 0 î [^aeêiîouû] is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) src:v0.2
+SFX Z 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX Z 0 a [^aeêiîouû] is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX Z 0 e [^aeêiîouû] is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) src:v0.2
+SFX Z 0 an [^aeêiîouû] is:-an(OBL.PL) src:v0.2
+SFX Z 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL) src:v0.2
+SFX Z 0 o [^aeêiîouû] is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX Z 0 yî [aeêiîouû] mp:y(GLIDE) is:-î(OBL.M.SG|DIR.PL|COP.2SG.M|ABSTR(-î)|NISBA(-î,adjectival)) src:v0.2
+SFX Z 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX Z 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(EZ.F.SG|COP.1SG|COP.2SG.F|COP.3SG.F|OBL.F.SG(dial.South)) src:v0.2
+SFX Z 0 ye [aeêiîouû] mp:y(GLIDE) is:-e(OBL.F.SG|F(adjective.agreement)|EZ.PL.INDF|COP(dial)) src:v0.2
+SFX Z 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(OBL.PL) src:v0.2
+SFX Z 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(EZ.OBL.PL) src:v0.2
+SFX Z 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(EZ.M.SG.ATTR|VOC.M.SG|COP.3SG.M) src:v0.2
+SFX Z 0 y [aeêiîouû] mp:y(GLIDE(y)|OBL.M.SG/DIR.PL(after.vowel,reduced)) src:v0.2
+SFX Z 0 ' [^aeêiîouû] mp:'(ELISION(apostrophe)) src:v0.2
+SFX Z 0 y' [aeêiîouû] mp:y(GLIDE) mp:'(ELISION(apostrophe)) src:v0.2
+
+SFX K Y 5
+SFX K 0 anê [^aeêiîouû] is:-anê(EZ.OBL.PL) src:v0.2
+SFX K 0 ê [^aeêiîouû] is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+SFX K 0 yan [aeêiîouû] mp:y(GLIDE) is:-an(OBL.PL) src:v0.2
+SFX K 0 yanê [aeêiîouû] mp:y(GLIDE) is:-anê(EZ.OBL.PL) src:v0.2
+SFX K 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(EZ.M.SG|EZ.PL|VOC.F.SG|INDF(dial,<-êk)|COP.PL|COP.2SG.M(dial.South)) src:v0.2
+
+PFX M Y 1
+PFX M 0 bê . dp:bê-(PRIV(without)) src:v0.2
+
+PFX F Y 1
+PFX F 0 bê . dp:bê-(PRIV(without)) src:v0.2
+
+PFX S Y 5
+PFX S 0 bi . ip:bi-(SBJV|IMP) src:v0.2
+PFX S 0 me . ip:me-(PROH|NEG.SBJV) src:v0.2
+PFX S 0 nê . ip:nê-(NEG) src:v0.2
+PFX S 0 ni . ip:ni-(NEG(dial)) src:v0.2
+PFX S 0 b . ip:b-(SBJV/IMP(bi-,before.vowel)) src:v0.2
+
+SFX S Y 15
+SFX S 0 o [^aeêiîouû] is:-o(3SG.SBJV|3SG.M.SBJV) src:v0.2
+SFX S 0 a [^aeêiîouû] is:-a(1SG.SBJV|3SG.F.SBJV(dial)|2SG.F.SBJV(dial)) src:v0.2
+SFX S 0 ê [^aeêiîouû] is:-ê(1PL.SBJV|2PL.SBJV|3PL.SBJV|IMP.2PL) src:v0.2
+SFX S 0 e [^aeêiîouû] is:-e(IMP.2SG|1PL.SBJV(dial.South)) src:v0.2
+SFX S 0 îme [^aeêiîouû] is:-îme(1PL.SBJV(dial)) src:v0.2
+SFX S 0 êne [^aeêiîouû] is:-êne(IRR(counterfactual/past.subjunctive)|PST.IPFV(past.progressive/habitual)|IRR(counterfactual)) src:v0.2
+SFX S 0 ero [^aeêiîouû] mp:er(SBJV.STEM(-er-augment,dial)) is:-o(3SG.SBJV|3SG.M.SBJV) src:v0.2
+SFX S 0 era [^aeêiîouû] mp:er(SBJV.STEM(-er-augment,dial)) is:-a(1SG.SBJV|3SG.F.SBJV(dial)|2SG.F.SBJV(dial)) src:v0.2
+SFX S 0 erê [^aeêiîouû] mp:er(SBJV.STEM(-er-augment,dial)) is:-ê(1PL.SBJV|2PL.SBJV|3PL.SBJV|IMP.2PL) src:v0.2
+SFX S 0 ên [^aeêiîouû] is:-ên(IRR(counterfactual,reduced)|IMP.2PL(dial)|PST.IPFV(reduced,dial)|IRR(reduced)) src:v0.2
+SFX S 0 enê [^aeêiîouû] is:-en(PRS(-en-,imperfective)|INF(short,-en,dial)) is:-ê(1PL.SBJV|2PL.SBJV|3PL.SBJV|IMP.2PL) src:v0.2
+SFX S 0 yo [aeêiîouû] mp:y(GLIDE) is:-o(3SG.SBJV|3SG.M.SBJV) src:v0.2
+SFX S 0 ya [aeêiîouû] mp:y(GLIDE) is:-a(1SG.SBJV|3SG.F.SBJV(dial)|2SG.F.SBJV(dial)) src:v0.2
+SFX S 0 yê [aeêiîouû] mp:y(GLIDE) is:-ê(1PL.SBJV|2PL.SBJV|3PL.SBJV|IMP.2PL) src:v0.2
+SFX S 0 ye [aeêiîouû] mp:y(GLIDE) is:-e(IMP.2SG|1PL.SBJV(dial.South)) src:v0.2
+
+# END OF AFF FILE
+# ========================================================================================
+# Copyright 2025 Veysel YILDIZHAN <vyildizhan@outlook.com> and Sina Ahmadi <ahmadi.sina@outlook.com>
+# ========================================================================================
+
+
+
+
+
