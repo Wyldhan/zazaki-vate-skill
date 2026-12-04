@@ -41,6 +41,7 @@ Copy this folder into your project's skills directory (e.g., `.claude/skills/`, 
 python3 scripts/verb_lookup.py kerdene
 python3 scripts/verb_lookup.py kerd --slot past
 python3 scripts/word_check.py kerdene bîyayene
+python3 scripts/sentence_check.py --stdin --review < file.txt
 echo "text" | python3 scripts/word_check.py --stdin --summary
 ```
 
@@ -60,24 +61,43 @@ Bu klasörü projenin skill dizinine kopyala (ör. `.claude/skills/`, `.agent/sk
 python3 scripts/verb_lookup.py kerdene
 python3 scripts/verb_lookup.py kerd --slot past
 python3 scripts/word_check.py kerdene bîyayene
+python3 scripts/sentence_check.py --stdin --review < dosya.txt
 echo "metin" | python3 scripts/word_check.py --stdin --summary
 ```
 
 ## Corpus test (v1.2.1)
 
-Tested on the Vate corpus *75 sayı KV.txt* (1,655,392 tokens):
+Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
+
+`scripts/word_check.py`:
 
 | Status | Tokens | Share |
 |---|---|---|
-| known | 1,473,209 | 88.99% |
-| unknown | 100,055 | 6.04% |
+| known | 1,477,096 | 89.23% |
+| unknown | 101,358 | 6.12% |
 | variant | 62,799 | 3.79% |
-| dialect | 19,250 | 1.16% |
+| dialect | 14,060 | 0.85% |
 | nonstandard | 79 | 0.005% |
+
+`scripts/sentence_check.py --review` (9,633 sentences flagged):
+
+| Level | ID | Flags | Per 1,000 sentences |
+|---|---|---|---|
+| warn | PUNCT-COMMA | 2,635 | 20.7 |
+| warn | KURM-LEX | 574 | 4.5 |
+| warn | PRON-FORM | 162 | 1.3 |
+| warn | SEM-SEBAKE | 25 | 0.2 |
+| review | PRON-EY | 4,386 | 34.4 |
+| review | EZ-STACK | 1,013 | 7.9 |
+| review | KURM-LEX | 965 | 7.6 |
+| review | PRON-CI | 783 | 6.1 |
+| review | ORDER-STACK | 505 | 4.0 |
+| review | KURM-DI | 308 | 2.4 |
+| review | ORDER-POST | 8 | 0.1 |
 
 ## Version history
 
-- **1.2.1 (current):** Affix-aware `word_check.py` with `dialect` status and `--summary`; updated rules in `SKILL.md` and `references/`.
+- **1.2.1 (current):** Affix-aware `word_check.py` with `dialect` status and `--summary`; sentence-level `sentence_check.py`; updated rules in `SKILL.md` and `references/`.
 - **1.0.0 (previous):** Initial release. Archived in `archive/v1.0.0/` and tagged `v1.0.0`.
 
 ## Sources & Acknowledgments
