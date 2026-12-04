@@ -57,9 +57,9 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 | Kimlik | Düzey | Yakaladığı kalıp | Kural kaynağı |
 |---|---|---|---|
 | `PRON-FORM` | warn | `neyî, eyî, vê, vî, man, şiman` | SKILL §1.3 |
-| `ORDER-POST` | warn | tümce başında `ra, rê, der, reyde` | morphology §4 |
-| `ORDER-STACK` | warn | `bi ... ra`, `seba ... rê` (en çok üç sözcük arayla) | morphology §4 |
-| `EZ-STACK` | warn | art arda üç veya daha fazla `-ê` isim (başlıkta serbest) | §1 |
+| `ORDER-POST` | review | tümce başında `ra, rê, der, reyde` | morphology §4 |
+| `ORDER-STACK` | review | `bi ... ra`, `seba ... rê` (en çok iki sözcük arayla) | morphology §4 |
+| `EZ-STACK` | review | art arda üç veya daha fazla `-ê` isim (başlıkta serbest) | §1 |
 | `SEM-SEBAKE` | warn | bir tümcede iki kez `seba ke` | §1 |
 | `PUNCT-COMMA` | warn | `ke, û, la, labelê, ge, hem, yan, ne` yanında virgül | SKILL §1.13 |
 | `KURM-LEX` | warn / review | §2 tablosundaki tek sözcüklü Kurmancca girdiler (tablo çalışma anında bu dosyadan okunur); sözlükte de varsa review | §2 |
@@ -76,3 +76,27 @@ Sınırlılıklar (veriyle doğrulanmıştır):
 - Ergativlik denetlenmez. Sözlük etiketleri bunun için güvenilir değil: `nan` (ekmek) geçişli geçmiş kökü olarak etiketli, `şîya` ve `ameye` hem geçişli hem geçişsiz görünüyor, `werd`/`kerd` aynı zamanda isim. Geçişlilik için kaynak çalışma kitabından küratörlü bir liste gerekir.
 - Eril baş isimde `-e → -eyê`, dişil baş isimde `-e` düşmesi (morphology §3, madde 2) ile sözcüksel `-e → -a/-eya` istisnaları (madde 7) birbiriyle etkileşir. Madde 7'deki istisna listesi kapalı değildir; bu yüzden ezafe biçimi sözlükten otomatik denetlenmez.
 - `mi` / `min` (ünlüden önce) kuralının kapsamı kaynakta belirtilmemiş (özne mi, sahip mi). Betik bu kuralı denetlemez.
+
+KKV.txt derlemi (127.477 cümle, `--review` açık) üzerindeki oranlar, 1.000 cümlede:
+
+| Düzey | Kimlik | Oran |
+|---|---|---|
+| warn | `PUNCT-COMMA` | 20,7 |
+| warn | `PRON-FORM` | 1,3 |
+| warn | `SEM-SEBAKE` | 0,2 |
+| warn | `KURM-LEX` (sözlükte olmayan) | 0,1 |
+| review | `KURM-LEX` (sözlükte da olan) | 39,5 |
+| review | `PRON-EY` | 34,4 |
+| review | `EZ-STACK` | 7,9 |
+| review | `PRON-CI` | 6,1 |
+| review | `ORDER-STACK` | 4,0 |
+| review | `KURM-DI` | 2,4 |
+| review | `ORDER-POST` | 0,1 |
+
+Bu oranlar doğru uyarı oranı değildir; derlem altın standart değildir (Kurmancca ve lehçe cümleler içerir). Derlemden öğrenilen ve kuralları değiştiren bulgular:
+
+- `ORDER-POST` ve `ORDER-STACK` önce `warn` idi. Derlemde `ra`/`rê` tümce başında çoğunlukla isimdir (`Ra û rêçe`, `Rê şîo`) veya ikilemedir (`Ra - ray`); `bi xo ra`, `bi mi ra`, `seba ma rê` gibi kalıplar çok yaygındır. Bu yüzden ikisi review oldu ve `der` (isim: `Der û cîran`) listeden çıkarıldı.
+- `EZ-STACK`: üç `-ê` isim zinciri yerli metinde de sık (`tayê dewanê Licê`). Çeviri stratejisi kuralıdır; yazılmış Kirmanckîyi hata saymaz. `lê lê lê lê` gibi tekrarlar ve iki harfli işlev sözcükleri (`pê, rê, lê`) sayılmaz.
+- `PRON-CI` ve `PRON-EY`: önceki sözcük fiil biçimi (`da ci`, `dana ci`) veya edat (`ra ci`) ise susar.
+- `bo` sözlükte fiil çözümlemesi de taşır (`be` + `-o`); `Xêrê Heqî ro şima bo` gibi cümlelerde Kurmancca `bo` değil, `bîyene` biçimidir. `KURM-LEX` bu yüzden review verir.
+- **Tutarsızlık:** SKILL §1.13 virgül listesinde `labelê` geçerli bağlaç olarak sayılıyor, §2 tablosu ise `labelê / lê → la` diyerek Kurmancca sayıyor. Derlemde `labelê` yaklaşık 2.000 kez geçiyor. Hangisinin geçerli olduğu kaynaktan karara bağlanmalı.

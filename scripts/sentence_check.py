@@ -5,7 +5,8 @@ Flags candidates only. It never rewrites text and never guesses a correction
 beyond the replacement the rule files themselves give. Every issue carries a
 level:
 
-  warn    a mechanical pattern that a written rule forbids
+  warn    a mechanical pattern that a written rule forbids and that
+          real text rarely contains for another reason
   review  a pattern that is only a prompt for a human decision (hidden unless
           --review is given)
 
@@ -44,7 +45,8 @@ SPLIT_RE = re.compile(r"(?<=[.!?…])\s+(?=[A-ZÇŞÎÊÛ\"“«(–-])")
 EZAFE_END = ("ê", "yê", "a", "ya", "anê", "îşê")
 STACK_END = ("ê",)  # covers yê, îşê, anê
 STACK_STOP = {"nê", "ê", "yê", "bê", "wa", "ke", "û", "la"}
-POSTPOSITIONS_INITIAL = {"ra", "rê", "der", "reyde"}
+POSTPOSITIONS_INITIAL = {"ra", "rê", "reyde"}
+POSTPOSITIONS = {"ra", "rê", "de", "der", "ro", "ya", "a", "reyde", "ser"}
 
 # Forbidden pronoun forms (SKILL §1.3) with the obliques the pronoun table gives.
 PRON_FORBIDDEN = {
@@ -99,6 +101,11 @@ class SentenceChecker:
         return any(t.startswith("po:noun") or t == "po:adj"
                    for a in self.analyses(tok) for t in a[2][3])
 
+    def head(self, tok):
+        """Plausible ezafe head: a noun/adjective that is no verb form or postposition."""
+        return (tok.lower() not in POSTPOSITIONS and self.nounish(tok)
+                and not any("po:verb" in a[2][3] for a in self.analyses(tok)))
+
     # -- one sentence -------------------------------------------------------
     def check(self, sentence):
         issues = []
@@ -125,27 +132,29 @@ class SentenceChecker:
 
         for i in range(1, n):
             if low[i] == "ci" and low[i - 1].endswith(EZAFE_END) \
-                    and self.nounish(toks[i - 1]) and (i + 1 >= n or low[i + 1] != "rê"):
+                    and self.head(toks[i - 1]) and (i + 1 >= n or low[i + 1] != "rê"):
                 add("PRON-CI", "review", f"{toks[i-1]} {toks[i]}",
                     "`ci` yalnızca yönelme içindir; sahiplik için xo veya ey/aye")
             if low[i] in ("ey", "aye") and low[i - 1].endswith(EZAFE_END) \
-                    and self.nounish(toks[i - 1]):
+                    and self.head(toks[i - 1]):
                 add("PRON-EY", "review", f"{toks[i-1]} {toks[i]}",
                     "sahip cümlenin öznesiyse xo; ey/aye yalnızca farklı kişiyse")
 
         if n and low[0] in POSTPOSITIONS_INITIAL:
-            add("ORDER-POST", "warn", toks[0],
-                "ard edat tümce başında; oblik isimden sonra gelir")
+            add("ORDER-POST", "review", toks[0],
+                "ard edat tümce başında olabilir mi? (`ra`, `rê` isim de olabilir: yol; "
+                "`ra - ray` ikilemesi); edat oblik isimden sonra gelir")
         for opener, closer in (("bi", "ra"), ("seba", "rê")):
             for i, t in enumerate(low):
                 if t != opener:
                     continue
-                for j in range(i + 1, min(n, i + 5)):
+                for j in range(i + 1, min(n, i + 4)):
                     if low[j] in ",;:":
                         break
                     if low[j] == closer:
-                        add("ORDER-STACK", "warn", " ".join(toks[i:j + 1]),
-                            f"`{opener}` ve `{closer}` birlikte kullanılmaz")
+                        add("ORDER-STACK", "review", " ".join(toks[i:j + 1]),
+                            f"`{opener}` ve `{closer}` birlikte: kural yığmayı yasaklar, "
+                            "ama `bi xo ra`, `seba ma rê` gerçek metinde yaygın; bağlama bak")
                         break
         for opener, closer, iid in (("di", "de", "KURM-DI"), ("bi", "re", "KURM-DI")):
             for i, t in enumerate(low):
@@ -161,13 +170,14 @@ class SentenceChecker:
 
         run = []
         for i in range(n + 1):
-            ok = (i < n and low[i].endswith(STACK_END) and low[i] not in STACK_STOP
+            ok = (i < n and len(low[i]) > 2 and low[i].endswith(STACK_END)
+                  and low[i] not in STACK_STOP and (not run or low[i] != low[run[-1]])
                   and self.nounish(toks[i]))
             if ok:
                 run.append(i)
             else:
                 if len(run) >= 3:
-                    add("EZ-STACK", "warn", " ".join(toks[k] for k in run),
+                    add("EZ-STACK", "review", " ".join(toks[k] for k in run),
                         "üç veya daha fazla art arda -ê isim; sonlu tümceye çevir "
                         "(başlıkta basit -ê ezafesi serbest)")
                 run = []

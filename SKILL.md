@@ -48,7 +48,7 @@ Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, ya
 - Çıktıdaki `chars` alanı 31 harf dışı karakter (`ğ ü ö ı İ ’`) bildirir. Özel ad ve alıntıda beklenir; Kirmanckî sözcükte hata sayılır.
 - Uzun metinde `--summary` kullan: durum sayıları ve en sık sorunlar gelir.
 - Aynı çekimli biçim birden fazla lemmaya ait olabilir. Bağlama göre seç; belirsizse söyle.
-- `sentence_check.py` yalnızca işaretler, düzeltme uydurmaz; yalnızca cümlesi döner. Varsayılan çıktı `warn` düzeyidir (yazılı kuralın yasakladığı kalıp). `--review` bağlama bakmayı gerektiren ipuçlarını da ekler (`PRON-EY`, `PRON-CI`, `KURM-DI`, sözlükte de olan Kurmancca sözcük). `word_check.py` `neyî, eyî, man, şiman` gibi yasaklı zamirleri `known` sayar; bunları yakalayan `sentence_check.py`'dir.
+- `sentence_check.py` yalnızca işaretler, düzeltme uydurmaz; yalnızca cümlesi döner. Varsayılan çıktı `warn` düzeyidir (yazılı kuralın yasakladığı kalıp). `--review` bağlama bakmayı gerektiren ipuçlarını da ekler (`PRON-EY`, `PRON-CI`, `EZ-STACK`, `ORDER-POST`, `ORDER-STACK`, `KURM-DI`, sözlükte de olan Kurmancca sözcük). `word_check.py` `neyî, eyî, man, şiman` gibi yasaklı zamirleri `known` sayar; bunları yakalayan `sentence_check.py`'dir.
 - `sentence_check.py` ergativliği (özne yalın/oblik) denetlemez: sözlükteki geçişlilik etiketleri güvenilir değil. Bunu 6. maddedeki listeyle elle kontrol et.
 
 ## 3. Referans dosyaları
