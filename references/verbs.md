@@ -15,7 +15,7 @@ Her fiil için 13 yuva var: `verbal_noun, past, past_neg, imperfect, imperfect_n
 Kaynak tablo üç biçimde ayrıştırılır:
 - Tek kelime lemma ile bölü (`bîyene/bîyayene`) → `bîyene` lemma, `bîyayene` alternatif lemma.
 - Çok kelimeli lemma (`çarix/çarixî deştene`) bölünmez, tam dize anahtar olur.
-- Aynı lemma iki satırda farklı yazımla geçerse alternatifler birleştirilir ve `CHANGELOG.md` içinde kayıt altına alınır.
+- Aynı lemma iki satırda farklı yazımla geçerse alternatifler birleştirilir ve değişiklik `README.md` içindeki sürüm geçmişine yazılır.
 
 ## 2. Fiil kuralları
 

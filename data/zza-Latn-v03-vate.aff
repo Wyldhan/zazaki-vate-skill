@@ -1,6 +1,6 @@
 # =======================================================================================
 # PROFILE: zza-Latn-v03-vate (Vate standard). Derived from zza-Latn-v03 by
-# tools/build_vate_aff.py; every dropped rule is listed in data/aff_changelog.tsv.
+# (build script and dropped-rule list are not part of this repository).
 # =======================================================================================
 # =======================================================================================
 #                    Spell detection and correction for Zazaki
