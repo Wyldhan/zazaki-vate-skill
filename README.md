@@ -10,6 +10,7 @@ A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazak
 | `references/` | Detailed rules: orthography, morphology, verbs, syntax and translation |
 | `scripts/verb_lookup.py` | Verb lemma or inflected-form lookup (JSON output) |
 | `scripts/word_check.py` | Word check against the Vate dictionary and affix file |
+| `scripts/sentence_check.py` | Sentence-level check: pronouns, ezafe stacks, postposition order, commas, Kurmancî words |
 | `data/` | Runtime data: verb database (`verbs.json`), Vate affix profile (`zza-Latn-v03-vate.aff`, profile `zza-Latn-v03-vate`), dictionary (`zza-Latn-v03.dic`) |
 | `archive/` | Previous versions. `archive/v1.0.0/` keeps its original MIT notice; the current license is CC BY-SA 4.0 (see [License](#license)) |
 
