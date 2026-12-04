@@ -32,7 +32,7 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 | `dîsa` | `reyna` |
 | `engust` | `bêçik` |
 | `nêrî / nihêrîn` | `ewnîyayene` |
-| `labelê / lê` (bağlaç) | `la` |
+| `lê` (bağlaç) | `la` |
 | `di X de` | `X de` |
 | `li tenişt` | `hetê X de` |
 | `mijar` | `babet` |
@@ -46,6 +46,8 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 | `bêheqî` | `bêpereyî` |
 | `hevpar / hevbeş` | `hempar` |
 | `pîşeyî` | `meslegî` (`meslegdaran`) |
+
+Kirmanckî olarak onaylananlar (işaretleme): `labelê`, `la`, `ne...ne` ve fiil biçimindeki `bo` (`bîyene` dilek kipi, ör. `ro şima bo`). `bo` yalnızca edat olarak (Kurmancca "için") sızıntıdır.
 
 ## 3. Kurumsal ve künye terimleri
 
@@ -85,7 +87,7 @@ KKV.txt derlemi (127.477 cümle, `--review` açık) üzerindeki oranlar, 1.000 c
 | warn | `PRON-FORM` | 1,3 |
 | warn | `SEM-SEBAKE` | 0,2 |
 | warn | `KURM-LEX` (sözlükte olmayan) | 0,1 |
-| review | `KURM-LEX` (sözlükte da olan) | 39,5 |
+| review | `KURM-LEX` (sözlükte da olan) | 13,7 |
 | review | `PRON-EY` | 34,4 |
 | review | `EZ-STACK` | 7,9 |
 | review | `PRON-CI` | 6,1 |
@@ -98,5 +100,5 @@ Bu oranlar doğru uyarı oranı değildir; derlem altın standart değildir (Kur
 - `ORDER-POST` ve `ORDER-STACK` önce `warn` idi. Derlemde `ra`/`rê` tümce başında çoğunlukla isimdir (`Ra û rêçe`, `Rê şîo`) veya ikilemedir (`Ra - ray`); `bi xo ra`, `bi mi ra`, `seba ma rê` gibi kalıplar çok yaygındır. Bu yüzden ikisi review oldu ve `der` (isim: `Der û cîran`) listeden çıkarıldı.
 - `EZ-STACK`: üç `-ê` isim zinciri yerli metinde de sık (`tayê dewanê Licê`). Çeviri stratejisi kuralıdır; yazılmış Kirmanckîyi hata saymaz. `lê lê lê lê` gibi tekrarlar ve iki harfli işlev sözcükleri (`pê, rê, lê`) sayılmaz.
 - `PRON-CI` ve `PRON-EY`: önceki sözcük fiil biçimi (`da ci`, `dana ci`) veya edat (`ra ci`) ise susar.
-- `bo` sözlükte fiil çözümlemesi de taşır (`be` + `-o`); `Xêrê Heqî ro şima bo` gibi cümlelerde Kurmancca `bo` değil, `bîyene` biçimidir. `KURM-LEX` bu yüzden review verir.
-- **Tutarsızlık:** SKILL §1.13 virgül listesinde `labelê` geçerli bağlaç olarak sayılıyor, §2 tablosu ise `labelê / lê → la` diyerek Kurmancca sayıyor. Derlemde `labelê` yaklaşık 2.000 kez geçiyor. Hangisinin geçerli olduğu kaynaktan karara bağlanmalı.
+- `bo` sözlükte fiil çözümlemesi de taşır (`be` + `-o`). Edat olarak her zaman bir tümleç alır; bu yüzden tümce sonunda veya noktalamadan önce duran `bo` fiil sayılır ve işaretlenmez. Diğer konumlarda `KURM-LEX` review verir.
+- `labelê`, `la` ve `ne...ne` Kirmanckî olarak onaylandı; §2 tablosunda yalnızca `lê` kaldı.

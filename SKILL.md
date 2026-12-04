@@ -25,7 +25,7 @@ Bu skill, Vate standardına (*ziwano nuştekî*) göre Kirmanckî metinleri dene
 9. **Ekler:** Eril, dişil ve çoğul ezafe ve belirlilik için bkz. `references/morphology.md`. `-ên` yapılmış olma, `-in` içerme. `-în` **ek olarak** yasak; kök sonu `-în` sözlüktedir (`bîn, çîn, dîn, senîn`).
 10. **Soyut isim:** `-îye` (`azadîye`). `-ey` soyut isim eki olarak yasak; kök sonu `-ey` sözlüktedir (`qisey, biney, serey, namey`).
 11. **Üstünlük:** `tewr`. Karşılaştırma: `-êr / -yêr`. Güney lehçesinde `-êr` belirsizlik eki de olabilir (`keynekêr`).
-12. **Kurmancca sızıntısı:** `bo, şax, mijar, gelek, parastene` ve `di X de` kalıbını tespit et, standardıyla değiştir (`references/syntax_and_translation.md` §2). `bi, di, ez` Kirmanckî'de de vardır; tek başına işaretleme, yalnızca Kurmancca kalıp içinde (`bi X re`, `di X de`) bağlama bak.
+12. **Kurmancca sızıntısı:** `bo` (fiil biçimi değilse), `şax, mijar, gelek, parastene` ve `di X de` kalıbını tespit et, standardıyla değiştir (`references/syntax_and_translation.md` §2). `labelê`, `la`, `ne...ne` ve fiil biçimindeki `bo` (`bîyene`) Kirmanckîdir; işaretleme. `bi, di, ez` Kirmanckî'de de vardır; tek başına işaretleme, yalnızca Kurmancca kalıp içinde (`bi X re`, `di X de`) bağlama bak.
 13. **Virgül yasağı:** `ke, û, la, labelê, hem...hem, yan...yan, ne...ne` ve seri eylemlerin önünde ve sonunda virgül konmaz.
 
 ## 2. Hangi betiği ne zaman kullanmalısın
@@ -84,7 +84,7 @@ Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, ya
 5. **Ergativlik:** Geçişli geçmişte özne oblik, fiil nesneye uyuyor mu? Geçişsiz ve dilek kipinde özne yalın mı?
 6. **Fiiller:** Tek olaylı geçmişte `-o` ortacı yok mu? Dilek kipinde 2. tekil `-e` veya `-î`, 1. çoğul `-ê` veya `-îme`? Emir kipinde `-î` yok mu? Fiil-başta düzen (`kerd berz`)?
 7. **Sözdizimi:** Üç ve daha fazla `-ê/-yê/-îşê` yığını sonlu fiille yeniden yazıldı mı? İlgi kalıplarında bağlayıcı kullanıldı mı?
-8. **Kurmancca:** §2'deki sözcüklerden hiçbiri kalmadı mı (`bo, şax, mijar, gelek, parastene, di X de`)?
+8. **Kurmancca:** §2'deki sözcüklerden hiçbiri kalmadı mı (`bo` fiil değilse, `şax, mijar, gelek, parastene, di X de`)?
 
 ## 7. Kararlar (Vate standardı için)
 

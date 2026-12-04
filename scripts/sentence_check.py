@@ -125,6 +125,8 @@ class SentenceChecker:
                 add("PRON-FORM", "warn", toks[i], "yasaklı zamir biçimi",
                     PRON_FORBIDDEN[t])
             elif t in self.kurm:
+                if t == "bo" and (i + 1 >= n or low[i + 1] in ",;:"):
+                    continue  # clause-final `bo` is the bîyene verb; the preposition takes a complement
                 known = self.chk.check(t).get("status") == "known"
                 add("KURM-LEX", "review" if known else "warn", toks[i],
                     "Kurmancca sözcük" + (" (sözlükte de var, bağlama bak)" if known else ""),
