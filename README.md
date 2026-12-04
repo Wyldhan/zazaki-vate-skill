@@ -32,6 +32,25 @@ python3 scripts/word_check.py kerdene bîyayene
 echo "text" | python3 scripts/word_check.py --stdin --summary
 ```
 
+### Türkçe kullanım
+
+**Seçenek 1: Ham GitHub bağlantısı (herhangi bir sohbet modeli)**
+`SKILL.md` dosyasının ham URL'sini istemine ya da sistem talimatlarına yapıştır:
+
+> *"`https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` dosyasındaki kurallara göre aşağıdaki metni Kirmanckî (Zazakî) Vate standardına uygun olarak redakte et / çevir ve yanıtlamadan önce §6 kontrol listesini uygula."*
+
+**Seçenek 2: Agent skill'leri / IDE entegrasyonu**
+Bu klasörü projenin skill dizinine kopyala (ör. `.claude/skills/`, `.agent/skills/`).
+
+**Betikler**
+
+```
+python3 scripts/verb_lookup.py kerdene
+python3 scripts/verb_lookup.py kerd --slot past
+python3 scripts/word_check.py kerdene bîyayene
+echo "metin" | python3 scripts/word_check.py --stdin --summary
+```
+
 ## Corpus test (v1.2.1)
 
 Tested on the Vate corpus *75 sayı KV.txt* (1,655,392 tokens):
