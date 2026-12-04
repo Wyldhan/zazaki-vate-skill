@@ -1,41 +1,60 @@
-# Zazaki (Kirmanckî) Vate Standard — AI Proofreading & Translation Skill (v.1)
+# Zazaki (Kirmanckî) Vate Standard — Proofreading & Translation Skill (v1.2.1)
 
+A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazakî)** according to the **Vate** written standard. The main file is `SKILL.md`; `references/`, `scripts/` and `data/` are its supporting files.
 
-A compact, model-agnostic skill file (`SKILL.md`) for proofreading, editing, and translating into **Kirmanckî (Zazakî)** according to the **Vate** written standard. Designed for minimal token overhead and maximum accuracy across any LLM (ChatGPT, Claude, Gemini, Cursor, Antigravity, Codex, etc.).
+## Layout
+
+| Path | Contents |
+|---|---|
+| `SKILL.md` | Skill entry point (core rules) |
+| `references/` | Detailed rules: orthography, morphology, verbs, syntax and translation |
+| `scripts/verb_lookup.py` | Verb lemma or inflected-form lookup (JSON output) |
+| `scripts/word_check.py` | Word check against the Vate dictionary and affix file |
+| `data/` | Runtime data: verb database, Vate affix profile, dictionary |
+| `archive/` | Previous versions |
 
 ## Usage
 
-### Option 1: Raw GitHub Link (Any Chat LLM)
+### Option 1: Raw GitHub link (any chat LLM)
 Paste the raw URL of `SKILL.md` into your prompt or system instructions:
 
-> *"Follow the rules in `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §11 audit checklist before answering."*
+> *"Follow the rules in `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §6 checklist before answering."*
 
-### Seçenek 1 (Türkçe Kullanım): Raw GitHub Linki ile (Herhangi Bir Yapay Zekâ)
-Herhangi bir yapay zekâ sohbetine (ChatGPT, Claude, Gemini vb.) `SKILL.md` dosyasının Raw GitHub bağlantısını verip şu talimatı eklemeniz yeterlidir:
+### Option 2: Agent skills / IDE integration
+Copy this folder into your project's skills directory (e.g., `.claude/skills/`, `.agent/skills/`).
 
-> *"Aşağıdaki metni `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` dosyasındaki kurallara göre Kirmanckî (Zazakî) Vate standardına uygun şekilde redakte et / Türkçeden Zazacaya çevir ve yanıtlamadan önce §11 denetim listesini uygula."*
+### Scripts
 
-### Option 2: Agent Skills / IDE Integration
-Copy `SKILL.md` into your project's skills directory (e.g., `.agent/skills/`, `.claude/skills/`, or your custom rules folder).
+```
+python3 scripts/verb_lookup.py kerdene
+python3 scripts/verb_lookup.py kerd --slot past
+python3 scripts/word_check.py kerdene bîyayene
+echo "text" | python3 scripts/word_check.py --stdin --summary
+```
 
-## Sürüm 1.2.1 ve sınama
+## Corpus test (v1.2.1)
 
-Yeni betik bir Vate derlemi olan **75 sayı KV.txt** üzerinde sınandı (toplam 1.655.392 sözcük):
+Tested on the Vate corpus *75 sayı KV.txt* (1,655,392 tokens):
 
-| Durum | Sözcük sayısı | Oran |
+| Status | Tokens | Share |
 |---|---|---|
-| known | 1.473.209 | %88,99 |
-| unknown | 100.055 | %6,04 |
-| variant | 62.799 | %3,79 |
-| dialect | 19.250 | %1,16 |
-| nonstandard | 79 | %0,005 |
+| known | 1,473,209 | 88.99% |
+| unknown | 100,055 | 6.04% |
+| variant | 62,799 | 3.79% |
+| dialect | 19,250 | 1.16% |
+| nonstandard | 79 | 0.005% |
 
+## Version history
+
+- **1.2.1 (current):** Affix-aware `word_check.py` with `dialect` status and `--summary`; updated rules in `SKILL.md` and `references/`.
+- **1.0.0 (previous):** Initial release. Archived in `archive/v1.0.0/` and tagged `v1.0.0`.
 
 ## Sources & Acknowledgments
 
-- **Primary Orthographic Reference:** We benefited directly from ***Rastnuştişê Kirmanckî (Zazakî)*** prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005) as our primary written standard.
-- **Special Thanks:** Heartfelt thanks to **Deniz Gündüz** for sharing his invaluable translation experiences and for his foundational grammar work, ***Türkçe Açıklamalı Kürtçe Kırmancca/Zazaca Dil Dersleri*** (*Weşanxaneyê Vateyî*), which shaped the grammatical, morphological, and syntactic rules in this skill.
+- **Primary orthographic reference:** *Rastnuştişê Kirmanckî (Zazakî)*, prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005).
+- **Special thanks:** **Deniz Gündüz** for *Türkçe Açıklamalı Kürtçe Kırmancca/Zazaca Dil Dersleri* (*Weşanxaneyê Vateyî*), which shaped the grammatical, morphological and syntactic rules.
+- **Data:** `.aff` and `.dic` derive from [KurdishHunspell](https://github.com/sinaahmadi/KurdishHunspell) (Veysel Yıldızhan & Sina Ahmadi).
 
 ## License
 
-This project is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](LICENSE). The dictionary and affix data are derived from KurdishHunspell (CC BY-SA 4.0).
+[CC BY-SA 4.0](LICENSE). Full legal text: https://creativecommons.org/licenses/by-sa/4.0/legalcode
