@@ -46,6 +46,8 @@ EZAFE_END = ("ê", "yê", "a", "ya", "anê", "îşê")
 STACK_END = ("ê",)  # covers yê, îşê, anê
 STACK_STOP = {"nê", "ê", "yê", "bê", "wa", "ke", "û", "la"}
 POSTPOSITIONS_INITIAL = {"ra", "rê", "reyde"}
+BO_VERB_NEXT = {",", ";", ":", ".", "û", "ke", "eke", "la", "labelê", "zî", "kî", "ki", "jî", "yan"}
+SUBJECT_PRONOUNS = {"ez", "ti", "o", "a", "ma", "şima", "ê"}
 POSTPOSITIONS = {"ra", "rê", "de", "der", "ro", "ya", "a", "reyde", "ser"}
 
 # Forbidden pronoun forms (SKILL §1.3) with the obliques the pronoun table gives.
@@ -125,8 +127,16 @@ class SentenceChecker:
                 add("PRON-FORM", "warn", toks[i], "yasaklı zamir biçimi",
                     PRON_FORBIDDEN[t])
             elif t in self.kurm:
-                if t == "bo" and (i + 1 >= n or low[i + 1] in ",;:"):
-                    continue  # clause-final `bo` is the bîyene verb; the preposition takes a complement
+                if t == "bo":
+                    # Kirmanckî has no preposition `bo`: it is the bîyene verb or a leak.
+                    nxt = low[i + 1] if i + 1 < n else ""
+                    if not nxt or nxt in BO_VERB_NEXT:
+                        continue
+                    add("KURM-LEX", "review" if nxt in SUBJECT_PRONOUNS else "warn", toks[i],
+                        "edat `bo` Kirmanckîde yok; fiil (bîyene) değilse Kurmancca sızıntı"
+                        + (" (ardından özne zamiri: yeni tümce olabilir)"
+                           if nxt in SUBJECT_PRONOUNS else ""), self.kurm[t])
+                    continue
                 known = self.chk.check(t).get("status") == "known"
                 add("KURM-LEX", "review" if known else "warn", toks[i],
                     "Kurmancca sözcük" + (" (sözlükte de var, bağlama bak)" if known else ""),
