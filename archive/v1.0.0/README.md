@@ -1,5 +1,6 @@
-# Zazaki (Kirmanckî) Vate Standard — AI Proofreading & Translation Skill (v.1)
+# Zazaki (Kirmanckî) Vate Standard — AI Proofreading & Translation Skill (Version 1)
 
+**Version:** `v1.0.0` (Versiyon 1)
 
 A compact, model-agnostic skill file (`SKILL.md`) for proofreading, editing, and translating into **Kirmanckî (Zazakî)** according to the **Vate** written standard. Designed for minimal token overhead and maximum accuracy across any LLM (ChatGPT, Claude, Gemini, Cursor, Antigravity, Codex, etc.).
 
