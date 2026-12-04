@@ -13,6 +13,18 @@ A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazak
 | `data/` | Runtime data: verb database, Vate affix profile, dictionary |
 | `archive/` | Previous versions |
 
+## Which version to use
+
+| Situation | Use | Why |
+|---|---|---|
+| Quick proofreading or translation in any chat LLM, no setup | v1.0.0 (`archive/v1.0.0/SKILL.md`) | Single file, paste the raw link, no code execution needed |
+| Verb paradigm lookups (exact forms, slots) | v1.2.1 (`scripts/verb_lookup.py`) | Exact forms from the database instead of model recall |
+| Checking long texts or many words | v1.2.1 (`scripts/word_check.py --summary`) | Returns compact counts and problem lists, so the full word list does not have to be loaded into context |
+| Repeatable checks across documents | v1.2.1 | Same input gives the same output; results can be compared over time |
+| Environments with Python 3 and skill support | v1.2.1 | Full rule set plus data and scripts (standard library only) |
+
+Türkçe özet: Hızlı ve kurulumsuz bir düzeltme ya da çeviri için sohbet modeline v1.0.0 bağlantısını ver. Fiil çekimi, uzun metin ya da tekrarlanabilir kontroller için v1.2.1 kullan; betikler Python 3 gerektirir.
+
 ## Usage
 
 ### Option 1: Raw GitHub link (any chat LLM)
