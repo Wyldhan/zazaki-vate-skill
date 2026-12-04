@@ -18,6 +18,27 @@ Herhangi bir yapay zekâ sohbetine (ChatGPT, Claude, Gemini vb.) `SKILL.md` dosy
 ### Option 2: Agent Skills / IDE Integration
 Copy `SKILL.md` into your project's skills directory (e.g., `.agent/skills/`, `.claude/skills/`, or your custom rules folder).
 
+## Sürüm 1.2.1 ve sınama
+
+Bu sürüm, önceki ana dalın (v1.0.0) yerine geçen yeni sürümdür. Sözlük betiği (`scripts/word_check.py`) yeniden yazıldı: sözcükler sözlük kökü ve `.aff` önek/eklerine göre çözümleniyor.
+
+Yeni betik bir Vate derlemi olan **75 sayı KV.txt** üzerinde sınandı (toplam 1.655.392 sözcük):
+
+| Durum | Sözcük sayısı | Oran |
+|---|---|---|
+| known | 1.473.209 | %88,99 |
+| unknown | 100.055 | %6,04 |
+| variant | 62.799 | %3,79 |
+| dialect | 19.250 | %1,16 |
+| nonstandard | 79 | %0,005 |
+
+Yorum:
+
+- Derlemdeki sözcüklerin %88,99'u standart sözlükte (kök veya kök + ek) bulundu.
+- Standart karşılığı olan lehçe ya da standart dışı biçimlerin (`variant` + `dialect`) toplamı 82.049 sözcük, yani derlemin %4,95'i. Bunların çoğu betik tarafından doğru standart biçime yönlendirildi.
+- `unknown` (%6,04) bir hata değildir; betik bilinmeyen sözcüklere düzeltme önermez, bunlar özel ad, alıntı ya da sözlük eksiği olabilir ve insan incelemesi gerekir.
+- `known` sayısı yalnızca biçimin sözlükte bir çözümü olduğunu gösterir; ek kombinasyonunun dilbilgisel olarak doğru olduğunu garanti etmez (örneğin `kerdo` `known` döner, ama sonlu geçmiş olarak yanlış olabilir, bkz. SKILL §1.6).
+
 ## Sources & Acknowledgments
 
 - **Primary Orthographic Reference:** We benefited directly from ***Rastnuştişê Kirmanckî (Zazakî)*** prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005) as our primary written standard.
