@@ -51,3 +51,28 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 
 - Belediye ve hukuk: `Şaredarîya Şaristanê Pîlî ya [Şehir]`, `Serokê Şaredarîye / Hemşaredar, -e`, `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene`, `rewşa acîlan`, `neweşxane`, `haydarkerdiş` (bildirim), `agahdarkerdiş` (açıklama), `doneyê şexsî`, `xo qeyd kerdene`, `serepirodayîş` (`muracat`).
 - Künye: `Nuştox`, `Açarnayox`, `Îdarekarê Weşanî yê Pêroyî` (✗ `Serokedîtor`), `Nîgarkêş`, `Redaksîyon`, `Amadekerdoxê Weşanî`, `Weşanayox`, `Numreyê Sertîfîkaya Weşanayoxî`, `Cayê Weşanî`, `Mudirîya [INST] ya Pêroyî`, `Çapa Yewine / Dîyine`, `Adetê Çapî`, `Pêro heqê xo parastî yê.`, `Bê destûra nuştekî ya weşanayoxî, qet beşêkê nê kitabî nêeşkeno bêro vêşîkerdene, vilakerdene û weşanayene.`
+
+## 4. Cümle bazlı kontrol (`scripts/sentence_check.py`)
+
+| Kimlik | Düzey | Yakaladığı kalıp | Kural kaynağı |
+|---|---|---|---|
+| `PRON-FORM` | warn | `neyî, eyî, vê, vî, man, şiman` | SKILL §1.3 |
+| `ORDER-POST` | warn | tümce başında `ra, rê, der, reyde` | morphology §4 |
+| `ORDER-STACK` | warn | `bi ... ra`, `seba ... rê` (en çok üç sözcük arayla) | morphology §4 |
+| `EZ-STACK` | warn | art arda üç veya daha fazla `-ê` isim (başlıkta serbest) | §1 |
+| `SEM-SEBAKE` | warn | bir tümcede iki kez `seba ke` | §1 |
+| `PUNCT-COMMA` | warn | `ke, û, la, labelê, ge, hem, yan, ne` yanında virgül | SKILL §1.13 |
+| `KURM-LEX` | warn / review | §2 tablosundaki tek sözcüklü Kurmancca girdiler (tablo çalışma anında bu dosyadan okunur); sözlükte de varsa review | §2 |
+| `KURM-DI` | review | `di X de`, `bi X re` | SKILL §1.12 |
+| `PRON-EY` | review | ezafe başından hemen sonra `ey/aye` | morphology §2 |
+| `PRON-CI` | review | ezafe başından hemen sonra `ci` (`rê` yoksa) | morphology §2 |
+
+Sınırlılıklar (veriyle doğrulanmıştır):
+
+- `neyî, eyî, man, şiman` sözlükte `known` döner (`man` zamir, `şiman` ek çözümlemesiyle fiil kökü). Yasak listesi yalnızca betikte durur.
+- `vê` için sözlük `al:bi` önerir; zamir bağlamında kural karşılığı `nê`'dir. `PRON-FORM` kural karşılığını verir.
+- `di` sözlükte sayıdır (`po:num`, `2`). `di X de` yalnızca sayı olmadığında Kurmancca kalıptır; betik ayırt edemez, bu yüzden review düzeyindedir.
+- `PRON-EY` ve `PRON-CI` aynı cümledeki öznenin kim olduğunu bilmez. Kuralın kanonik ✓ örneği (`Defterêko qijek tunika aye de bî`) bile `PRON-EY` ipucu üretir. Bu ipucu karar değil, kontrol çağrısıdır.
+- Ergativlik denetlenmez. Sözlük etiketleri bunun için güvenilir değil: `nan` (ekmek) geçişli geçmiş kökü olarak etiketli, `şîya` ve `ameye` hem geçişli hem geçişsiz görünüyor, `werd`/`kerd` aynı zamanda isim. Geçişlilik için kaynak çalışma kitabından küratörlü bir liste gerekir.
+- Eril baş isimde `-e → -eyê`, dişil baş isimde `-e` düşmesi (morphology §3, madde 2) ile sözcüksel `-e → -a/-eya` istisnaları (madde 7) birbiriyle etkileşir. Madde 7'deki istisna listesi kapalı değildir; bu yüzden ezafe biçimi sözlükten otomatik denetlenmez.
+- `mi` / `min` (ünlüden önce) kuralının kapsamı kaynakta belirtilmemiş (özne mi, sahip mi). Betik bu kuralı denetlemez.

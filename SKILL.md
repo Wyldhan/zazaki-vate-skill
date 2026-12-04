@@ -40,12 +40,16 @@ Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, ya
 | Sözcük sözlükte mi, standart karşılığı var mı | `python3 scripts/word_check.py SÖZCÜK` |
 | Metin tümünü tara | `echo "metin" \| python3 scripts/word_check.py --stdin` |
 | Uzun metin özeti | `python3 scripts/word_check.py --stdin --summary < dosya.txt` |
+| Cümle bazlı kontrol (zamir, ezafe yığını, edat dizilimi, virgül, Kurmancca) | `echo "metin" \| python3 scripts/sentence_check.py --stdin` |
+| Aynı kontrol, gürültülü ipuçlarıyla | `python3 scripts/sentence_check.py --stdin --review` |
 
 - `word_check.py` her sözcüğü sözlük kökü + `.aff` önek/ek olarak çözümler (çekimli biçimler de `known` olur). Durumlar: `known` (`stem`, `affix` alanları), `variant` (standart karşılık `standard` alanında), `nonstandard` (standart yok), `dialect` (Vate profilinde olmayan lehçe eki; standart biçim `suggest` alanında, ör. `kenû` → `keno`, `bikerî` → `bikere`), `unknown`. `unknown` bir hata değil, bilinmeyen sözcüktür; düzeltme önerme, sor.
 - Bayraklar kayıt bazındadır: `nê, û, de, ey` gibi hem standart hem standart dışı kaydı olan sözcükler standart bir çözümlemeleri varsa `variant` sayılmaz.
 - Çıktıdaki `chars` alanı 31 harf dışı karakter (`ğ ü ö ı İ ’`) bildirir. Özel ad ve alıntıda beklenir; Kirmanckî sözcükte hata sayılır.
 - Uzun metinde `--summary` kullan: durum sayıları ve en sık sorunlar gelir.
 - Aynı çekimli biçim birden fazla lemmaya ait olabilir. Bağlama göre seç; belirsizse söyle.
+- `sentence_check.py` yalnızca işaretler, düzeltme uydurmaz; yalnızca cümlesi döner. Varsayılan çıktı `warn` düzeyidir (yazılı kuralın yasakladığı kalıp). `--review` bağlama bakmayı gerektiren ipuçlarını da ekler (`PRON-EY`, `PRON-CI`, `KURM-DI`, sözlükte de olan Kurmancca sözcük). `word_check.py` `neyî, eyî, man, şiman` gibi yasaklı zamirleri `known` sayar; bunları yakalayan `sentence_check.py`'dir.
+- `sentence_check.py` ergativliği (özne yalın/oblik) denetlemez: sözlükteki geçişlilik etiketleri güvenilir değil. Bunu 6. maddedeki listeyle elle kontrol et.
 
 ## 3. Referans dosyaları
 
@@ -61,7 +65,7 @@ Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, ya
 1. Metni cümle cümle oku. Büyük harf, tarih, kesme işareti ve virgül kurallarını kontrol et.
 2. Her fiil için `verb_lookup.py` ile paradigmayı doğrula. Çekim hatası varsa doğru biçimi yuva adıyla ver.
 3. Metindeki sözcükleri `word_check.py --stdin` ile kontrol et. `variant` ve `nonstandard` olanları işaretle.
-4. Ezafe ve zamir kararlarını kontrol et. Üç veya daha fazla `-ê/-yê/-îşê` yığını varsa sonlu tümceye çevir.
+4. `sentence_check.py --stdin` çalıştır. `warn` bulgularını düzelt. Ezafe ve zamir kararlarını (`xo / ey-aye / ci`, çoğul uyum, ergativlik) kendin kontrol et; betik bunların yalnızca bir kısmını yakalar. Üç veya daha fazla `-ê/-yê/-îşê` yığını varsa sonlu tümceye çevir.
 5. Düzeltmeleri **yalnızca** değişen cümlelerle ver. Tüm metni yeniden yazma.
 
 ## 5. Çeviri akışı
