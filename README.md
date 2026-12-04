@@ -1,4 +1,4 @@
-# Zazaki (Kirmanckî) Vate Standard — Proofreading & Translation Skill (v1.2.1)
+# Zazaki (Kirmanckî) Vate Standard — Proofreading & Translation Skill (v1.3.0)
 
 A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazakî)** according to the **Vate** written standard. The main file is `SKILL.md`; `references/`, `scripts/` and `data/` are its supporting files.
 
@@ -19,12 +19,12 @@ A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazak
 | Situation | Use | Why |
 |---|---|---|
 | Quick proofreading or translation in any chat LLM, no setup | v1.0.0 (`archive/v1.0.0/SKILL.md`) | Single file, paste the raw link, no code execution needed |
-| Verb paradigm lookups (exact forms, slots) | v1.2.1 (`scripts/verb_lookup.py`) | Exact forms from the database instead of model recall |
-| Checking long texts or many words | v1.2.1 (`scripts/word_check.py --summary`) | Returns compact counts and problem lists, so the full word list does not have to be loaded into context |
-| Repeatable checks across documents | v1.2.1 | Same input gives the same output; results can be compared over time |
-| Environments with Python 3 and skill support | v1.2.1 | Full rule set plus data and scripts (standard library only) |
+| Verb paradigm lookups (exact forms, slots) | v1.3.0 (`scripts/verb_lookup.py`) | Exact forms from the database instead of model recall |
+| Checking long texts or many words | v1.3.0 (`scripts/word_check.py --summary`) | Returns compact counts and problem lists, so the full word list does not have to be loaded into context |
+| Repeatable checks across documents | v1.3.0 | Same input gives the same output; results can be compared over time |
+| Environments with Python 3 and skill support | v1.3.0 | Full rule set plus data and scripts (standard library only) |
 
-Türkçe özet: Hızlı ve kurulumsuz bir düzeltme ya da çeviri için sohbet modeline v1.0.0 bağlantısını ver. Fiil çekimi, uzun metin ya da tekrarlanabilir kontroller için v1.2.1 kullan; betikler Python 3 gerektirir.
+Türkçe özet: Hızlı ve kurulumsuz bir düzeltme ya da çeviri için sohbet modeline v1.0.0 bağlantısını ver. Fiil çekimi, uzun metin ya da tekrarlanabilir kontroller için v1.3.0 kullan; betikler Python 3 gerektirir.
 
 ## Usage
 
@@ -66,7 +66,7 @@ python3 scripts/sentence_check.py --stdin --review < dosya.txt
 echo "metin" | python3 scripts/word_check.py --stdin --summary
 ```
 
-## Corpus test (v1.2.1)
+## Corpus test (v1.3.0)
 
 Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 
@@ -98,7 +98,8 @@ Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 
 ## Version history
 
-- **1.2.1 (current):** Affix-aware `word_check.py` with `dialect` status and `--summary`; sentence-level `sentence_check.py`; updated rules in `SKILL.md` and `references/`.
+- **1.3.0 (current):** Sentence-level `scripts/sentence_check.py` (pronouns, ezafe stacks, postposition order, commas, Kurmancî words); Kurmancî table and `bo`, `labelê`, `la`, `ne...ne` decisions; consistency fixes across docs and data header.
+- **1.2.1:** Affix-aware `word_check.py` with `dialect` status and `--summary`; updated rules in `SKILL.md` and `references/`.
 - **1.0.0 (previous):** Initial release. Archived in `archive/v1.0.0/` and tagged `v1.0.0`.
 
 ## Sources & Acknowledgments

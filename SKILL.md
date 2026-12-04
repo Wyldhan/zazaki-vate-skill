@@ -1,6 +1,6 @@
 ---
 name: zazaki-kirmancki-vate
-version: "1.2.1"
+version: "1.3.0"
 description: Kirmanckî (Zazakî) yazım denetimi, dilbilgisi kontrolü ve Türkçe/İngilizce'den Zazakiye çeviri. Vate standardı (Sürüm 1) esas alınır; düzensiz ve çekimli fiiller için veritabanı ve sözlük betikleri kullanılır. Triggers on Zazaki, Kirmanckî, Zazakî, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi.
 ---
 
