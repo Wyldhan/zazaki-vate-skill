@@ -48,7 +48,7 @@ Do not load large databases into the context. Run the query scripts and use only
 - The `chars` field in the output reports characters outside the 31 letters (`ğ ü ö ı İ ’`). This is expected in proper names and quotations; in a Kirmanckî word it counts as an error.
 - For long texts use `--summary`: it returns status counts and the most frequent problems.
 - The same inflected form can belong to more than one lemma. Choose by context; say so if it is unclear.
-- `sentence_check.py` only flags; it invents no corrections, and it returns only the sentences with findings. The default output is the `warn` level (a pattern that a written rule forbids). `--review` adds hints that need a look at the context (`PRON-EY`, `PRON-CI`, `EZ-STACK`, `ORDER-POST`, `ORDER-STACK`, `KURM-DI`, and Kurmancî words that are also in the dictionary). `word_check.py` counts forbidden pronouns such as `neyî, eyî, man, şiman` as `known`; `sentence_check.py` is what catches them.
+- `sentence_check.py` only flags; it invents no corrections, and it returns only the sentences with findings. The default output is the `warn` level (a pattern that a written rule forbids). `--review` adds hints that need a look at the context (`PRON-EY`, `PRON-CI`, `PRON-MIN`, `EZ-STACK`, `ORDER-POST`, `ORDER-STACK`, `KURM-DI`, and Kurmancî words that are also in the dictionary). `word_check.py` counts forbidden pronouns such as `neyî, eyî, man, şiman` as `known`; `sentence_check.py` is what catches them.
 - `sentence_check.py` does not check ergativity (direct or oblique subject): the transitivity tags in the dictionary are not reliable. Check it by hand with the §6 checklist.
 
 ## 3. Reference files

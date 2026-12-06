@@ -13,6 +13,7 @@ level:
 Checks (rule source in brackets):
   PRON-FORM    forbidden pronoun forms neyî eyî vê vî man şiman  [SKILL §1.3]
   PRON-CI      `ci` right after an ezafe head, i.e. possessive use  [morphology §2]
+  PRON-MIN     `mi` after an ezafe head and before a copula/vowel word: min  [morphology §2]
   PRON-EY      `ey`/`aye` right after an ezafe head: xo or ey/aye?  [morphology §2]
   EZ-STACK     three or more consecutive -ê/-yê/-îşê nouns  [syntax §1]
   ORDER-POST   sentence starts with a postposition (ra, rê, der, reyde)  [morphology §4]
@@ -48,6 +49,7 @@ STACK_STOP = {"nê", "ê", "yê", "bê", "wa", "ke", "û", "la"}
 POSTPOSITIONS_INITIAL = {"ra", "rê", "reyde"}
 BO_VERB_NEXT = {",", ";", ":", ".", "û", "ke", "eke", "la", "labelê", "zî", "kî", "ki", "jî", "yan"}
 SUBJECT_PRONOUNS = {"ez", "ti", "o", "a", "ma", "şima", "ê"}
+MI_COPULA = {"a", "o", "ê", "ya", "yo", "yê", "bî", "bîye", "bîyo", "est", "estbî"}
 POSTPOSITIONS = {"ra", "rê", "de", "der", "ro", "ya", "a", "reyde", "ser"}
 
 # Forbidden pronoun forms (SKILL §1.3) with the obliques the pronoun table gives.
@@ -151,6 +153,13 @@ class SentenceChecker:
                     and self.head(toks[i - 1]):
                 add("PRON-EY", "review", f"{toks[i-1]} {toks[i]}",
                     "xo if the possessor is the subject of the sentence; ey/aye only for a different person")
+
+        for i in range(1, n - 1):
+            if low[i] == "mi" and low[i - 1].endswith(EZAFE_END) and self.head(toks[i - 1]) \
+                    and low[i + 1] in MI_COPULA:
+                add("PRON-MIN", "review", f"{toks[i-1]} {toks[i]} {toks[i+1]}",
+                    "`mi` becomes `min` with the copula or a vowel-initial word "
+                    "(`na dapîra min a`)", "min")
 
         if n and low[0] in POSTPOSITIONS_INITIAL:
             add("ORDER-POST", "review", toks[0],

@@ -66,6 +66,7 @@ Confirmed as Kirmanckî (not flagged): `labelê`, `la`, `ne...ne` and verbal `bo
 | `PUNCT-COMMA` | warn | comma next to `ke, û, la, labelê, ge, hem, yan, ne` | SKILL §1.13 |
 | `KURM-LEX` | warn / review | single-word Kurmancî entries of the §2 table (the table is read from this file at runtime); review if the word is also in the dictionary | §2 |
 | `KURM-DI` | review | `di X de`, `bi X re` | SKILL §1.12 |
+| `PRON-MIN` | review | `mi` after an ezafe head and before a copula (`a, o, ê, ya, yo, yê, bî...`) | morphology §2 |
 | `PRON-EY` | review | `ey/aye` right after an ezafe head | morphology §2 |
 | `PRON-CI` | review | `ci` right after an ezafe head (without `rê`) | morphology §2 |
 
@@ -77,7 +78,7 @@ Limitations (verified against the data):
 - `PRON-EY` and `PRON-CI` do not know who the subject of the sentence is. Even the canonical ✓ example of the rule (`Defterêko qijek tunika aye de bî`) triggers a `PRON-EY` hint. The hint is a prompt to check, not a verdict.
 - Ergativity is not checked. The dictionary tags are not reliable for it: `nan` (bread) is tagged as a transitive past stem, `şîya` and `ameye` appear as both transitive and intransitive, and `werd`/`kerd` are also nouns. A curated transitivity list from the source workbook would be needed.
 - The masculine-head rule `-e → -eyê` and the feminine-head rule of dropping `-e` (morphology §3, item 2) interact with the lexical exceptions `-e → -a/-eya` (item 7). The exception list in item 7 is not closed, so the ezafe form is not checked automatically against the dictionary.
-- The `mi` / `min` rule (`min` before a vowel, with a suffix or with the copula: `na dapîra min a`) is not checked by the script; its scope (subject or possessor) is not stated in the source.
+- The `mi` / `min` rule is checked only for the possessive + copula case (`na dapîra min a`, `PRON-MIN`). Other vowel-initial contexts and suffixes are not checked, because the source does not state whether the rule covers the subject `mi` (`Mi o dî`).
 
 Rates on the KKV.txt corpus (127,477 sentences, `--review` on), per 1,000 sentences:
 
@@ -91,6 +92,7 @@ Rates on the KKV.txt corpus (127,477 sentences, `--review` on), per 1,000 senten
 | review | `PRON-EY` | 34.4 |
 | review | `EZ-STACK` | 7.9 |
 | review | `PRON-CI` | 6.1 |
+| review | `PRON-MIN` | 1.2 |
 | review | `ORDER-STACK` | 4.0 |
 | review | `KURM-DI` | 2.4 |
 | review | `ORDER-POST` | 0.1 |
