@@ -24,7 +24,7 @@ Checks (rule source in brackets):
 
 Usage:
   python3 sentence_check.py --stdin [--review] < file.txt
-  python3 sentence_check.py "Tümce one." "Tümce two."
+  python3 sentence_check.py "Sentence one." "Sentence two."
 """
 import argparse
 import collections
@@ -52,8 +52,8 @@ POSTPOSITIONS = {"ra", "rê", "de", "der", "ro", "ya", "a", "reyde", "ser"}
 
 # Forbidden pronoun forms (SKILL §1.3) with the obliques the pronoun table gives.
 PRON_FORBIDDEN = {
-    "neyî": "ney / naye / nînan (yakın işaret zamiri, oblik)",
-    "eyî": "ey / aye / înan (uzak işaret zamiri, oblik)",
+    "neyî": "ney / naye / nînan (proximal demonstrative, oblique)",
+    "eyî": "ey / aye / înan (distal demonstrative, oblique)",
     "vê": "nê",
     "vî": "nê",
     "man": "ma",
@@ -124,7 +124,7 @@ class SentenceChecker:
 
         for i, t in enumerate(low):
             if t in PRON_FORBIDDEN:
-                add("PRON-FORM", "warn", toks[i], "yasaklı zamir biçimi",
+                add("PRON-FORM", "warn", toks[i], "forbidden pronoun form",
                     PRON_FORBIDDEN[t])
             elif t in self.kurm:
                 if t == "bo":
@@ -133,29 +133,29 @@ class SentenceChecker:
                     if not nxt or nxt in BO_VERB_NEXT:
                         continue
                     add("KURM-LEX", "review" if nxt in SUBJECT_PRONOUNS else "warn", toks[i],
-                        "edat `bo` Kirmanckîde yok; fiil (bîyene) değilse Kurmancca sızıntı"
-                        + (" (ardından özne zamiri: yeni tümce olabilir)"
+                        "preposition `bo` does not exist in Kirmanckî; Kurmancî leakage unless it is the verb (bîyene)"
+                        + (" (followed by a subject pronoun: may be a new sentence)"
                            if nxt in SUBJECT_PRONOUNS else ""), self.kurm[t])
                     continue
                 known = self.chk.check(t).get("status") == "known"
                 add("KURM-LEX", "review" if known else "warn", toks[i],
-                    "Kurmancca sözcük" + (" (sözlükte de var, bağlama bak)" if known else ""),
+                    "Kurmancî word" + (" (also in the dictionary, check the context)" if known else ""),
                     self.kurm[t])
 
         for i in range(1, n):
             if low[i] == "ci" and low[i - 1].endswith(EZAFE_END) \
                     and self.head(toks[i - 1]) and (i + 1 >= n or low[i + 1] != "rê"):
                 add("PRON-CI", "review", f"{toks[i-1]} {toks[i]}",
-                    "`ci` yalnızca yönelme içindir; sahiplik için xo veya ey/aye")
+                    "`ci` is for the dative/goal only; for possession use xo or ey/aye")
             if low[i] in ("ey", "aye") and low[i - 1].endswith(EZAFE_END) \
                     and self.head(toks[i - 1]):
                 add("PRON-EY", "review", f"{toks[i-1]} {toks[i]}",
-                    "sahip cümlenin öznesiyse xo; ey/aye yalnızca farklı kişiyse")
+                    "xo if the possessor is the subject of the sentence; ey/aye only for a different person")
 
         if n and low[0] in POSTPOSITIONS_INITIAL:
             add("ORDER-POST", "review", toks[0],
-                "ard edat tümce başında olabilir mi? (`ra`, `rê` isim de olabilir: yol; "
-                "`ra - ray` ikilemesi); edat oblik isimden sonra gelir")
+                "postposition at the start of a sentence? (`ra`, `rê` may also be nouns: road; "
+                "`ra - ray` reduplication); a postposition follows an oblique noun")
         for opener, closer in (("bi", "ra"), ("seba", "rê")):
             for i, t in enumerate(low):
                 if t != opener:
@@ -165,8 +165,8 @@ class SentenceChecker:
                         break
                     if low[j] == closer:
                         add("ORDER-STACK", "review", " ".join(toks[i:j + 1]),
-                            f"`{opener}` ve `{closer}` birlikte: kural yığmayı yasaklar, "
-                            "ama `bi xo ra`, `seba ma rê` gerçek metinde yaygın; bağlama bak")
+                            f"`{opener}` ve `{closer}` together: the rule forbids stacking, "
+                            "but `bi xo ra`, `seba ma rê` are common in real text; check the context")
                         break
         for opener, closer, iid in (("di", "de", "KURM-DI"), ("bi", "re", "KURM-DI")):
             for i, t in enumerate(low):
@@ -174,9 +174,9 @@ class SentenceChecker:
                     continue
                 for j in (i + 2, i + 3):
                     if j < n and low[j] == closer and "," not in low[i:j]:
-                        note = " (`di` sayı da olabilir)" if opener == "di" else ""
+                        note = " (`di` may also be a number)" if opener == "di" else ""
                         add(iid, "review", " ".join(toks[i:j + 1]),
-                            f"Kurmancca `{opener} X {closer}` kalıbı olabilir{note}",
+                            f"possible Kurmancî `{opener} X {closer}` pattern{note}",
                             f"X {'de' if closer == 'de' else 'rê / ra'}")
                         break
 
@@ -190,23 +190,23 @@ class SentenceChecker:
             else:
                 if len(run) >= 3:
                     add("EZ-STACK", "review", " ".join(toks[k] for k in run),
-                        "üç veya daha fazla art arda -ê isim; sonlu tümceye çevir "
-                        "(başlıkta basit -ê ezafesi serbest)")
+                        "three or more consecutive -ê nouns; rewrite as a finite clause "
+                        "(a simple -ê ezafe is free in titles)")
                 run = []
 
         if sum(1 for i in range(n - 1) if low[i] == "seba" and low[i + 1] == "ke") >= 2:
             add("SEM-SEBAKE", "warn", "seba ke … seba ke",
-                "zincirlenmiş amaç tümcelerinde `seba ke` yalnızca bir kez")
+                "in chained purpose clauses `seba ke` appears only once")
 
         if "hende" not in low:
             for rx in (COMMA_BEFORE, COMMA_AFTER):
                 for m in rx.finditer(sentence):
                     add("PUNCT-COMMA", "warn", m.group(0).strip(),
-                        "bağlaç yanında virgül yok (istisna: parantez içi `ke` tümcesi)")
+                        "no comma next to conjunctions (exception: parenthetical `ke` clause)")
         else:
             for m in COMMA_BEFORE.finditer(sentence):
                 add("PUNCT-COMMA", "warn", m.group(0).strip(),
-                    "bağlaç yanında virgül yok (istisna: parantez içi `ke` tümcesi)")
+                    "no comma next to conjunctions (exception: parenthetical `ke` clause)")
 
         return issues
 

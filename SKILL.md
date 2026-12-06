@@ -1,97 +1,97 @@
 ---
 name: zazaki-kirmancki-vate
 version: "1.3.0"
-description: Kirmanckî (Zazakî) yazım denetimi, dilbilgisi kontrolü ve Türkçe/İngilizce'den Zazakiye çeviri. Vate standardı (Sürüm 1) esas alınır; düzensiz ve çekimli fiiller için veritabanı ve sözlük betikleri kullanılır. Triggers on Zazaki, Kirmanckî, Zazakî, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi.
+description: Kirmanckî (Zazakî) spell checking, grammar checking, and translation from Turkish or English into Zazaki. Based on the Vate standard (Version 1); uses a verb database and dictionary scripts for irregular and inflected verbs. Triggers on Zazaki, Kirmanckî, Zazakî, Vate standard, Kirmanckî proofreading, Zazaki translation, verb conjugation (Turkish keywords - Zazaca, Kırmancca, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi).
 ---
 
-# Kirmanckî (Zazakî) Vate standardı
+# Kirmanckî (Zazakî) Vate standard
 
-Bu skill, Vate standardına (*ziwano nuştekî*) göre Kirmanckî metinleri denetler ve çevirir. Tek bir lehçeye göre değil, birleşik yazım standardına göre çalışır.
+This skill proofreads and translates Kirmanckî texts according to the Vate standard (*ziwano nuştekî*). It works to the unified written standard, not to a single dialect.
 
-- **Profil:** `zza-Latn-v03-vate`. Lehçeye özgü ekler çıkarılmıştır. Kullanıcı metninde lehçe biçimi görürsen işaretle; standart karşılığı sözlükten doğrula, bilmiyorsan sor.
-- **Notasyon:** `✓ doğru | ✗ yanlış`
-- **Kaynaklar:** Vate *Rastnuştişê Kirmanckî* (2005), Deniz Gündüz *Dil Dersleri*, çeviri editörlüğü kuralları.
+- **Profile:** `zza-Latn-v03-vate`. Dialect-specific suffixes have been removed. If you see a dialect form in the user's text, flag it; verify the standard equivalent against the dictionary, and ask if you do not know it.
+- **Notation:** `✓ correct | ✗ wrong`
+- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), Deniz Gündüz *Dil Dersleri*, translation-editing rules.
 
-## 1. Hızlı kurallar (her yanıtta geçerli)
+## 1. Quick rules (apply in every reply)
 
-1. **Karakterler:** Yalnızca 31 harf. `ğ, ü, ö, İ, ı` ve apostrof (`’`) yasak. Apostrof yalnızca elisyonda ve büyük harfli kısaltma eklerinde. ✓ `Îstanbul`, `KIRMANCKÎ` ✗ `İstanbul`, `KİRMANCKİ`.
-2. **`îy`:** Ek sınırında (kök sonu `i/î` + `y-` ile başlayan ek) `î` yazılır (`bîyene`, `dîyin`); `iy` yasak. Kök içi yazım sözlüğe göredir (`tiya`, `biya`, `niyo` sözlükte standarttır).
-3. **Zamirler:** Sahip cümlenin yalın öznesiyse `xo`; önceki cümlenin öznesiyse `ey` (E) / `aye` (D); yalnızca yönelme için `ci`. ✗ `neyî, eyî, vê, vî, man, şiman`.
-4. **Ezafe:** Sağdan sola tek blok. Değiştiren isim sıfattan önce. `X, Y û Z` listesinde yalnızca son öge çekim alır. Çoğul uyum: `-anê ... -an`.
-5. **Ergativlik:** Geçişli geçmiş zamanda özne **oblik**, fiil nesneye uyar (`Mi nan werd`, `Mi saye werde`, `Mi sayî werdî`). Geçişsizde özne **yalın**.
-6. **Tek olaylı geçmiş:** `kerd, da, va` kullan. `-o` ortacı sonlu fiil olarak kullanılmaz (`kerdo` ✗). `kerdo, vato, dano` sözlükte vardır; sonlu geçmiş konumunda olup olmadığı bağlama bakılarak karar verilir, betik işaretlemez.
-7. **Dilek kipi:** 2. tekil `-e` veya `-î` (`bikere`, `bikerî`), 1. çoğul `-ê` veya `-îme`. Dilek kipinde `-î` vardır; **emir kipinde `-î` yok** (`biker / bikere`, `meke`).
-8. **Olumsuzluk:** `nê-` (olumsuz); `me-` (yasaklama, doğrudan emir, potansiyel olumsuz). Dolaylı emir `Wa nêro`.
-9. **Ekler:** Eril, dişil ve çoğul ezafe ve belirlilik için bkz. `references/morphology.md`. `-ên` yapılmış olma, `-in` içerme. `-în` **ek olarak** yasak; kök sonu `-în` sözlüktedir (`bîn, çîn, dîn, senîn`).
-10. **Soyut isim:** `-îye` (`azadîye`). `-ey` soyut isim eki olarak yasak; kök sonu `-ey` sözlüktedir (`qisey, biney, serey, namey`).
-11. **Üstünlük:** `tewr`. Karşılaştırma: `-êr / -yêr`. Güney lehçesinde `-êr` belirsizlik eki de olabilir (`keynekêr`).
-12. **Kurmancca sızıntısı:** `bo` (fiil biçimi değilse), `şax, mijar, gelek, parastene` ve `di X de` kalıbını tespit et, standardıyla değiştir (`references/syntax_and_translation.md` §2). `labelê`, `la`, `ne...ne` ve fiil biçimindeki `bo` (`bîyene`) Kirmanckîdir; işaretleme. `bi, di, ez` Kirmanckî'de de vardır; tek başına işaretleme, yalnızca Kurmancca kalıp içinde (`bi X re`, `di X de`) bağlama bak.
-13. **Virgül yasağı:** `ke, û, la, labelê, hem...hem, yan...yan, ne...ne` ve seri eylemlerin önünde ve sonunda virgül konmaz.
+1. **Characters:** Only the 31 letters. `ğ, ü, ö, İ, ı` and the apostrophe (`’`) are forbidden. The apostrophe is allowed only for elision and for suffixes on uppercase abbreviations. ✓ `Îstanbul`, `KIRMANCKÎ` ✗ `İstanbul`, `KİRMANCKİ`.
+2. **`îy`:** At a suffix boundary (stem ending in `i/î` + a suffix beginning with `y-`) write `î` (`bîyene`, `dîyin`); `iy` is forbidden. Spelling inside a stem follows the dictionary (`tiya`, `biya`, `niyo` are standard in the dictionary).
+3. **Pronouns:** If the possessor is the direct-case subject of the clause, use `xo`; if it is the subject of the previous sentence, use `ey` (M) / `aye` (F); use `ci` only for the dative. ✗ `neyî, eyî, vê, vî, man, şiman`.
+4. **Ezafe:** A single block, right to left. The modifying noun comes before the adjective. In a list `X, Y û Z` only the last item takes inflection. Plural agreement: `-anê ... -an`.
+5. **Ergativity:** In transitive past tenses the subject is **oblique** and the verb agrees with the object (`Mi nan werd`, `Mi saye werde`, `Mi sayî werdî`). In intransitive ones the subject is **direct**.
+6. **Single-event past:** Use `kerd, da, va`. The `-o` participle is not used as a finite verb (`kerdo` ✗). `kerdo, vato, dano` exist in the dictionary; whether one stands in a finite past position is decided from the context, and the script does not flag it.
+7. **Subjunctive:** 2SG `-e` or `-î` (`bikere`, `bikerî`), 1PL `-ê` or `-îme`. `-î` exists in the subjunctive; **there is no `-î` in the imperative** (`biker / bikere`, `meke`).
+8. **Negation:** `nê-` (negative); `me-` (prohibition, direct imperative, negative potential). Indirect imperative `Wa nêro`.
+9. **Suffixes:** For masculine, feminine and plural ezafe and for definiteness, see `references/morphology.md`. `-ên` marks "made of", `-in` marks "containing". `-în` is forbidden **as a suffix**; stem-final `-în` is in the dictionary (`bîn, çîn, dîn, senîn`).
+10. **Abstract nouns:** `-îye` (`azadîye`). `-ey` is forbidden as an abstract-noun suffix; stem-final `-ey` is in the dictionary (`qisey, biney, serey, namey`).
+11. **Superlative:** `tewr`. Comparative: `-êr / -yêr`. In the southern dialect `-êr` can also be an indefiniteness suffix (`keynekêr`).
+12. **Kurmancî leakage:** Detect `bo` (when it is not a verb form), `şax, mijar, gelek, parastene` and the `di X de` pattern, and replace them with the standard form (`references/syntax_and_translation.md` §2). `labelê`, `la`, `ne...ne` and `bo` as a verb form (`bîyene`) are Kirmanckî; do not flag them. `bi, di, ez` also exist in Kirmanckî; do not flag them on their own, only check the context inside a Kurmancî pattern (`bi X re`, `di X de`).
+13. **Comma ban:** No comma is placed before or after `ke, û, la, labelê, hem...hem, yan...yan, ne...ne`, or before or after serial verbs.
 
-## 2. Hangi betiği ne zaman kullanmalısın
+## 2. Which script to use when
 
-Büyük veri tabanlarını bağlama yükleme. Sorgu betiklerini çalıştır, yalnızca dönen sonucu kullan.
+Do not load large databases into the context. Run the query scripts and use only the returned result.
 
-| İhtiyaç | Komut |
+| Need | Command |
 |---|---|
-| Fiilin tam paradigması (lemma) | `python3 scripts/verb_lookup.py LEMMA` |
-| Çekimli bir biçim hangi fiile ait | `python3 scripts/verb_lookup.py BIÇIM` |
-| Belirli zaman yuvası | `python3 scripts/verb_lookup.py BIÇIM --slot past` |
-| Sözcük sözlükte mi, standart karşılığı var mı | `python3 scripts/word_check.py SÖZCÜK` |
-| Metin tümünü tara | `echo "metin" \| python3 scripts/word_check.py --stdin` |
-| Uzun metin özeti | `python3 scripts/word_check.py --stdin --summary < dosya.txt` |
-| Cümle bazlı kontrol (zamir, ezafe yığını, edat dizilimi, virgül, Kurmancca) | `echo "metin" \| python3 scripts/sentence_check.py --stdin` |
-| Aynı kontrol, gürültülü ipuçlarıyla | `python3 scripts/sentence_check.py --stdin --review` |
+| Full paradigm of a verb (lemma) | `python3 scripts/verb_lookup.py LEMMA` |
+| Which verb an inflected form belongs to | `python3 scripts/verb_lookup.py FORM` |
+| A specific tense slot | `python3 scripts/verb_lookup.py FORM --slot past` |
+| Is the word in the dictionary, does it have a standard equivalent | `python3 scripts/word_check.py WORD` |
+| Scan a whole text | `echo "text" \| python3 scripts/word_check.py --stdin` |
+| Summary of a long text | `python3 scripts/word_check.py --stdin --summary < file.txt` |
+| Sentence-level check (pronouns, ezafe stacks, postposition order, commas, Kurmancî) | `echo "text" \| python3 scripts/sentence_check.py --stdin` |
+| Same check, with noisy hints | `python3 scripts/sentence_check.py --stdin --review` |
 
-- `word_check.py` her sözcüğü sözlük kökü + `.aff` önek/ek olarak çözümler (çekimli biçimler de `known` olur). Durumlar: `known` (`stem`, `affix` alanları), `variant` (standart karşılık `standard` alanında), `nonstandard` (standart yok), `dialect` (Vate profilinde olmayan lehçe eki; standart biçim `suggest` alanında, ör. `kenû` → `keno`, `bikerî` → `bikere`), `unknown`. `unknown` bir hata değil, bilinmeyen sözcüktür; düzeltme önerme, sor.
-- Bayraklar kayıt bazındadır: `nê, û, de, ey` gibi hem standart hem standart dışı kaydı olan sözcükler standart bir çözümlemeleri varsa `variant` sayılmaz.
-- Çıktıdaki `chars` alanı 31 harf dışı karakter (`ğ ü ö ı İ ’`) bildirir. Özel ad ve alıntıda beklenir; Kirmanckî sözcükte hata sayılır.
-- Uzun metinde `--summary` kullan: durum sayıları ve en sık sorunlar gelir.
-- Aynı çekimli biçim birden fazla lemmaya ait olabilir. Bağlama göre seç; belirsizse söyle.
-- `sentence_check.py` yalnızca işaretler, düzeltme uydurmaz; yalnızca cümlesi döner. Varsayılan çıktı `warn` düzeyidir (yazılı kuralın yasakladığı kalıp). `--review` bağlama bakmayı gerektiren ipuçlarını da ekler (`PRON-EY`, `PRON-CI`, `EZ-STACK`, `ORDER-POST`, `ORDER-STACK`, `KURM-DI`, sözlükte de olan Kurmancca sözcük). `word_check.py` `neyî, eyî, man, şiman` gibi yasaklı zamirleri `known` sayar; bunları yakalayan `sentence_check.py`'dir.
-- `sentence_check.py` ergativliği (özne yalın/oblik) denetlemez: sözlükteki geçişlilik etiketleri güvenilir değil. Bunu 6. maddedeki listeyle elle kontrol et.
+- `word_check.py` resolves each word as a dictionary stem plus `.aff` prefix/suffix (inflected forms also come out as `known`). Statuses: `known` (`stem` and `affix` fields), `variant` (the standard equivalent is in the `standard` field), `nonstandard` (no standard form), `dialect` (a dialect suffix that is not in the Vate profile; the standard form is in the `suggest` field, e.g. `kenû` → `keno`), `unknown`. `unknown` is not an error, just an unknown word; do not suggest a correction, ask.
+- Flags are record-based: words that have both a standard and a nonstandard record, such as `nê, û, de, ey`, are not counted as `variant` if they have a standard analysis.
+- The `chars` field in the output reports characters outside the 31 letters (`ğ ü ö ı İ ’`). This is expected in proper names and quotations; in a Kirmanckî word it counts as an error.
+- For long texts use `--summary`: it returns status counts and the most frequent problems.
+- The same inflected form can belong to more than one lemma. Choose by context; say so if it is unclear.
+- `sentence_check.py` only flags; it invents no corrections, and it returns only the sentences with findings. The default output is the `warn` level (a pattern that a written rule forbids). `--review` adds hints that need a look at the context (`PRON-EY`, `PRON-CI`, `EZ-STACK`, `ORDER-POST`, `ORDER-STACK`, `KURM-DI`, and Kurmancî words that are also in the dictionary). `word_check.py` counts forbidden pronouns such as `neyî, eyî, man, şiman` as `known`; `sentence_check.py` is what catches them.
+- `sentence_check.py` does not check ergativity (direct or oblique subject): the transitivity tags in the dictionary are not reliable. Check it by hand with the §6 checklist.
 
-## 3. Referans dosyaları
+## 3. Reference files
 
-| Dosya | Ne zaman oku |
+| File | When to read |
 |---|---|
-| `references/orthography.md` | Yazım, büyük harf, tarih, noktalama, sözcük sınırı, birleşik fiil |
-| `references/morphology.md` | Ekler, zamirler, isim çekimi, ezafe, cinsiyet, sayılar, edatlar |
-| `references/verbs.md` | Fiil çekimi, ergativlik, dilek ve emir kipi, edilgen, deyimler |
-| `references/syntax_and_translation.md` | Çeviri stratejisi, Kurmancca sözlük, künye ve kurum terimleri |
+| `references/orthography.md` | Spelling, capitalization, dates, punctuation, word boundaries, compound verbs |
+| `references/morphology.md` | Suffixes, pronouns, noun inflection, ezafe, gender, numerals, postpositions |
+| `references/verbs.md` | Verb inflection, ergativity, subjunctive and imperative, passive, idioms |
+| `references/syntax_and_translation.md` | Translation strategy, Kurmancî vocabulary, colophon and institution terms |
 
-## 4. Proofreading akışı
+## 4. Proofreading workflow
 
-1. Metni cümle cümle oku. Büyük harf, tarih, kesme işareti ve virgül kurallarını kontrol et.
-2. Her fiil için `verb_lookup.py` ile paradigmayı doğrula. Çekim hatası varsa doğru biçimi yuva adıyla ver.
-3. Metindeki sözcükleri `word_check.py --stdin` ile kontrol et. `variant` ve `nonstandard` olanları işaretle.
-4. `sentence_check.py --stdin` çalıştır. `warn` bulgularını düzelt. Ezafe ve zamir kararlarını (`xo / ey-aye / ci`, çoğul uyum, ergativlik) kendin kontrol et; betik bunların yalnızca bir kısmını yakalar. Üç veya daha fazla `-ê/-yê/-îşê` yığını varsa sonlu tümceye çevir.
-5. Düzeltmeleri **yalnızca** değişen cümlelerle ver. Tüm metni yeniden yazma.
+1. Read the text sentence by sentence. Check the rules for capitalization, dates, apostrophes and commas.
+2. For every verb, verify the paradigm with `verb_lookup.py`. If there is an inflection error, give the correct form together with the slot name.
+3. Check the words in the text with `word_check.py --stdin`. Flag the `variant` and `nonstandard` ones.
+4. Run `sentence_check.py --stdin`. Fix the `warn` findings. Check the ezafe and pronoun decisions yourself (`xo / ey-aye / ci`, plural agreement, ergativity); the script catches only some of them. If there is a stack of three or more `-ê/-yê/-îşê`, convert it into a finite clause.
+5. Give corrections **only** as the changed sentences. Do not rewrite the whole text.
 
-## 5. Çeviri akışı
+## 5. Translation workflow
 
-1. Kaynak tümceyi isim-fiil yığını ve edilgen yapı açısından incele.
-2. Fiilleri paradigmadan seç; ergativ özne ve nesne uyumunu sağla.
-3. Ezafe, zamir ve ek kurallarını uygula.
-4. Yazım ve Kurmancca denetimi için 1. adımdaki kontrol listesini çalıştır.
+1. Examine the source sentence for noun-verb stacks and passive constructions.
+2. Choose the verbs from the paradigm; make the ergative subject and the object agreement correct.
+3. Apply the ezafe, pronoun and suffix rules.
+4. Run the §6 checklist for the spelling and Kurmancî checks.
 
-## 6. Çıkış öncesi kontrol listesi
+## 6. Pre-output checklist
 
-1. **Karakterler:** `İ, Ü, Ö, Ğ, ı` yok mu? Özel ad veya tarihte `’` yok mu?
-2. **Zamirler:** Her üçüncü kişi zamiri `xo` / `ey-aye` / `ci` ayrımına uygun mu?
-3. **Ezafe:** Sağdan sola ve değiştiren sıfattan önce mi? `X, Y û Z` yalnızca son öge çekimli mi? `-anê ... -an` uyumu tam mı?
-4. **Özel adlar ve cinsiyet:** `-o→-yî`, `-î→-yê`, `-a→çıplak` uygulandı mı? `kultur, edebîyat, hêz` eril; `festîval, xebat` dişil.
-5. **Ergativlik:** Geçişli geçmişte özne oblik, fiil nesneye uyuyor mu? Geçişsiz ve dilek kipinde özne yalın mı?
-6. **Fiiller:** Tek olaylı geçmişte `-o` ortacı yok mu? Dilek kipinde 2. tekil `-e` veya `-î`, 1. çoğul `-ê` veya `-îme`? Emir kipinde `-î` yok mu? Fiil-başta düzen (`kerd berz`)?
-7. **Sözdizimi:** Üç ve daha fazla `-ê/-yê/-îşê` yığını sonlu fiille yeniden yazıldı mı? İlgi kalıplarında bağlayıcı kullanıldı mı?
-8. **Kurmancca:** §2'deki sözcüklerden hiçbiri kalmadı mı (`bo` fiil değilse, `şax, mijar, gelek, parastene, di X de`)?
+1. **Characters:** No `İ, Ü, Ö, Ğ, ı`? No `’` in a proper name or a date?
+2. **Pronouns:** Does every third-person pronoun follow the `xo` / `ey-aye` / `ci` distinction?
+3. **Ezafe:** Right to left, and the modifier before the adjective? In `X, Y û Z` only the last item inflected? Is the `-anê ... -an` agreement complete?
+4. **Proper names and gender:** Were `-o→-yî`, `-î→-yê`, `-a→bare` applied? `kultur, edebîyat, hêz` are masculine; `festîval, xebat` are feminine.
+5. **Ergativity:** In a transitive past, is the subject oblique and does the verb agree with the object? In an intransitive past and in the subjunctive, is the subject direct?
+6. **Verbs:** No `-o` participle in a single-event past? In the subjunctive 2SG `-e` or `-î`, 1PL `-ê` or `-îme`? No `-î` in the imperative? Verb-initial order (`kerd berz`)?
+7. **Syntax:** Were stacks of three or more `-ê/-yê/-îşê` rewritten with a finite verb? Were connectors used in relative patterns?
+8. **Kurmancî:** None of the words from §2 left (`bo` when not a verb, `şax, mijar, gelek, parastene, di X de`)?
 
-## 7. Kararlar (Vate standardı için)
+## 7. Decisions (for the Vate standard)
 
-- `asinên` ve `asinin` ikisi de doğru.
-- `-êr` kuzeyde karşılaştırma eki, güneyde belirsizlik eki.
-- `-dar` (sahiplik) geçerli.
-- Dilek kipinde `-î` geçerli (`bikerî`, `bivînî`); emir kipinde `-î` yok. `-îme` kalır. Kural ek içindir; kök sözlükteki gibidir.
-- `mekerdêne`: potansiyel olumsuz, `me-` öneki şapkasız.
+- `asinên` and `asinin` are both correct.
+- `-êr` is a comparative suffix in the north and an indefiniteness suffix in the south.
+- `-dar` (possession) is valid.
+- In the subjunctive `-î` is valid (`bikerî`, `bivînî`); there is no `-î` in the imperative. `-îme` stays. The rule is about the suffix; the stem is as in the dictionary.
+- `mekerdêne`: negative potential, the `me-` prefix without a circumflex.
 
-Ayrıntılı karar günlüğü bu depoda yer almaz; sürüm geçmişi için `README.md` dosyasındaki Version history bölümüne bakın.
+The detailed decision log is not part of this repository; for the version history see the Version history section of `README.md`.

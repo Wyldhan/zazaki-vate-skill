@@ -1,74 +1,74 @@
-# Fiil sistemi, ergativlik ve sözdizimi
+# Verb system, ergativity and syntax
 
-## 1. Veritabanını kullanma
+## 1. Using the database
 
-Düzensiz ve çekimli fiiller için tahmin yürütme. Tablo sorgula:
+Do not guess for irregular and inflected verbs. Query the table:
 
 ```
-python3 scripts/verb_lookup.py kerdene            # lemma: tam paradigma
-python3 scripts/verb_lookup.py kerd               # çekimli biçim: hangi lemma/zaman
+python3 scripts/verb_lookup.py kerdene            # lemma: full paradigm
+python3 scripts/verb_lookup.py kerd               # inflected form: which lemma/tense
 python3 scripts/verb_lookup.py mekerdêne --slot potential_neg
 ```
 
-Her fiil için 13 yuva var: `verbal_noun, past, past_neg, imperfect, imperfect_neg, potential, potential_neg, pluperfect, pluperfect_neg, present, present_neg, imperative, imperative_neg`. Bir yuvada birden fazla biçim varsa hepsi geçerli varyanttır. Hangisinin kullanılacağını bağlam belirler.
+Each verb has 13 slots: `verbal_noun, past, past_neg, imperfect, imperfect_neg, potential, potential_neg, pluperfect, pluperfect_neg, present, present_neg, imperative, imperative_neg`. If a slot has more than one form, all of them are valid variants. The context decides which one to use.
 
-Kaynak tablo üç biçimde ayrıştırılır:
-- Tek kelime lemma ile bölü (`bîyene/bîyayene`) → `bîyene` lemma, `bîyayene` alternatif lemma.
-- Çok kelimeli lemma (`çarix/çarixî deştene`) bölünmez, tam dize anahtar olur.
-- Aynı lemma iki satırda farklı yazımla geçerse alternatifler birleştirilir ve değişiklik `README.md` içindeki sürüm geçmişine yazılır.
+The source table is parsed in three ways:
+- A single-word lemma with a slash (`bîyene/bîyayene`) → `bîyene` is the lemma, `bîyayene` an alternative lemma.
+- A multi-word lemma (`çarix/çarixî deştene`) is not split; the whole string is the key.
+- If the same lemma appears in two rows with a different spelling, the alternatives are merged and the change is recorded in the version history in `README.md`.
 
-## 2. Fiil kuralları
+## 2. Verb rules
 
-### Şimdiki / alışkanlık
+### Present / habitual
 - `-rd → -n-` (`ken-, wen-, ben-`), `-end → -anen-` (`wanen-`), `-a → -en-` (`bermen-`).
-- Düzensizler: `ameyene → ên-/yen-`, `şîyene → şon-/şin-`, `dîyene → vînen-`, `girewtene → gen-/gên-`.
-- Uçlar: `ez -a`, `ti -î (E) / -a (D)`, `o -o`, `a -a`, `ma -îme/-ê/-î` (anlatımda `-îme`, resmi yazışmada `-ê`), `şima/ê -ê/-î`.
-- Olumsuz `ameyene`: `nîno / nêno`.
+- Irregulars: `ameyene → ên-/yen-`, `şîyene → şon-/şin-`, `dîyene → vînen-`, `girewtene → gen-/gên-`.
+- Endings: `ez -a`, `ti -î (M) / -a (F)`, `o -o`, `a -a`, `ma -îme/-ê/-î` (`-îme` in narrative, `-ê` in formal correspondence), `şima/ê -ê/-î`.
+- Negative of `ameyene`: `nîno / nêno`.
 
-### Geçmiş zamanlar ve ergativlik
-- **Geçişsiz** (`ameyene, şîyene, bîyene, kewtene, ronîştene...`): özne **yalın**, fiil özneye uyar (`ez kewta, o kewt, a kewte, ê kewtî`). `bîyene/est`: `bî (E) / bîye (D) / bîyî (ÇK)`. Bir unvan veya durum kazanımı için `bîyo`.
-- **Geçişli** (`kerdene, werdene, vatene, dîyene, wendene, nuştene, girewtene...`): bütün geçmiş zamanlarda (kusurlu `-êne` ve deneyim `-o` dahil) özne **oblik**, fiil nesneye uyar.
-  - Belirsiz geçmiş: E `∅` (*Mi nan werd*), D `-e` (*Mi saye werde*), ÇK `-î` (*Mi sayî werdî*).
-  - Yakın geçmiş: E `-o`, D `-a`, ÇK `-ê`. Uzak geçmiş: `-bîyo / -bîya / -bîyê`.
-- **Tek olaylı anlatı geçmişinde `-o` ortacı sonlu fiil olarak kullanılmaz**: `kerd, da, va` kullan, `kerdo/dayo` değil. `-o` yalnızca deneyim yakın geçmişinde (`ta nika nêeşnawito`, özne ergatif!) veya `ame + mastar` içinde kullanılır.
+### Past tenses and ergativity
+- **Intransitive** (`ameyene, şîyene, bîyene, kewtene, ronîştene...`): the subject is **direct** and the verb agrees with the subject (`ez kewta, o kewt, a kewte, ê kewtî`). `bîyene/est`: `bî (M) / bîye (F) / bîyî (PL)`. For gaining a title or a state, `bîyo`.
+- **Transitive** (`kerdene, werdene, vatene, dîyene, wendene, nuştene, girewtene...`): in all past tenses (including the imperfect `-êne` and the experiential `-o`) the subject is **oblique** and the verb agrees with the object.
+  - Simple (indefinite) past: M `∅` (*Mi nan werd*), F `-e` (*Mi saye werde*), PL `-î` (*Mi sayî werdî*).
+  - Recent past: M `-o`, F `-a`, PL `-ê`. Remote past: `-bîyo / -bîya / -bîyê`.
+- **In a single-event narrative past the `-o` participle is not used as a finite verb**: use `kerd, da, va`, not `kerdo/dayo`. `-o` is used only in the experiential recent past (`ta nika nêeşnawito`, the subject is ergative!) or inside `ame + infinitive`.
 
-### Gelecek ve dilek kipi (`do`, `wa`, `eke`, `ganî`, `eşkeno`)
-- Özne her zaman **yalın** (ergativlik yok). Biçim: `bi-` + gelecek kökü + kişi eki (olumsuz `nê-`, `bi-` düşer).
-- **Dilek kipi ekleri (kararlar uygulandı):**
+### Future and subjunctive (`do`, `wa`, `eke`, `ganî`, `eşkeno`)
+- The subject is always **direct** (no ergativity). Form: `bi-` + future stem + person ending (negative `nê-`, `bi-` is dropped).
+- **Subjunctive endings (decisions applied):**
 
-| Kişi | Ek | Örnek |
+| Person | Ending | Example |
 |---|---|---|
-| 1. tekil | `-a` | (örnek kaynakta yok, doğrulanmalı) |
-| 2. tekil | `-e` / `-î` | `bikere`, `bikerî` |
-| 3. tekil | `-o` / `-a` | (örnek kaynakta yok, doğrulanmalı) |
-| 1. çoğul | `-ê` veya `-îme` | `bikerê` |
-| 2. çoğul | `-ê` | (örnek kaynakta yok, doğrulanmalı) |
+| 1SG | `-a` | (no example in the source, to be verified) |
+| 2SG | `-e` / `-î` | `bikere`, `bikerî` |
+| 3SG | `-o` / `-a` | (no example in the source, to be verified) |
+| 1PL | `-ê` or `-îme` | `bikerê` |
+| 2PL | `-ê` | (no example in the source, to be verified) |
 
-- Dilek kipinde `-î` geçerlidir (`bikerî`, `bivînî`). Emir kipinde `-î` yoktur (`biker`, `bikere`, `meke`). 1. tekil ve 3. tekil için `-î` örneği kaynakta yok, doğrulanmalı.
-- `-îme` 1. çoğul için hem dilek kipinde hem şimdiki zamanda (anlatı) kullanılır.
-- `-able / gelecek potansiyel` anlamı için `eşkeno/ê + mastar`. `her çiqas ... zî` olumsuzluk `me-` alır.
+- `-î` is valid in the subjunctive (`bikerî`, `bivînî`). There is no `-î` in the imperative (`biker`, `bikere`, `meke`). There is no example of `-î` for 1SG and 3SG in the source; to be verified.
+- `-îme` is used for 1PL both in the subjunctive and in the present tense (narrative).
+- For "-able / future potential" use `eşkeno/ê + infinitive`. Negation with `her çiqas ... zî` takes `me-`.
 
-### Emir kipi
-- Doğrudan (2. tekil ve 2. çoğul) olumsuzluk `me-` (`meke, mê, meşo`).
-- Dolaylı (`Wa` + 3. tekil / 3. çoğul) olumsuzluk `nê-` (`Wa nêro, Wa nêşêro`).
+### Imperative
+- The direct imperative (2SG and 2PL) negation is `me-` (`meke, mê, meşo`).
+- The indirect imperative (`Wa` + 3SG / 3PL) negation is `nê-` (`Wa nêro, Wa nêşêro`).
 
-### Edilgen
-- Sentetik: `-îyayene` (şimdiki `-îyêno / -îyeno`).
-- Analitik: `yeno/yena/yenê` (şimdiki), `ame/ameye/ameyî` (geçmiş), `do bêro/bêrê` (gelecek; ortak özne çoğulsa `bêrê`) + etkin `-ene` mastar.
-- `isim + bîyene` edilgenleri (`neql bîyene, weşan bîyene`) kanıtlandığında tercih edilir.
+### Passive
+- Synthetic: `-îyayene` (present `-îyêno / -îyeno`).
+- Analytic: `yeno/yena/yenê` (present), `ame/ameye/ameyî` (past), `do bêro/bêrê` (future; `bêrê` if the shared subject is plural) + the active infinitive in `-ene`.
+- `noun + bîyene` passives (`neql bîyene, weşan bîyene`) are preferred when they are attested.
 
-### Fiil-başta tümce düzeni (`[FİİL] + [tümleç]`)
+### Verb-initial clause order (`[VERB] + [complement]`)
 `kerde temam, kerd berz, kenê pêt, bikere şa, bîyêne bikelecan`.
 
-### Deyim farkları
-`têkilî ronayene` (ilişki kurmak) ile `kay bîyarê were` (oyun kurmak); `beşdarê X bîyene` (✗ `X de`); `behsê X kerdene`; `kefş` (keşfetmek) ≠ `kifş` (tanımlamak); `seveknayene` (korumak) ≠ `nimnayene` (gizlemek).
+### Idiom differences
+`têkilî ronayene` (to establish a relationship) versus `kay bîyarê were` (to set up a game); `beşdarê X bîyene` (✗ `X de`); `behsê X kerdene`; `kefş` (to discover) ≠ `kifş` (to define/identify); `seveknayene` (to protect) ≠ `nimnayene` (to hide).
 
-### Ön ek kuralları
-- Tek heceli ön ekler (`a-, de-, ra-, ro-, we-, pa-, pê-, po-, tê-, to-, ci-, ta-`) fiilden önce bitişik.
-- Olumsuzluk ve yasaklama ekleri (`nê-, me-, bi-`) ön eklerden önce gelir (`meda`, `nêde`, `bida`).
+### Prefix rules
+- One-syllable prefixes (`a-, de-, ra-, ro-, we-, pa-, pê-, po-, tê-, to-, ci-, ta-`) are joined before the verb.
+- The negation and prohibition prefixes (`nê-, me-, bi-`) come before the prefixes (`meda`, `nêde`, `bida`).
 
-## 3. Kararların özeti (fiil)
+## 3. Summary of decisions (verbs)
 
-- Dilek 2. tekil `-e` veya `-î`, 1. çoğul `-ê` veya `-îme`.
-- Dilek kipinde `-î` geçerli; emir kipinde yok.
-- Gelecek/potansiyel olumsuzu `mekerdêne`: `me-` öneki düz yazılır, şapka yok. Kaynak tablodaki `mêkerdêne` yazımı yanlıştı.
+- Subjunctive 2SG `-e` or `-î`, 1PL `-ê` or `-îme`.
+- `-î` is valid in the subjunctive; not in the imperative.
+- The negative future/potential `mekerdêne`: the `me-` prefix is written plain, with no circumflex. The spelling `mêkerdêne` in the source table was wrong.

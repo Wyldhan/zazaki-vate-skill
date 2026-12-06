@@ -1,78 +1,78 @@
-# Yazım kuralları (Vate standardı)
+# Orthography rules (Vate standard)
 
-Notasyon: `✓` doğru, `✗` yanlış.
+Notation: `✓` correct, `✗` wrong.
 
-## 1. Alfabe ve karakter güvenliği
+## 1. Alphabet and character safety
 
-- 31 harf: `A B C Ç D E Ê F G H I Î J K L M N O P Q R S Ş T U Û V W X Y Z`
-- Yasak karakterler: `Ğ/ğ, Ü/ü, Ö/ö, İ, ı` ve Arapça ayn/hemze için apostrof (`’`).
-- Büyük harf dönüşümü (başlık ve etiketlerde kritik): `i ↔ I`, `î ↔ Î`, `ü → U`, `ı → i`.
+- 31 letters: `A B C Ç D E Ê F G H I Î J K L M N O P Q R S Ş T U Û V W X Y Z`
+- Forbidden characters: `Ğ/ğ, Ü/ü, Ö/ö, İ, ı` and the apostrophe (`’`) for Arabic ayn/hamza.
+- Uppercase conversion (critical in titles and labels): `i ↔ I`, `î ↔ Î`, `ü → U`, `ı → i`.
   - ✓ `Îstanbul, KIRMANCKÎ, etud, mudirîyet, kilm, xerîb, Hezretî Elî, nelet`
   - ✗ `İstanbul, KİRMANCKİ, etüt, kılm, ğerîb, ’Elî`
-- Ünlüler:
-  - `i / î`: ek sınırında `îy` yazılır (`iy` yasak); kök içi yazım sözlüğe göredir (`tiya, biya, niyo, piya` sözlükte standarttır). ✓ `bîyene, şîyene, dayîş, cîya, pîya, dîyin` ✗ `biyene, dayiş, ciya`.
+- Vowels:
+  - `i / î`: at a suffix boundary `îy` is written (`iy` is forbidden); spelling inside a stem follows the dictionary (`tiya, biya, niyo, piya` are standard in the dictionary). ✓ `bîyene, şîyene, dayîş, cîya, pîya, dîyin` ✗ `biyene, dayiş, ciya`.
   - `u / û`: ✓ `sûr, zergûn, hûmare, ûsul` ✗ `sur, zergun, humare`.
-  - `e / ê`: mastar `-ene`, dişil `-e`; kusurlu geçmiş ve alışkanlık `-êne`; olumsuzluk `nê-`; eril ve çoğul ezafe `-ê`.
-- Ünsüzler: `w ≠ v` (`wendene` okumak, `vewre` kar), `x ≠ h` (`xort`), `q ≠ k` (`qeleme, qonax`).
+  - `e / ê`: infinitive `-ene`, feminine `-e`; imperfect past and habitual `-êne`; negation `nê-`; masculine and plural ezafe `-ê`.
+- Consonants: `w ≠ v` (`wendene` "to read", `vewre` "snow"), `x ≠ h` (`xort`), `q ≠ k` (`qeleme, qonax`).
 
-## 2. Büyük harf, tarih, noktalama
+## 2. Capitalization, dates, punctuation
 
-### Küçük harfle yazılanlar
-- Günler: `şeme, yewşeme, dişeme, sêşeme, çarşeme, panşeme, îne`.
-- Mevsimler: `wisar, hamnan, payîz, zimistan`.
-- Aylar: yalnızca `çele` eril (n); diğer on bir ay dişil (m): `sibate/gucige, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, oktobre, teşrîne, kanûne`.
-- Dil adları dilbilgisel olarak dişildir: `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).
-- Din, mezhep, milliyet, `-ij` ile biten etnonimler: `muslumanîye, elewîyîye, kurd, tirk, dêrsimij, çewlîgij`.
-- Yönler tek başına küçük (`vakurê rojhelatî`); bölge adının parçasıysa büyük (`Kurdîstanê Başûrî`).
-- Unvanlar: özel adla büyük (`Şêx Seîd, Seyîd Riza`), meslek veya görev olarak küçük (`walîyê Xarpêtî`).
+### Written in lowercase
+- Days: `şeme, yewşeme, dişeme, sêşeme, çarşeme, panşeme, îne`.
+- Seasons: `wisar, hamnan, payîz, zimistan`.
+- Months: only `çele` is masculine (n); the other eleven months are feminine (m): `sibate/gucige, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, oktobre, teşrîne, kanûne`.
+- Language names are grammatically feminine: `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).
+- Religion, denomination, nationality, and ethnonyms ending in `-ij`: `muslumanîye, elewîyîye, kurd, tirk, dêrsimij, çewlîgij`.
+- Directions on their own are lowercase (`vakurê rojhelatî`); uppercase if part of a region name (`Kurdîstanê Başûrî`).
+- Titles: uppercase with a proper name (`Şêx Seîd, Seyîd Riza`), lowercase as a profession or office (`walîyê Xarpêtî`).
 
-### Büyük harfle yazılanlar
-- Özel adlar, kıtalar, ülkeler, şehir ve ilçeler (yerel biçim): `Çewlîg, Dêrsim, Xarpêt, Dîyarbekir, Sêwregi, Gimgim`.
-- Coğrafi unsurlar: `Koyê Munzurî`.
-- Kurumlar: `Enstîtuyê Kurdî yê Parîsî` (bağlaçlar `yê/ya/û` küçük kalır).
-- Latin harfli yabancı adlar olduğu gibi (`Shakespeare`); Kiril, Arapça, Farsça adlar sesle çevrilir (`Îbnî Xeldûn, Gorbaçov`).
+### Written in uppercase
+- Proper names, continents, countries, cities and districts (local form): `Çewlîg, Dêrsim, Xarpêt, Dîyarbekir, Sêwregi, Gimgim`.
+- Geographical features: `Koyê Munzurî`.
+- Institutions: `Enstîtuyê Kurdî yê Parîsî` (the connectors `yê/ya/û` stay lowercase).
+- Foreign names in Latin letters are kept as they are (`Shakespeare`); Cyrillic, Arabic and Persian names are rendered by sound (`Îbnî Xeldûn, Gorbaçov`).
 
-### Tarih ve saat
+### Dates and times
 - ✓ `25ê aşma nîsane`, `1ê gulane`, `03.04.1938` ✗ `25-ê`, `25’ê`, `1ê Gulane`, `13/4/1938`.
-- Edat grubunda gün ve yıl yönlü hâlde: `mabênê 26ê êlule û 4ê teşrîna verêne ya 2026î de`. Tek başına liste satırında yıl çıplak: `15ê êlule – 4ê teşrîna verêne 2026`.
-- Saat nokta ile: `08.30 de`.
+- In a prepositional phrase the day and year are in the directional case: `mabênê 26ê êlule û 4ê teşrîna verêne ya 2026î de`. In a standalone list line the year is bare: `15ê êlule – 4ê teşrîna verêne 2026`.
+- Time with a period: `08.30 de`.
 
-### Kesme işareti ve kısaltmalar
-- Özel isimde ve tarihte yasak (✓ `lajê Hesenî` ✗ `Hesen’î`).
-- Yalnızca büyük harfli kısaltmaların çekim ekinde ve elisyonda kullanılır (`PDK’î, IMF’î`, `uca r’ o`). Kısaltmada nokta yok (`ûêb, ûsn, ÎV, PDK`).
+### Apostrophe and abbreviations
+- Forbidden in proper names and in dates (✓ `lajê Hesenî` ✗ `Hesen’î`).
+- Used only in the inflectional suffix of uppercase abbreviations and in elision (`PDK’î, IMF’î`, `uca r’ o`). No periods in abbreviations (`ûêb, ûsn, ÎV, PDK`).
 
-### Virgül yasağı
-Önünde veya sonunda virgül konmaz: `ke, û, la, labelê, hem...hem, yan...yan, ne...ne, çiqas...hende, ge...ge`. Seri eylemlerde de konmaz (`Da piro şi.`).
-İstisnalar: `hende ... ke,` sonuç cümlesi ve parantez içi `ke` cümleleri.
+### Comma ban
+No comma is placed before or after: `ke, û, la, labelê, hem...hem, yan...yan, ne...ne, çiqas...hende, ge...ge`. Also not in serial verbs (`Da piro şi.`).
+Exceptions: the `hende ... ke,` result clause and parenthetical `ke` clauses.
 
-## 3. Sözcük sınırları
+## 3. Word boundaries
 
-### Ayrı yazılanlar
-- Edatlar ve ilgeçler: `de, der, ra, rê, ro, ya, a, reyde`; `ser o` (✗ `sero`); `r’` (`uca r’ o`); `ver bi`.
-- Bağlaçlar: `zî/kî, ke, eke`; `her` ve `heme` (`her kes, her roje`; istisna: `herçiqas`).
-- Bağlaç görevli `a, î/yî, ya, o/yo, ê/yê, îme` (✓ `No çi yo?` ✗ `çiyo`); `çin` (`çin o, çin bîyene`); `est a / est bî`.
-- Çok harfli zaman parçacıkları ayrı: `ez do bêrî, ez ha yena`. Tek harfli `o` zamirin ucuna bağlanır: `ezo bêrî`.
+### Written separately
+- Prepositions and postpositions: `de, der, ra, rê, ro, ya, a, reyde`; `ser o` (✗ `sero`); `r’` (`uca r’ o`); `ver bi`.
+- Conjunctions: `zî/kî, ke, eke`; `her` and `heme` (`her kes, her roje`; exception: `herçiqas`).
+- `a, î/yî, ya, o/yo, ê/yê, îme` in a copula function (✓ `No çi yo?` ✗ `çiyo`); `çin` (`çin o, çin bîyene`); `est a / est bî`.
+- Multi-letter tense particles are separate: `ez do bêrî, ez ha yena`. The single-letter `o` attaches to the end of the pronoun: `ezo bêrî`.
 
 ### bi / bê
-- Edat olarak ayrı: `Bi qeleme nuşt`, `Ma bê to nêşinê`.
-- Sıfat ön eki olarak bitişik: `biaqil, bêaqil, bêveng`.
+- As a preposition, separate: `Bi qeleme nuşt`, `Ma bê to nêşinê`.
+- As an adjective prefix, joined: `biaqil, bêaqil, bêveng`.
 
 ### xo
-- Dönüşlü olarak ayrı: `lajê xo, xo ver ro dayene`.
-- Sözlükleşmiş biçimlerde bitişik: `xora` (zaten), `xoser` (bağımsız).
+- As a reflexive, separate: `lajê xo, xo ver ro dayene`.
+- Joined in lexicalized forms: `xora` ("anyway, already"), `xoser` ("independent").
 
-### Birleşik fiiller
-- Tek heceli ön ek (`a-, de-, ra-, ro-, we-, pa-, pê-, po-, tê-, to-, ci-, ta-`): fiilin önünde bitişik (`rakerdene, akerd`); fiilden sonra gelince ayrı (`kerd a, na ro`).
-- Çok heceli ön ek (`piro, pêra, pêro, têra`), isim+fiil (`bawer kerdene`), sıfat+fiil (`berz kerdene`), fiil+fiil: mastar ve çekimli biçimde ayrı.
-- Kritik kural: mastar `-ene` ile ayrı (`berz kerdene`); isim olan `-iş/-yîş` ile bitişik (`berzkerdiş, pirodayîş`).
+### Compound verbs
+- A one-syllable prefix (`a-, de-, ra-, ro-, we-, pa-, pê-, po-, tê-, to-, ci-, ta-`): joined before the verb (`rakerdene, akerd`); separate when it comes after the verb (`kerd a, na ro`).
+- A multi-syllable prefix (`piro, pêra, pêro, têra`), noun+verb (`bawer kerdene`), adjective+verb (`berz kerdene`), verb+verb: separate, both in the infinitive and in inflected forms.
+- Critical rule: the infinitive in `-ene` is separate (`berz kerdene`); the noun in `-iş/-yîş` is joined (`berzkerdiş, pirodayîş`).
 
-### Tire ve zarflar
-- Yinelemeler ve ikilemeler tire alır: `ge-ge, rew-rew, hal-hewal, zar-zêç, sera-ser`.
-- Yön zarfları bitişik: `acêr, acor, peyser, yewbînî`.
-- Zamansal öbekler ayrı: `badê cû, peyê cû`.
+### Hyphen and adverbs
+- Reduplications and echo words take a hyphen: `ge-ge, rew-rew, hal-hewal, zar-zêç, sera-ser`.
+- Directional adverbs are joined: `acêr, acor, peyser, yewbînî`.
+- Temporal phrases are separate: `badê cû, peyê cû`.
 
-## 4. Yazım sözlüğü için kurallar (kısa)
+## 4. Rules for the spelling dictionary (short)
 
-- Hiçbir kelime `ğ, ü, ö, İ, ı` ile yazılmaz. Ayrıca `’` yalnızca elisyon ve kısaltma eki için.
-- Kullanıcı metninde bu karakterler varsa düzeltme önerisi standart karşılığa göre yapılır (`REP` tablosu: `ı→î`, `ü→u`, `ö→o`, `ğ→g`).
-- `word_check.py` bir kelimeyi `variant` döndürürse, standart karşılığı (`al`) öner. `nonstandard` dönerse standart karşılık yoktur, işaretle ve sor.
+- No word is written with `ğ, ü, ö, İ, ı`. The `’` is also only for elision and the abbreviation suffix.
+- If these characters appear in the user's text, the correction is proposed according to the standard equivalent (the `REP` table: `ı→î`, `ü→u`, `ö→o`, `ğ→g`).
+- If `word_check.py` returns `variant` for a word, suggest the standard equivalent (`al`). If it returns `nonstandard`, there is no standard equivalent: flag it and ask.

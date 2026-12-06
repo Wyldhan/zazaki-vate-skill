@@ -1,21 +1,21 @@
-# Sözdizimi, çeviri stratejileri ve yasaklı sözcükler
+# Syntax, translation strategies and forbidden words
 
-## 1. Sözdizimi ve çeviri stratejileri
+## 1. Syntax and translation strategies
 
-- **İsim-fiil yığınlarından kaçın.** Türkçedeki `-me/-ma/-iş/-dığı` isim yığınlarını sonlu tümcelere çevir; `ke / û / seba ke` ile bağla. Üç ve daha fazla art arda `-ê/-yê/-îşê` ismi olan tümceyi yeniden yaz. (Dar istisna: kısa amaç tümcesi `seba wereardişê X`.)
-- **Kalıplar:** `îmkan dano ke...`, `ma pê şa benê ke [sonlu tümce]`, `hetê X (ra)` (edilgen fail), `X reyde ... hempar`, `derheqê X de`, `serê de pêro`, `ca nêdîyeno`, `X reyde têhet de bîyene`.
-- **Tümce yerleşimi:**
-  - Zincirlenmiş amaç tümcelerinin başında `seba ke` yalnızca bir kez.
-  - Ağır kurumsal hiyerarşiler, iç içe `ke` zinciri yerine parantez içi tümceye (`nê X ...`) alınır.
-  - İlgi belirleyicileri (`yo/ya ke...`) baş isimden hemen sonra gelir, tümce sonuna bırakılmaz.
-- **Masal kalıpları:** "Bir varmış bir yokmuş" = `Beno, nêbeno…`; kapanışta "burada" = `tîya de` (`nîka de` zamansaldır).
-- **Ses taklidi:** Zazaki fiil/isim kökünden türet (`çilk, çilk` ← `çilkayene`; `çirr, çirr` ← `çirre`). Türkçe ses sözcüğünü aktarma.
+- **Avoid nominalization stacks.** Turn Turkish `-me/-ma/-iş/-dığı` nominalization stacks into finite clauses and link them with `ke / û / seba ke`. Rewrite any sentence with three or more consecutive `-ê/-yê/-îşê` nouns. (Narrow exception: a short purpose phrase `seba wereardişê X`.)
+- **Patterns:** `îmkan dano ke...`, `ma pê şa benê ke [finite clause]`, `hetê X (ra)` (passive agent), `X reyde ... hempar`, `derheqê X de`, `serê de pêro`, `ca nêdîyeno`, `X reyde têhet de bîyene`.
+- **Clause placement:**
+  - In chained purpose clauses, `seba ke` appears only once, at the start.
+  - Heavy institutional hierarchies go into a parenthetical clause (`nê X ...`) instead of a nested `ke` chain.
+  - Relative qualifiers (`yo/ya ke...`) come right after the head noun and are not left to the end of the sentence.
+- **Tale formulas:** "Once upon a time" = `Beno, nêbeno…`; "here" at the closing = `tîya de` (`nîka de` is temporal).
+- **Onomatopoeia:** derive it from a Zazaki verb or noun root (`çilk, çilk` ← `çilkayene`; `çirr, çirr` ← `çirre`). Do not carry over the Turkish sound word.
 
-## 2. Kurmancca girişimi (✗ → ✓ Kirmanckî)
+## 2. Kurmancî interference (✗ → ✓ Kirmanckî)
 
-Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı öner.
+When Kurmancî lexical leakage is detected, suggest the standard equivalent.
 
-| ✗ Kurmancca | ✓ Kirmanckî |
+| ✗ Kurmancî | ✓ Kirmanckî |
 |---|---|
 | `bo` | `seba` |
 | `pêşeroj` | `demo ameyox` |
@@ -32,7 +32,7 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 | `dîsa` | `reyna` |
 | `engust` | `bêçik` |
 | `nêrî / nihêrîn` | `ewnîyayene` |
-| `lê` (bağlaç) | `la` |
+| `lê` (conjunction) | `la` |
 | `di X de` | `X de` |
 | `li tenişt` | `hetê X de` |
 | `mijar` | `babet` |
@@ -47,58 +47,58 @@ Kurmancca sözcük sızıntısı tespit edildiğinde standart karşılığı ön
 | `hevpar / hevbeş` | `hempar` |
 | `pîşeyî` | `meslegî` (`meslegdaran`) |
 
-Kirmanckî olarak onaylananlar (işaretleme): `labelê`, `la`, `ne...ne` ve fiil biçimindeki `bo` (`bîyene` dilek kipi, ör. `ro şima bo`). `bo` yalnızca edat olarak (Kurmancca "için") sızıntıdır.
+Confirmed as Kirmanckî (not flagged): `labelê`, `la`, `ne...ne` and verbal `bo` (the `bîyene` subjunctive, e.g. `ro şima bo`). `bo` is leakage only as a preposition (Kurmancî "for").
 
-## 3. Kurumsal ve künye terimleri
+## 3. Institutional and colophon terms
 
-- Belediye ve hukuk: `Şaredarîya Şaristanê Pîlî ya [Şehir]`, `Serokê Şaredarîye / Hemşaredar, -e`, `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene`, `rewşa acîlan`, `neweşxane`, `haydarkerdiş` (bildirim), `agahdarkerdiş` (açıklama), `doneyê şexsî`, `xo qeyd kerdene`, `serepirodayîş` (`muracat`).
-- Künye: `Nuştox`, `Açarnayox`, `Îdarekarê Weşanî yê Pêroyî` (✗ `Serokedîtor`), `Nîgarkêş`, `Redaksîyon`, `Amadekerdoxê Weşanî`, `Weşanayox`, `Numreyê Sertîfîkaya Weşanayoxî`, `Cayê Weşanî`, `Mudirîya [INST] ya Pêroyî`, `Çapa Yewine / Dîyine`, `Adetê Çapî`, `Pêro heqê xo parastî yê.`, `Bê destûra nuştekî ya weşanayoxî, qet beşêkê nê kitabî nêeşkeno bêro vêşîkerdene, vilakerdene û weşanayene.`
+- Municipal and legal: `Şaredarîya Şaristanê Pîlî ya [City]`, `Serokê Şaredarîye / Hemşaredar, -e` (mayor), `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`, child), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene` (to feel safe), `rewşa acîlan` (emergency), `neweşxane` (hospital), `haydarkerdiş` (notification), `agahdarkerdiş` (announcement), `doneyê şexsî` (personal data), `xo qeyd kerdene` (to register), `serepirodayîş` (application, Turkish `muracaat`).
+- Colophon: `Nuştox` (author), `Açarnayox` (translator), `Îdarekarê Weşanî yê Pêroyî` (managing editor; ✗ `Serokedîtor`), `Nîgarkêş` (illustrator), `Redaksîyon` (editorial staff), `Amadekerdoxê Weşanî`, `Weşanayox` (publisher), `Numreyê Sertîfîkaya Weşanayoxî` (publisher certificate number), `Cayê Weşanî` (place of publication), `Mudirîya [INST] ya Pêroyî`, `Çapa Yewine / Dîyine` (first / second edition), `Adetê Çapî` (print run), `Pêro heqê xo parastî yê.` (all rights reserved), `Bê destûra nuştekî ya weşanayoxî, qet beşêkê nê kitabî nêeşkeno bêro vêşîkerdene, vilakerdene û weşanayene.` (no part of this book may be reproduced, distributed or published without the publisher's written permission).
 
-## 4. Cümle bazlı kontrol (`scripts/sentence_check.py`)
+## 4. Sentence-level check (`scripts/sentence_check.py`)
 
-| Kimlik | Düzey | Yakaladığı kalıp | Kural kaynağı |
+| ID | Level | Pattern caught | Rule source |
 |---|---|---|---|
 | `PRON-FORM` | warn | `neyî, eyî, vê, vî, man, şiman` | SKILL §1.3 |
-| `ORDER-POST` | review | tümce başında `ra, rê, der, reyde` | morphology §4 |
-| `ORDER-STACK` | review | `bi ... ra`, `seba ... rê` (en çok iki sözcük arayla) | morphology §4 |
-| `EZ-STACK` | review | art arda üç veya daha fazla `-ê` isim (başlıkta serbest) | §1 |
-| `SEM-SEBAKE` | warn | bir tümcede iki kez `seba ke` | §1 |
-| `PUNCT-COMMA` | warn | `ke, û, la, labelê, ge, hem, yan, ne` yanında virgül | SKILL §1.13 |
-| `KURM-LEX` | warn / review | §2 tablosundaki tek sözcüklü Kurmancca girdiler (tablo çalışma anında bu dosyadan okunur); sözlükte de varsa review | §2 |
+| `ORDER-POST` | review | `ra, rê, der, reyde` at the start of a sentence | morphology §4 |
+| `ORDER-STACK` | review | `bi ... ra`, `seba ... rê` (at most two words apart) | morphology §4 |
+| `EZ-STACK` | review | three or more consecutive `-ê` nouns (free in titles) | §1 |
+| `SEM-SEBAKE` | warn | two `seba ke` in one sentence | §1 |
+| `PUNCT-COMMA` | warn | comma next to `ke, û, la, labelê, ge, hem, yan, ne` | SKILL §1.13 |
+| `KURM-LEX` | warn / review | single-word Kurmancî entries of the §2 table (the table is read from this file at runtime); review if the word is also in the dictionary | §2 |
 | `KURM-DI` | review | `di X de`, `bi X re` | SKILL §1.12 |
-| `PRON-EY` | review | ezafe başından hemen sonra `ey/aye` | morphology §2 |
-| `PRON-CI` | review | ezafe başından hemen sonra `ci` (`rê` yoksa) | morphology §2 |
+| `PRON-EY` | review | `ey/aye` right after an ezafe head | morphology §2 |
+| `PRON-CI` | review | `ci` right after an ezafe head (without `rê`) | morphology §2 |
 
-Sınırlılıklar (veriyle doğrulanmıştır):
+Limitations (verified against the data):
 
-- `neyî, eyî, man, şiman` sözlükte `known` döner (`man` zamir, `şiman` ek çözümlemesiyle fiil kökü). Yasak listesi yalnızca betikte durur.
-- `vê` için sözlük `al:bi` önerir; zamir bağlamında kural karşılığı `nê`'dir. `PRON-FORM` kural karşılığını verir.
-- `di` sözlükte sayıdır (`po:num`, `2`). `di X de` yalnızca sayı olmadığında Kurmancca kalıptır; betik ayırt edemez, bu yüzden review düzeyindedir.
-- `PRON-EY` ve `PRON-CI` aynı cümledeki öznenin kim olduğunu bilmez. Kuralın kanonik ✓ örneği (`Defterêko qijek tunika aye de bî`) bile `PRON-EY` ipucu üretir. Bu ipucu karar değil, kontrol çağrısıdır.
-- Ergativlik denetlenmez. Sözlük etiketleri bunun için güvenilir değil: `nan` (ekmek) geçişli geçmiş kökü olarak etiketli, `şîya` ve `ameye` hem geçişli hem geçişsiz görünüyor, `werd`/`kerd` aynı zamanda isim. Geçişlilik için kaynak çalışma kitabından küratörlü bir liste gerekir.
-- Eril baş isimde `-e → -eyê`, dişil baş isimde `-e` düşmesi (morphology §3, madde 2) ile sözcüksel `-e → -a/-eya` istisnaları (madde 7) birbiriyle etkileşir. Madde 7'deki istisna listesi kapalı değildir; bu yüzden ezafe biçimi sözlükten otomatik denetlenmez.
-- `mi` / `min` (ünlüden önce) kuralının kapsamı kaynakta belirtilmemiş (özne mi, sahip mi). Betik bu kuralı denetlemez.
+- `neyî, eyî, man, şiman` return `known` in the dictionary (`man` is a pronoun, `şiman` parses as a verb root with a suffix). The forbidden list lives only in the script.
+- For `vê` the dictionary suggests `al:bi`; in a pronoun context the rule equivalent is `nê`. `PRON-FORM` gives the rule equivalent.
+- `di` is a numeral in the dictionary (`po:num`, `2`). `di X de` is a Kurmancî pattern only when `di` is not a number; the script cannot tell the two apart, so it is at review level.
+- `PRON-EY` and `PRON-CI` do not know who the subject of the sentence is. Even the canonical ✓ example of the rule (`Defterêko qijek tunika aye de bî`) triggers a `PRON-EY` hint. The hint is a prompt to check, not a verdict.
+- Ergativity is not checked. The dictionary tags are not reliable for it: `nan` (bread) is tagged as a transitive past stem, `şîya` and `ameye` appear as both transitive and intransitive, and `werd`/`kerd` are also nouns. A curated transitivity list from the source workbook would be needed.
+- The masculine-head rule `-e → -eyê` and the feminine-head rule of dropping `-e` (morphology §3, item 2) interact with the lexical exceptions `-e → -a/-eya` (item 7). The exception list in item 7 is not closed, so the ezafe form is not checked automatically against the dictionary.
+- The scope of the `mi` / `min` (before a vowel) rule is not stated in the source (subject or possessor). The script does not check this rule.
 
-KKV.txt derlemi (127.477 cümle, `--review` açık) üzerindeki oranlar, 1.000 cümlede:
+Rates on the KKV.txt corpus (127,477 sentences, `--review` on), per 1,000 sentences:
 
-| Düzey | Kimlik | Oran |
+| Level | ID | Rate |
 |---|---|---|
-| warn | `PUNCT-COMMA` | 20,7 |
-| warn | `PRON-FORM` | 1,3 |
-| warn | `SEM-SEBAKE` | 0,2 |
-| warn | `KURM-LEX` (sözlükte olmayan) | 0,1 |
-| review | `KURM-LEX` (sözlükte da olan) | 13,7 |
-| review | `PRON-EY` | 34,4 |
-| review | `EZ-STACK` | 7,9 |
-| review | `PRON-CI` | 6,1 |
-| review | `ORDER-STACK` | 4,0 |
-| review | `KURM-DI` | 2,4 |
-| review | `ORDER-POST` | 0,1 |
+| warn | `PUNCT-COMMA` | 20.7 |
+| warn | `PRON-FORM` | 1.3 |
+| warn | `SEM-SEBAKE` | 0.2 |
+| warn | `KURM-LEX` (not in dictionary) | 0.1 |
+| review | `KURM-LEX` (also in dictionary) | 13.7 |
+| review | `PRON-EY` | 34.4 |
+| review | `EZ-STACK` | 7.9 |
+| review | `PRON-CI` | 6.1 |
+| review | `ORDER-STACK` | 4.0 |
+| review | `KURM-DI` | 2.4 |
+| review | `ORDER-POST` | 0.1 |
 
-Bu oranlar doğru uyarı oranı değildir; derlem altın standart değildir (Kurmancca ve lehçe cümleler içerir). Derlemden öğrenilen ve kuralları değiştiren bulgular:
+These rates are not true-warning rates; the corpus is not a gold standard (it contains Kurmancî and dialect sentences). Findings learned from the corpus that changed the rules:
 
-- `ORDER-POST` ve `ORDER-STACK` önce `warn` idi. Derlemde `ra`/`rê` tümce başında çoğunlukla isimdir (`Ra û rêçe`, `Rê şîo`) veya ikilemedir (`Ra - ray`); `bi xo ra`, `bi mi ra`, `seba ma rê` gibi kalıplar çok yaygındır. Bu yüzden ikisi review oldu ve `der` (isim: `Der û cîran`) listeden çıkarıldı.
-- `EZ-STACK`: üç `-ê` isim zinciri yerli metinde de sık (`tayê dewanê Licê`). Çeviri stratejisi kuralıdır; yazılmış Kirmanckîyi hata saymaz. `lê lê lê lê` gibi tekrarlar ve iki harfli işlev sözcükleri (`pê, rê, lê`) sayılmaz.
-- `PRON-CI` ve `PRON-EY`: önceki sözcük fiil biçimi (`da ci`, `dana ci`) veya edat (`ra ci`) ise susar.
-- `bo` sözlükte fiil çözümlemesi de taşır (`be` + `-o`). Edat olarak her zaman bir tümleç alır; bu yüzden tümce sonunda veya noktalamadan önce duran `bo` fiil sayılır ve işaretlenmez. Diğer konumlarda `KURM-LEX` review verir.
-- `labelê`, `la` ve `ne...ne` Kirmanckî olarak onaylandı; §2 tablosunda yalnızca `lê` kaldı.
+- `ORDER-POST` and `ORDER-STACK` were first `warn`. In the corpus, `ra`/`rê` at the start of a sentence is mostly a noun (`Ra û rêçe`, `Rê şîo`) or a reduplication (`Ra - ray`), and patterns such as `bi xo ra`, `bi mi ra`, `seba ma rê` are very common. Both therefore became review, and `der` (a noun: `Der û cîran`) was removed from the list.
+- `EZ-STACK`: chains of three `-ê` nouns are frequent in native text too (`tayê dewanê Licê`). It is a translation-strategy rule; it does not count written Kirmanckî as an error. Repetitions such as `lê lê lê lê` and two-letter function words (`pê, rê, lê`) are not counted.
+- `PRON-CI` and `PRON-EY`: they stay silent if the previous word is a verb form (`da ci`, `dana ci`) or a postposition (`ra ci`).
+- `bo` also has a verb analysis in the dictionary (`be` + `-o`). As a preposition it always takes a complement, so a `bo` at the end of a sentence or before punctuation is treated as a verb and not flagged. In other positions it yields a `KURM-LEX` review.
+- `labelê`, `la` and `ne...ne` are confirmed as Kirmanckî; only `lê` remains in the §2 table.
