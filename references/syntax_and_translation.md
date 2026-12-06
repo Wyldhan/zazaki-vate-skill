@@ -77,7 +77,7 @@ Limitations (verified against the data):
 - `PRON-EY` and `PRON-CI` do not know who the subject of the sentence is. Even the canonical ✓ example of the rule (`Defterêko qijek tunika aye de bî`) triggers a `PRON-EY` hint. The hint is a prompt to check, not a verdict.
 - Ergativity is not checked. The dictionary tags are not reliable for it: `nan` (bread) is tagged as a transitive past stem, `şîya` and `ameye` appear as both transitive and intransitive, and `werd`/`kerd` are also nouns. A curated transitivity list from the source workbook would be needed.
 - The masculine-head rule `-e → -eyê` and the feminine-head rule of dropping `-e` (morphology §3, item 2) interact with the lexical exceptions `-e → -a/-eya` (item 7). The exception list in item 7 is not closed, so the ezafe form is not checked automatically against the dictionary.
-- The scope of the `mi` / `min` (before a vowel) rule is not stated in the source (subject or possessor). The script does not check this rule.
+- The `mi` / `min` rule (`min` before a vowel, with a suffix or with the copula: `na dapîra min a`) is not checked by the script; its scope (subject or possessor) is not stated in the source.
 
 Rates on the KKV.txt corpus (127,477 sentences, `--review` on), per 1,000 sentences:
 

@@ -16,7 +16,7 @@ This skill proofreads and translates Kirmanckî texts according to the Vate stan
 
 1. **Characters:** Only the 31 letters. `ğ, ü, ö, İ, ı` and the apostrophe (`’`) are forbidden. The apostrophe is allowed only for elision and for suffixes on uppercase abbreviations. ✓ `Îstanbul`, `KIRMANCKÎ` ✗ `İstanbul`, `KİRMANCKİ`.
 2. **`îy`:** At a suffix boundary (stem ending in `i/î` + a suffix beginning with `y-`) write `î` (`bîyene`, `dîyin`); `iy` is forbidden. Spelling inside a stem follows the dictionary (`tiya`, `biya`, `niyo` are standard in the dictionary).
-3. **Pronouns:** If the possessor is the direct-case subject of the clause, use `xo`; if it is the subject of the previous sentence, use `ey` (M) / `aye` (F); use `ci` only for the dative. ✗ `neyî, eyî, vê, vî, man, şiman`.
+3. **Pronouns:** If the possessor is the direct-case subject of the clause, use `xo`; if it is the subject of the previous sentence, use `ey` (M) / `aye` (F); use `ci` only for the dative. ✗ `neyî, eyî, vê, vî, man, şiman`. `mi` becomes `min` before a vowel and when it takes a suffix or the copula: `dapîra mi` → `na dapîra min a`.
 4. **Ezafe:** A single block, right to left. The modifying noun comes before the adjective. In a list `X, Y û Z` only the last item takes inflection. Plural agreement: `-anê ... -an`.
 5. **Ergativity:** In transitive past tenses the subject is **oblique** and the verb agrees with the object (`Mi nan werd`, `Mi saye werde`, `Mi sayî werdî`). In intransitive ones the subject is **direct**.
 6. **Single-event past:** Use `kerd, da, va`. The `-o` participle is not used as a finite verb (`kerdo` ✗). `kerdo, vato, dano` exist in the dictionary; whether one stands in a finite past position is decided from the context, and the script does not flag it.

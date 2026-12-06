@@ -39,7 +39,7 @@ Abbreviations: M masculine, F feminine, PL plural, SG singular.
 
 | Person | Direct | Oblique | Demonstrative pronoun (direct → oblique) | Demonstrative adjective (oblique) |
 |---|---|---|---|---|
-| 1SG / 2SG | `ez` / `ti` | `mi` *(`min` before a vowel)* / `to` | Proximal M: `no → ney` · F: `na → naye` · PL: `nê → nînan` | `nê` (M/PL) / `na` (F) |
+| 1SG / 2SG | `ez` / `ti` | `mi` *(`min` before a vowel or when it takes a suffix or the copula)* / `to` | Proximal M: `no → ney` · F: `na → naye` · PL: `nê → nînan` | `nê` (M/PL) / `na` (F) |
 | 3SG M / F | `o` / `a` | `ey` / `aye` | Distal M: `o → ey` · F: `a → aye` · PL: `ê → înan` | `ê` (M/PL) / `a` (F) |
 | 1PL / 2PL / 3PL | `ma` / `şima` / `ê` | `ma` / `şima` / `înan` | ✗ `neyî, eyî, vê, vî, man, şiman` are not used | — |
 
@@ -48,6 +48,9 @@ Abbreviations: M masculine, F feminine, PL plural, SG singular.
 2. If the possessor is the **subject of the previous sentence** or an outer topic (the subject of the inner clause is different) → `ey` (M) / `aye` (F) (*Nameyê yewe Zerya bîye. Defterêko qijek tunika aye de bî.*).
 3. Pure direction (dative, "to him/her") → `ci` (*ci rê vato*). `ci` is never used for possession.
 4. In relative clauses of the type `X-o ke`, if there is an explicit head subject, no superfluous `ci` is added (dropped subject).
+
+### `mi` → `min`
+`mi` becomes `min` when a suffix or the copula is attached to it, as well as before a vowel. ✓ `dapîra mi` (my grandmother) → `na dapîra min a` (this is my grandmother). ✗ `na dapîra mi a`.
 
 - `yew` ("one, someone"): masculine `yewî`, feminine `yewe`. `her kes` agrees with a singular verb.
 
