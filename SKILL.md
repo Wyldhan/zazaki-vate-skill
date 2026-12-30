@@ -1,6 +1,6 @@
 ---
 name: zazaki-kirmancki-vate
-version: "1.3.0"
+version: "1.4.0"
 description: Kirmanckî (Zazakî) spell checking, grammar checking, and translation from Turkish or English into Zazaki. Based on the Vate standard (Version 1); uses a verb database and dictionary scripts for irregular and inflected verbs. Triggers on Zazaki, writing Zazaki (nustis, açarne, newe ra binuse), Kirmanckî, Zazakî, Vate standard, Kirmanckî proofreading, Zazaki translation, verb conjugation (Turkish keywords - Zazaca, Kırmancca, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi).
 ---
 
