@@ -9,12 +9,12 @@ A compact, model-agnostic skill file (`SKILL.md`) for proofreading, editing, and
 ### Option 1: Raw GitHub Link (Any Chat LLM)
 Paste the raw URL of `SKILL.md` into your prompt or system instructions:
 
-> *"Follow the rules in `[https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md](https://github.com/Wyldhan/zazaki-vate-skill/blob/main/archive/v1.0.0/SKILL.md)` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §11 audit checklist before answering."*
+> *"Follow the rules in `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §11 audit checklist before answering."*
 
 ### Seçenek 1 (Türkçe Kullanım): Raw GitHub Linki ile (Herhangi Bir Yapay Zekâ)
 Herhangi bir yapay zekâ sohbetine (ChatGPT, Claude, Gemini vb.) `SKILL.md` dosyasının Raw GitHub bağlantısını verip şu talimatı eklemeniz yeterlidir:
 
-> *"Aşağıdaki metni `[https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md](https://github.com/Wyldhan/zazaki-vate-skill/blob/main/archive/v1.0.0/SKILL.md)` dosyasındaki kurallara göre Kirmanckî (Zazakî) Vate standardına uygun şekilde redakte et / Türkçeden Zazacaya çevir ve yanıtlamadan önce §11 denetim listesini uygula."*
+> *"Aşağıdaki metni `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md` dosyasındaki kurallara göre Kirmanckî (Zazakî) Vate standardına uygun şekilde redakte et / Türkçeden Zazacaya çevir ve yanıtlamadan önce §11 denetim listesini uygula."*
 
 ### Option 2: Agent Skills / IDE Integration
 Copy `SKILL.md` into your project's skills directory (e.g., `.agent/skills/`, `.claude/skills/`, or your custom rules folder).
