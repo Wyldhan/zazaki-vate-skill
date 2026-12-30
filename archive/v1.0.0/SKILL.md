@@ -1,6 +1,6 @@
 ---
 name: zazaki-kirmancki-vate
-version: "1.0.0"
+version: "1.0.1"
 description: Kirmanckî (Zazakî) proofreading, orthography/grammar checking, and Turkish/English-to-Zazaki translation rules based on the Vate standard (Version 1).
 ---
 
@@ -49,17 +49,17 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 
 ## 3. Capitalization, Dates & Punctuation
 - **Lowercase:**
-  - **Days:** `şeme, yewşeme, dişeme, sêşeme, çarşeme, panşeme, îne`.
+  - **Days:** `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme, îne`.
   - **Seasons:** `wisar, hamnan, payîz, zimistan`.
-  - **Months:** Only `çele` is **masculine (n)**; the other 11 are **feminine (m)**: `sibate/gucige, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, oktobre, teşrîne, kanûne`.
+  - **Months:** Only `çele` is **masculine (n)**; the other 11 are **feminine (m)**: `sibate, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, teşrîna verêne, teşrîna peyêne, kanûne` (✗ `oktobre`, `teşrîne`).
   - **Languages/Dialects (grammatically feminine!):** `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).
   - **Religions, sects, nationalities, `-ij` demonyms:** `muslumanîye, elewîyîye, kurd, tirk, dêrsimij, çewlîgij`.
 - **Capitalized:** Proper nouns, continents, countries, cities/districts (use local forms: `Çewlîg, Dêrsim, Xarpêt, Dîyarbekir, Sêwregi, Gimgim`), geographical features (`Koyê Munzurî`), institutions (`Enstîtuyê Kurdî yê Parîsî` — linkers `yê/ya/û` stay lowercase).
   - **Directions:** Lowercase alone (`vakurê rojhelatî`), capitalized as part of a region/state name (`Kurdîstanê Başûrî`).
   - **Titles:** Capitalized with a proper name (`Şêx Seîd, Seyîd Riza`), lowercase as office/profession (`walîyê Xarpêtî`).
-  - **Foreign names:** Keep Latin-script Western names (`Shakespeare`); transliterate Cyrillic/Arabic/Persian names phonetically (`Îbnî Xeldûn, Gorbaçov`).
+  - **Foreign names:** Keep Latin-script Western names (`René Descartes, William Shakespeare`); Turkish names lose the Turkish letters (`Göktaş→Goktaş, Demir→Demîr`); transliterate Cyrillic/Arabic/Persian names phonetically (`Îbnî Xeldûn, Gorbaçov`).
 - **Dates & Time:**
-  - ✓ `25ê aşma nîsane`, `1ê gulane`, `03.04.1938` | ✗ `25-ê`, `25’ê`, `1ê Gulane`, `13/4/1938`.
+  - ✓ `5ê çeleyî 2026î`, `27ê sibate`, `1ê êlule de`, `03.04.1938` | ✗ `25-ê`, `25’ê`, `1ê Gulane`, `13/4/1938`.
   - Inside prepositional phrases, day and year take oblique (`mabênê 26ê êlule û 4ê teşrîna verêne ya 2026î de`); in standalone list lines, year stays bare (`15ê êlule – 4ê teşrîna verêne 2026`).
   - Time uses a dot: `08.30 de`.
 - **Apostrophe (`’`) & Abbreviations:**
@@ -123,7 +123,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
      - **Modifier (noun/proper name) before adjective/ordinal:** `Mudirîya DİSKİ ya Pêroyî`, `Fuarê Kitaban yê Amedî yê 10.î`, `rewşa X a peyêne`. City name goes last with `ya X` (`Şaredarîya Şaristanê Girdî ya Amedî`).
      - **Shared possessor + shared adjective:** Append both at list end with separate `yê` linkers (`... yê warî yê girîngan`). Quantifiers (`hîna vêşî, pêro`) precede the phrase.
      - **Heading exception:** Simple `-ê` ezafe suffices in section/table headings (`Atolyeyê Çandamedî`).
-     - **Agreement:** Plural oblique adjectives take `-an` (`-eyan` after vowels; no `-in-` infix). Indefinite `-êk` becomes **`-êkê`** in object/prepositional positions and inside `ame/bêro + infinitive` frames (`perwerdeyêkê ... ame dayene`).
+     - **Agreement:** Plural oblique adjectives take `-an` (`-eyan` after vowels; no `-in-` infix). `-êko/-êka` stands before a bare adjective (`kursêko bêpere`) and `-êkê` before a possessor or complement (`ziwanêkê bêdewlet`); indefinite `-êk` becomes **`-êkê`** in object/prepositional positions and inside `ame/bêro + infinitive` frames (`perwerdeyêkê ... ame dayene`).
   9. **Coordinated Lists (`X, Y û Z`):** Only the **final** item takes case/ezafe/shared-modifier/agreement suffixes (`Şarê Dêrsim û Erzinganî`, `tarîx û kulturê cazî`, `akademîk, sosyal û psîkolojîkî`).
 - **Frequently Misguessed Genders:**
   - **Masculine (`n`):** `kultur, edebîyat, medenîyet, mucadele, armanc, hêz, eleqe, gîtar, rîtm, dans, studyo, ber, fon, jurî, kurs, hal, depo, mescîd, fuar, erd, şodir, averşîyayîş, kategori, binge`.
@@ -133,7 +133,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 
 ## 7. Numerals & Adpositions
 - **Cardinals:** `1 yew, 2 di, 3 hîrê, 4 çar, 5 panc, 6 şeş, 7 hewt, 8 heşt, 9 new, 10 des, 11 yewendes, 12 diwês, 13 hîrês, 14 çarês, 15 pancês, 16 şîyês, 17 hewtês, 18 heştês, 19 newês, 20 vîst, 30 hîris, 40 çewres, 50 pancas, 60 şeştî, 70 hewtay, 80 heştay, 90 neway, 100 se, 1000 hezar`. Join components with separate `û` (`vîst û panc`).
-- **Ordinals:** `-in / -ine` (*yewin, dîyin, çarin* — never `-în`). Nouns after numbers >1 are plural (`hîrê rojî`, `bi 64 serran` — no `ra`).
+- **Ordinals:** `-in / -ine` (*verên (first), dîyin, hîrêyin, çarin, pancin* — never `-în`; with a figure `16.` or `ê 16.`). Nouns after numbers >1 are plural (`hîrê rojî`, `bi 64 serran` — no `ra`).
 - **Adposition Order:** Prepositions (`bi, bê, se/sey, pê, ver bi`) precede; postpositions (`ra, rê, r’, de, der, ser o, ro, ya, a, reyde`) follow the oblique noun (`meqaleyan ra cîya`, ✗ `ra meqaleyan cîya`). In translation practice, avoid `di X de`; use plain **`X de`**. Never stack `bi` + `ra` or `seba` + `rê`.
 
 ---
@@ -147,7 +147,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
     - Perfect: M `-o`, F `-a`, PL `-ê`. Pluperfect: `-bîyo / -bîya / -bîyê`.
   - **No `-o` Participle as Finite Verb in Single-Event Narrative Past:** Use preterite (`kerd, da, va`), not `kerdo/dayo`. Use `-o` only for experiential perfect (`ta nika nêeşnawito`, with ergative subject!) or inside `ame + infinitive`.
 - **Future & Subjunctive (`do`, `wa`, `eke`, `ganî`, `eşkeno`):** Subject is always **direct** (no ergativity!). Form: `bi-` + future stem + person ending (neg. `nê-`, `bi-` drops).
-  - **Subjunctive endings:** 1SG `-a/-î`, **2SG `-e` (`bikere`, never `-î`!)**, 3SG `-o/-a`, **1PL `-ê` (`bikerê`, never `-îme`)**.
+  - **Subjunctive endings:** 1SG `-a`, **2SG `-e` or `-î` (`bikere`, `bikerî`)**, 3SG `-o/-a`, **1PL `-ê` or `-îme` (`bikerê`)**. `-î` is valid in the subjunctive, but there is no `-î` in the imperative.
   - Express "-able / future potential" with `eşkeno/ê + infinitive`; `her çiqas ... zî` takes **`me-`** negation.
 - **Imperative:** Direct (2SG/2PL) negation uses **`me-`** (`meke, mê, meşo`); indirect (`Wa` + 3SG/3PL) negation uses **`nê-`** (`Wa nêro, Wa nêşêro`).
 - **Passive Voice:**
@@ -174,7 +174,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 ## 10. Kurmancca Blacklist & Institutional/Colophon Terms
 
 ### 10.1. Kurmancca Interference (✗ Never Use → ✓ Use Kirmanckî)
-`bo → seba` | `pêşeroj → demo ameyox` | `şax → beş` | `mezin → gird` | `pirtûk → kitab` | `werzîş → spor` | `hebîyene → est bîyene` | `veguhastiş → res` | `lêkolîn → cigêrayîş` | `vê/vî → nê` | `guhdarî → goşdarî` | `tışt → çî` | `dîsa → reyna` | `engust → bêçik` | `nêrî/nihêrîn → ewnîyayene` | `labelê/lê → la` *(conj.)* | `di X de → X de` | `li tenişt → hetê X de` | `mijar → babet` | `cejn → roşan` | `nav → name` | `raz → sir` | `xamoşî → bêvengî` | `gelek → zaf` | `parastene → pawitene` | `rûniştene → ronîştene` | `bêheqî → bêpereyî` | `hevpar/hevbeş → hempar` | `pîşeyî → meslegî` (`meslegdaran`).
+`bo → seba` | `pêşeroj → demo ameyox` | `şax → beş` | `mezin → gird` | `pirtûk → kitab` | `werzîş → spor` | `hebîyene → est bîyene` | `veguhastiş → res` | `lêkolîn → cigêrayîş` | `vê/vî → nê` | `guhdarî → goşdarî` | `tışt → çî` | `dîsa → reyna` | `engust → bêçik` | `nêrî/nihêrîn → ewnîyayene` | `lê → la` *(conj.; `labelê`, `la`, `ne...ne` and verbal `bo` are Kirmanckî, not leakage)* | `di X de → X de` | `li tenişt → hetê X de` | `mijar → babet` | `cejn → roşan` | `nav → name` | `raz → sir` | `xamoşî → bêvengî` | `gelek → zaf` | `parastene → pawitene` | `rûniştene → ronîştene` | `bêheqî → bêpereyî` | `hevpar/hevbeş → hempar` | `pîşeyî → meslegî` (`meslegdaran`).
 
 ### 10.2. Institutional & Colophon Standards
 - **Municipal/Legal:** `Şaredarîya Şaristanê Girdî ya [City]`, `Serekê Şaredarîye / Hemşaredar, -e`, `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene`, `rewşa acîlan`, `neweşxane`, `haydarkerdiş` (notice), `agahdarkerdiş` (disclosure), `doneyê şexsî`, `xo qeyd kerdene`, `serepirodayîş` (`muracat`).
@@ -187,7 +187,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 2. **Pronouns:** Every 3rd-person pronoun checked for `xo` (clause subject) / `ey-aye` (other subject) / `ci` (dative only)?
 3. **Ezafe:** Right-to-left, modifier before adjective? Only last item inflected in `X, Y û Z`? Plural agreement (`-anê ... -an`) intact?
 4. **Proper Nouns & Gender:** `-o→-yî`, `-î→-yê`, `-a→bare` applied? (`kultur, edebîyat, hêz` M; `festîval, xebat` F).
-5. **Ergativity:** Oblique subject + object agreement in past transitive verbs? Direct subject in present/subjunctive?
+5. **Ergativity:** Oblique subject + object agreement in past transitive verbs (light-verb compounds such as `organîze kerd`, `dest pêkerd` stay uninflected)? Direct subject in present/subjunctive?
 6. **Verbs:** Preterite (not `-o` participle) for single-event past? Subjunctive 2SG `-e`, 1PL `-ê`? Verb-first order (`kerd berz`)?
 7. **Syntax:** Any 3+ `-ê/-yê/-îşê` stack rewritten with finite verbs? Postpositions after nouns?
 8. **Kurmancca:** Zero leaks from §10.1 (`bo, şax, mijar, gelek, parastene, di X de`)?

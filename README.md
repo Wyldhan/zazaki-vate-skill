@@ -101,6 +101,7 @@ Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 - **1.4.0 (current):** New `references/writing_guide.md` (rewrite method, case and ergative slips, names, gender, Turkish→Zazaki words, forms to replace); Kurmancî table extended (`ji`, `hev-`, `serok`, `daxuyanî`, ...); `PRON-MIN` check (`mi` → `min`); all Turkish text translated to English except the README usage sections; dictionary accepts `torr`, `tahlîl`, `resm`, `silam` and others; `mezin → gird`.
 - **1.3.0:** Sentence-level `scripts/sentence_check.py` (pronouns, ezafe stacks, postposition order, commas, Kurmancî words); Kurmancî table and `bo`, `labelê`, `la`, `ne...ne` decisions; consistency fixes across docs and data header.
 - **1.2.1:** Affix-aware `word_check.py` with `dialect` status and `--summary`; updated rules in `SKILL.md` and `references/`.
+- **1.0.1 (archive update):** `archive/v1.0.0/` now also holds the writing guide (§12) and the spelling, month, date and ordinal alignment fixes. The `v1.0.0` tag still points to the original release.
 - **1.0.0 (previous):** Initial release. Archived in `archive/v1.0.0/` and tagged `v1.0.0`.
 
 ## Sources & Acknowledgments
