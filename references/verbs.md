@@ -30,6 +30,8 @@ The source table is parsed in three ways:
 - **Transitive** (`kerdene, werdene, vatene, dîyene, wendene, nuştene, girewtene...`): in all past tenses (including the imperfect `-êne` and the experiential `-o`) the subject is **oblique** and the verb agrees with the object.
   - Simple (indefinite) past: M `∅` (*Mi nan werd*), F `-e` (*Mi saye werde*), PL `-î` (*Mi sayî werdî*).
   - Recent past: M `-o`, F `-a`, PL `-ê`. Remote past: `-bîyo / -bîya / -bîyê`.
+- Light-verb compounds usually stay uninflected, even with a feminine or plural object: `organîze kerd, zîyaret kerd, dewam kerd, pare kerd, protesto kerd, temaşe kerd, dest pêkerd`. The subject of `dest pêkerd` and `dewam kerd` is oblique (*Bernameyî dest pêkerd*).
+- In the present and subjunctive the subject is direct and a definite masculine **object** is oblique (*Ez kitabî wanena*).
 - **In a single-event narrative past the `-o` participle is not used as a finite verb**: use `kerd, da, va`, not `kerdo/dayo`. `-o` is used only in the experiential recent past (`ta nika nêeşnawito`, the subject is ergative!) or inside `ame + infinitive`.
 
 ### Future and subjunctive (`do`, `wa`, `eke`, `ganî`, `eşkeno`)

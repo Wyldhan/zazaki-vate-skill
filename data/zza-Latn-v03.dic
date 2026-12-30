@@ -258,7 +258,7 @@ adirtiranayîş/M po:noun_masc
 adirwekerdiş/M po:noun_masc
 adkerdiş/M! po:noun_masc al:ehdkerdiş
 adle/M! po:noun_masc al:elle
-adres/M! po:noun_masc al:adrese
+adres/F po:noun_fem
 adrese/F po:noun_fem
 ADSL-modem/M po:noun_masc
 adî/A po:adj
@@ -6895,7 +6895,7 @@ bulure/F! po:noun_fem al:bilûre
 bulurvan/A! po:adj al:bilûrvan
 bulurvane/A po:adj is:feminine
 bulvar/M! po:noun_masc al:bûlvar
-bulwar/M! po:noun_masc al:bûlvar
+bulwar/M po:noun_masc
 bulxir/M! po:noun_masc al:belxur
 bulxul/M po:noun_masc
 bulxur/M po:noun_masc
@@ -9406,7 +9406,7 @@ cenayet/M! po:noun_masc al:cînayet
 cenayîş/M po:noun_masc
 cenayîş/MX po:verb is:infinitive2_transitive_active lem:cenayene
 cenaza/F po:noun_fem
-cenaze/F! po:noun_fem al:cenaza
+cenaze/F po:noun_fem
 cenc/A! po:adj al:genc
 cence/A po:adj is:feminine
 cencenî/F! po:noun_fem al:gencênî
@@ -23989,7 +23989,7 @@ hêlkerdiş/M! po:noun_masc al:hilkerdiş
 hêluge/F po:noun_fem
 hêlun/F! po:noun_fem al:êlule
 hêlî/M! po:noun_masc al:helî
-hêlîn/M! po:noun_masc al:halîn
+hêlîn/M po:noun_masc
 hêlîsa/F! po:noun_fem al:helîsa
 hêlîyo-çal/M po:noun_masc
 hêlîyo-çol/M po:noun_masc
@@ -30318,7 +30318,7 @@ linci/F! po:noun_fem al:lince
 lincî/F! po:noun_fem al:lince
 lindan/M po:noun_masc
 lindon/M! po:noun_masc al:lindan
-ling/F! po:noun_fem al:linge
+ling/F po:noun_fem
 linga-estune/F po:noun_fem
 linga-nêrdîwane/F po:noun_fem
 linga-nêrdîwanî/F po:noun_fem
@@ -35879,7 +35879,7 @@ nesilîyayene/FX po:verb is:infinitive1 lem:nesilîyayene
 nesilîyayîş/M po:noun_masc
 nesilîyayîş/MX po:verb is:infinitive2 lem:nesilîyayene
 nesilîye/V po:verb is:present_stem_intransitive_active lem:nesilîyayene
-nesl/M! po:noun_masc al:nesle
+nesl/M po:noun_masc
 nesle/F po:noun_fem
 nesli/F! po:noun_fem al:nesil
 nesosyal/A po:adj
@@ -48123,7 +48123,7 @@ reset/M po:noun_masc
 resim/M po:noun_masc
 resimê-dêsî/M po:noun_masc
 resimê-dîwarî/M po:noun_masc
-resm/M! po:noun_masc al:resim
+resm/M po:noun_masc
 resmî/A po:adj
 resmîye/A po:adj is:feminine
 resmîyet/A po:adj
@@ -51984,7 +51984,7 @@ sikîyayîş/MX po:verb is:infinitive2 lem:sikîyayene
 sikîye/V po:verb is:present_stem_intransitive_active lem:sikîyayene
 sikûcî/F! po:noun_fem al:eskije
 sil/M po:noun_masc
-silam/M! po:noun_masc al:selam
+silam/M po:noun_masc
 silamet/A po:adj
 silamunaleykum/R! po:x al:selamuneleykum
 silamûeleykum/R! po:x al:selamuneleykum
@@ -53780,7 +53780,7 @@ tahle/A po:adj is:feminine
 tahleki/F! po:noun_fem al:tehlîyike
 tahlê/F! po:noun_fem al:talîye
 tahlî/F! po:noun_fem al:talîye
-tahlîl/M! po:noun_masc al:tehlîl
+tahlîl/M po:noun_masc
 tahlîyiki/F! po:noun_fem al:tehlîyike
 tahlûke/M! po:noun_masc al:tehluke
 tahlûkeyin/R! po:x al:tehlukeyin
@@ -56833,7 +56833,7 @@ torne/F po:noun_fem
 tornevîda/F! po:noun_fem al:tornavîda
 tornevîde/F! po:noun_fem al:tornavîda
 torni/F! po:noun_fem al:torne
-torr/F! po:noun_fem al:torre
+torr/F po:noun_fem
 torra-awa-varanî/F po:noun_fem
 torra-awa-şilîye/F po:noun_fem
 torra-gendawe/F po:noun_fem
@@ -68673,7 +68673,7 @@ z’/R! po:adv al:zî
 çekroşîye/F po:noun_fem
 çektar/A! po:adj al:çekdar
 çektare/A po:adj is:feminine
-çeku/M! po:noun_masc al:çekuye
+çeku/F po:noun_fem
 çekule/M po:noun_masc
 çekur/M po:noun_masc
 çekurr/M! po:noun_masc al:çekur
@@ -72207,7 +72207,7 @@ z’/R! po:adv al:zî
 şekirin/A! po:adj al:şekerin
 şekirine/A po:adj is:feminine
 şekkotiş/M! po:noun_masc al:şakkewtiş
-şekl/M! po:noun_masc al:şekil
+şekl/M po:noun_masc
 şekoke/F po:noun_fem
 şekokêre/F po:noun_fem
 şekwarîştiş/M! po:noun_masc al:şakweriştiş

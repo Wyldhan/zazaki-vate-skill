@@ -18,9 +18,9 @@ Notation: `✓` correct, `✗` wrong.
 ## 2. Capitalization, dates, punctuation
 
 ### Written in lowercase
-- Days: `şeme, yewşeme, dişeme, sêşeme, çarşeme, panşeme, îne`.
+- Days: `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme, îne`.
 - Seasons: `wisar, hamnan, payîz, zimistan`.
-- Months: only `çele` is masculine (n); the other eleven months are feminine (m): `sibate/gucige, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, oktobre, teşrîne, kanûne`.
+- Months: only `çele` is masculine (n); the other eleven months are feminine (m): `sibate, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, teşrîna verêne, teşrîna peyêne, kanûne` (✗ `oktobre`, `teşrîne`).
 - Language names are grammatically feminine: `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).
 - Religion, denomination, nationality, and ethnonyms ending in `-ij`: `muslumanîye, elewîyîye, kurd, tirk, dêrsimij, çewlîgij`.
 - Directions on their own are lowercase (`vakurê rojhelatî`); uppercase if part of a region name (`Kurdîstanê Başûrî`).
@@ -30,10 +30,10 @@ Notation: `✓` correct, `✗` wrong.
 - Proper names, continents, countries, cities and districts (local form): `Çewlîg, Dêrsim, Xarpêt, Dîyarbekir, Sêwregi, Gimgim`.
 - Geographical features: `Koyê Munzurî`.
 - Institutions: `Enstîtuyê Kurdî yê Parîsî` (the connectors `yê/ya/û` stay lowercase).
-- Foreign names in Latin letters are kept as they are (`Shakespeare`); Cyrillic, Arabic and Persian names are rendered by sound (`Îbnî Xeldûn, Gorbaçov`).
+- Foreign names in Latin letters are kept as they are (`René Descartes, William Shakespeare`); Cyrillic, Arabic and Persian names are rendered by sound (`Îbnî Xeldûn, Gorbaçov`). Turkish names lose the Turkish letters: `ü→u, ö→o, ğ→g, ı→i`, Turkish `i→î` (`Göktaş→Goktaş, Demir→Demîr, Sayın→Sayin, Yağız→Yagiz`).
 
 ### Dates and times
-- ✓ `25ê aşma nîsane`, `1ê gulane`, `03.04.1938` ✗ `25-ê`, `25’ê`, `1ê Gulane`, `13/4/1938`.
+- ✓ `5ê çeleyî 2026î`, `27ê sibate`, `1ê êlule de`, `03.04.1938` ✗ `25-ê`, `25’ê`, `1ê Gulane`, `13/4/1938`. Weekday in the oblique: `roja yewşemeyî`, `roja îneyî`.
 - In a prepositional phrase the day and year are in the directional case: `mabênê 26ê êlule û 4ê teşrîna verêne ya 2026î de`. In a standalone list line the year is bare: `15ê êlule – 4ê teşrîna verêne 2026`.
 - Time with a period: `08.30 de`.
 

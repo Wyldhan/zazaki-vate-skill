@@ -75,7 +75,7 @@ Abbreviations: M masculine, F feminine, PL plural, SG singular.
    - The modifier (a noun or proper name) comes before the adjective or the ordinal: `Mudirîya DİSKİ ya Pêroyî`, `Fuarê Kitaban yê Amedî yê 10.î`, `rewşa X a peyêne`. The city name comes last with `ya X`: `Şaredarîya Şaristanê Pîlî ya Amedî`.
    - Shared possessor and shared adjective: added at the end of the list with two separate `yê` connectors (`... yê warî yê girîngan`). Quantifiers (`hîna vêşî, pêro`) come before the phrase.
    - Heading exception: in section and table headings a simple `-ê` ezafe is enough (`Atolyeyê Çandamedî`).
-   - Agreement: oblique plural adjectives take `-an` (after a vowel `-eyan`; there is no `-in-` infix). The indefinite `-êk` becomes **`-êkê`** in object or postposition position and in `ame/bêro + infinitive` constructions (*perwerdeyêkê ... ame dayene*).
+   - Agreement: oblique plural adjectives take `-an` (after a vowel `-eyan`; there is no `-in-` infix). `-êko / -êka` stands before a bare adjective (`kursêko bêpere`, `cuyêka azade`) and `-êkê` before a possessor or complement (`ziwanêkê bêdewlet`). The indefinite `-êk` becomes **`-êkê`** in object or postposition position and in `ame/bêro + infinitive` constructions (*perwerdeyêkê ... ame dayene*).
 9. **Ordered lists (`X, Y û Z`)**: only the last item takes the case, ezafe, shared modifier and agreement suffix (`Şarê Dêrsim û Erzinganî`, `tarîx û kulturê cazî`, `akademîk, sosyal û psîkolojîkî`).
 
 ### Nouns whose gender is often guessed wrongly
@@ -85,7 +85,7 @@ Abbreviations: M masculine, F feminine, PL plural, SG singular.
 ## 4. Numerals and postpositions
 
 - Cardinal numbers: `1 yew, 2 di, 3 hîrê, 4 çar, 5 panc, 6 şeş, 7 hewt, 8 heşt, 9 new, 10 des, 11 yewendes, 12 diwês, 13 hîrês, 14 çarês, 15 pancês, 16 şîyês, 17 hewtês, 18 heştês, 19 newês, 20 vîst, 30 hîris, 40 çewres, 50 pancas, 60 şeştî, 70 hewtay, 80 heştay, 90 neway, 100 se, 1000 hezar`. Components are joined with a separate `û`: `vîst û panc`.
-- Ordinal numbers: `-in / -ine` (*yewin, dîyin, çarin*; never `-în`). After numbers greater than 1 the noun is plural (`hîrê rojî`, `bi 64 serran`, no `ra`).
+- Ordinal numbers: `-in / -ine` (*verên (first), dîyin, hîrêyin, çarin, pancin*; never `-în`). Written with a figure as `16.` or `ê 16.`. After numbers greater than 1 the noun is plural (`hîrê rojî`, `bi 64 serran`, no `ra`).
 - Adposition order: prefixed prepositions (`bi, bê, se/sey, pê, ver bi`) come before; suffix-like postpositions (`ra, rê, r’, de, der, ser o, ro, ya, a, reyde`) come after the oblique noun (`meqaleyan ra cîya`, ✗ `ra meqaleyan cîya`).
 - In translation practice use `X de` instead of `di X de`.
 - `bi` + `ra` or `seba` + `rê` do not occur side by side.
