@@ -72,7 +72,7 @@ Abbreviations: M masculine, F feminine, PL plural, SG singular.
 7. Lexical `-e → -a/-eya/-eyê`: `taxe→taxa`, `Tirkîye→Tirkîya`, `atolye→atolyeya`, `tebeqe→tebeqeya`, `roj→roja`, `mucadele→mucadeleya`. But `numre→numreyê`, `maye→maye` (bare). `-olojî` takes no suffix at the end of a chain (`Zanîstê Etnomuzîkolojî`).
 8. **Order of a multi-level ezafe**:
    - A single block from right to left (no hyphen in the middle).
-   - The modifier (a noun or proper name) comes before the adjective or the ordinal: `Mudirîya DİSKİ ya Pêroyî`, `Fuarê Kitaban yê Amedî yê 10.î`, `rewşa X a peyêne`. The city name comes last with `ya X`: `Şaredarîya Şaristanê Pîlî ya Amedî`.
+   - The modifier (a noun or proper name) comes before the adjective or the ordinal: `Mudirîya DİSKİ ya Pêroyî`, `Fuarê Kitaban yê Amedî yê 10.î`, `rewşa X a peyêne`. The city name comes last with `ya X`: `Şaredarîya Şaristanê Girdî ya Amedî`.
    - Shared possessor and shared adjective: added at the end of the list with two separate `yê` connectors (`... yê warî yê girîngan`). Quantifiers (`hîna vêşî, pêro`) come before the phrase.
    - Heading exception: in section and table headings a simple `-ê` ezafe is enough (`Atolyeyê Çandamedî`).
    - Agreement: oblique plural adjectives take `-an` (after a vowel `-eyan`; there is no `-in-` infix). `-êko / -êka` stands before a bare adjective (`kursêko bêpere`, `cuyêka azade`) and `-êkê` before a possessor or complement (`ziwanêkê bêdewlet`). The indefinite `-êk` becomes **`-êkê`** in object or postposition position and in `ame/bêro + infinitive` constructions (*perwerdeyêkê ... ame dayene*).
