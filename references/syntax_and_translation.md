@@ -2,6 +2,8 @@
 
 ## 1. Syntax and translation strategies
 
+For the full method (rewrite instead of translating word for word), the grammar slips to check, names, gender and Turkish→Zazaki word lists, read `references/writing_guide.md`.
+
 - **Avoid nominalization stacks.** Turn Turkish `-me/-ma/-iş/-dığı` nominalization stacks into finite clauses and link them with `ke / û / seba ke`. Rewrite any sentence with three or more consecutive `-ê/-yê/-îşê` nouns. (Narrow exception: a short purpose phrase `seba wereardişê X`.)
 - **Patterns:** `îmkan dano ke...`, `ma pê şa benê ke [finite clause]`, `hetê X (ra)` (passive agent), `X reyde ... hempar`, `derheqê X de`, `serê de pêro`, `ca nêdîyeno`, `X reyde têhet de bîyene`.
 - **Clause placement:**
@@ -46,12 +48,43 @@ When Kurmancî lexical leakage is detected, suggest the standard equivalent.
 | `bêheqî` | `bêpereyî` |
 | `hevpar / hevbeş` | `hempar` |
 | `pîşeyî` | `meslegî` (`meslegdaran`) |
+| `ji` | `ra` |
+| `hevkarî` | `hemkarî` |
+| `hevserok` | `hemserek` |
+| `hevşaredar` | `hemşaredar` |
+| `wekhevî` | `seypêyî` |
+| `parastin` | `pawitiş` |
+| `berxwedan` | `xoverdayîş` |
+| `daxuyanî` | `beyanat / eşkerayî` |
+| `naverok` | `tedeyî` |
+| `pêşangeh` | `nawitgeh` |
+| `derhêner` | `rejîsor` |
+| `lîstikvan` | `kaybaz` |
+| `bijîşk` | `doktor` |
+| `tenduristî` | `weşî` |
+| `ewlehî` | `emnîyet` |
+| `serbixwe` | `xoser` |
+| `dilxwaz` | `zerrîwaz` |
+| `damezrênox` | `ronayox` |
+| `hespîtal` | `nêweşxane` |
+| `sedem` | `sebeb` |
+| `herweha` | `sewbîna` |
+| `silav` | `silam` |
+| `girav` | `girawe` |
+| `neh` | `new` |
+| `serok` | `serek` |
+| `serokatî` | `serekîye` |
+| `çike` | `çunke` |
+| `bi rêya` | `bi rayîrê` |
+| `rû bi rû` | `rî bi rî` |
+
+The entries from `ji` to `rû bi rû` come from `references/writing_guide.md` §9 (the teacher's corrections); that file wins if the two ever differ.
 
 Confirmed as Kirmanckî (not flagged): `labelê`, `la`, `ne...ne` and verbal `bo` (the `bîyene` subjunctive, e.g. `ro şima bo`). `bo` is leakage only as a preposition (Kurmancî "for").
 
 ## 3. Institutional and colophon terms
 
-- Municipal and legal: `Şaredarîya Şaristanê Pîlî ya [City]`, `Serokê Şaredarîye / Hemşaredar, -e` (mayor), `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`, child), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene` (to feel safe), `rewşa acîlan` (emergency), `neweşxane` (hospital), `haydarkerdiş` (notification), `agahdarkerdiş` (announcement), `doneyê şexsî` (personal data), `xo qeyd kerdene` (to register), `serepirodayîş` (application, Turkish `muracaat`).
+- Municipal and legal: `Şaredarîya Şaristanê Pîlî ya [City]`, `Serekê Şaredarîye / Hemşaredar, -e` (mayor), `Serekîya Dayîreyê ...` (`Komelkî, Weşîye, Çapemenîye`), `Mudirîya Beşê ...`, `Hetkarê Sekreterê Pêroyî`, `Merkezê Fuar û Kongreyan ê ...`, `gede` (`gedeyî`, child), `zarokîstan`, `asayîş / emnîyetî de hîs kerdene` (to feel safe), `rewşa acîlan` (emergency), `neweşxane` (hospital), `haydarkerdiş` (notification), `agahdarkerdiş` (announcement), `doneyê şexsî` (personal data), `xo qeyd kerdene` (to register), `serepirodayîş` (application, Turkish `muracaat`).
 - Colophon: `Nuştox` (author), `Açarnayox` (translator), `Îdarekarê Weşanî yê Pêroyî` (managing editor; ✗ `Serokedîtor`), `Nîgarkêş` (illustrator), `Redaksîyon` (editorial staff), `Amadekerdoxê Weşanî`, `Weşanayox` (publisher), `Numreyê Sertîfîkaya Weşanayoxî` (publisher certificate number), `Cayê Weşanî` (place of publication), `Mudirîya [INST] ya Pêroyî`, `Çapa Yewine / Dîyine` (first / second edition), `Adetê Çapî` (print run), `Pêro heqê xo parastî yê.` (all rights reserved), `Bê destûra nuştekî ya weşanayoxî, qet beşêkê nê kitabî nêeşkeno bêro vêşîkerdene, vilakerdene û weşanayene.` (no part of this book may be reproduced, distributed or published without the publisher's written permission).
 
 ## 4. Sentence-level check (`scripts/sentence_check.py`)
@@ -87,8 +120,8 @@ Rates on the KKV.txt corpus (127,477 sentences, `--review` on), per 1,000 senten
 | warn | `PUNCT-COMMA` | 20.7 |
 | warn | `PRON-FORM` | 1.3 |
 | warn | `SEM-SEBAKE` | 0.2 |
-| warn | `KURM-LEX` (not in dictionary) | 0.1 |
-| review | `KURM-LEX` (also in dictionary) | 13.7 |
+| warn | `KURM-LEX` (not in dictionary) | 7.1 |
+| review | `KURM-LEX` (also in dictionary) | 5.7 |
 | review | `PRON-EY` | 34.4 |
 | review | `EZ-STACK` | 7.9 |
 | review | `PRON-CI` | 6.1 |

@@ -1,7 +1,7 @@
 ---
 name: zazaki-kirmancki-vate
 version: "1.3.0"
-description: Kirmanckî (Zazakî) spell checking, grammar checking, and translation from Turkish or English into Zazaki. Based on the Vate standard (Version 1); uses a verb database and dictionary scripts for irregular and inflected verbs. Triggers on Zazaki, Kirmanckî, Zazakî, Vate standard, Kirmanckî proofreading, Zazaki translation, verb conjugation (Turkish keywords - Zazaca, Kırmancca, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi).
+description: Kirmanckî (Zazakî) spell checking, grammar checking, and translation from Turkish or English into Zazaki. Based on the Vate standard (Version 1); uses a verb database and dictionary scripts for irregular and inflected verbs. Triggers on Zazaki, writing Zazaki (nustis, açarne, newe ra binuse), Kirmanckî, Zazakî, Vate standard, Kirmanckî proofreading, Zazaki translation, verb conjugation (Turkish keywords - Zazaca, Kırmancca, Vate standardı, Kirmanckî yazım, Zazaki çeviri, fiil çekimi).
 ---
 
 # Kirmanckî (Zazakî) Vate standard
@@ -10,7 +10,7 @@ This skill proofreads and translates Kirmanckî texts according to the Vate stan
 
 - **Profile:** `zza-Latn-v03-vate`. Dialect-specific suffixes have been removed. If you see a dialect form in the user's text, flag it; verify the standard equivalent against the dictionary, and ask if you do not know it.
 - **Notation:** `✓ correct | ✗ wrong`
-- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), Deniz Gündüz *Dil Dersleri*, translation-editing rules.
+- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), Deniz Gündüz *Dil Dersleri*, translation-editing rules, and the writing guide in `references/writing_guide.md` (a Zazaki teacher's corrections). Thanks to Deniz Gündüz and Mehmet Ölmez.
 
 ## 1. Quick rules (apply in every reply)
 
@@ -59,6 +59,7 @@ Do not load large databases into the context. Run the query scripts and use only
 | `references/morphology.md` | Suffixes, pronouns, noun inflection, ezafe, gender, numerals, postpositions |
 | `references/verbs.md` | Verb inflection, ergativity, subjunctive and imperative, passive, idioms |
 | `references/syntax_and_translation.md` | Translation strategy, Kurmancî vocabulary, colophon and institution terms |
+| `references/writing_guide.md` | Writing, translating or editing a Zazaki text: rewrite method, case and ergative slips, names, gender, Turkish→Zazaki words, forms to replace, "sounding like a person". Wins over other files where they differ |
 
 ## 4. Proofreading workflow
 
@@ -69,6 +70,8 @@ Do not load large databases into the context. Run the query scripts and use only
 5. Give corrections **only** as the changed sentences. Do not rewrite the whole text.
 
 ## 5. Translation workflow
+
+0. Read `references/writing_guide.md` first: do not translate word for word, rewrite the content as a Zazaki writer would tell it. Mark unsure, coined and Turkish-rooted words in **bold**.
 
 1. Examine the source sentence for noun-verb stacks and passive constructions.
 2. Choose the verbs from the paradigm; make the ergative subject and the object agreement correct.

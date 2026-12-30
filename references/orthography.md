@@ -42,7 +42,7 @@ Notation: `✓` correct, `✗` wrong.
 - Used only in the inflectional suffix of uppercase abbreviations and in elision (`PDK’î, IMF’î`, `uca r’ o`). No periods in abbreviations (`ûêb, ûsn, ÎV, PDK`).
 
 ### Comma ban
-No comma is placed before or after: `ke, û, la, labelê, hem...hem, yan...yan, ne...ne, çiqas...hende, ge...ge`. Also not in serial verbs (`Da piro şi.`).
+No comma is placed before or after: `ke, û, la, labelê, hem...hem, yan...yan, ne...ne, çiqas...hende, ge...ge`. Also not in serial verbs (`Da piro şi.`). One comma stays: the one that closes a relative `ke` clause before the main verb (*Kerrayê ke kewtbî awe, wedartî.*). "because" is `çunke`.
 Exceptions: the `hende ... ke,` result clause and parenthetical `ke` clauses.
 
 ## 3. Word boundaries

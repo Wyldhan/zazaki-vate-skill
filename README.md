@@ -7,7 +7,7 @@ A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazak
 | Path | Contents |
 |---|---|
 | `SKILL.md` | Skill entry point (core rules) |
-| `references/` | Detailed rules: orthography, morphology, verbs, syntax and translation |
+| `references/` | Detailed rules: orthography, morphology, verbs, syntax and translation, writing guide |
 | `scripts/verb_lookup.py` | Verb lemma or inflected-form lookup (JSON output) |
 | `scripts/word_check.py` | Word check against the Vate dictionary and affix file |
 | `scripts/sentence_check.py` | Sentence-level check: pronouns, ezafe stacks, postposition order, commas, Kurmancî words |
@@ -105,7 +105,8 @@ Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 ## Sources & Acknowledgments
 
 - **Primary orthographic reference:** *Rastnuştişê Kirmanckî (Zazakî)*, prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005).
-- **Special thanks:** **Deniz Gündüz** for *Türkçe Açıklamalı Kürtçe Kırmancca/Zazaca Dil Dersleri* (*Weşanxaneyê Vateyî*), which shaped the grammatical, morphological and syntactic rules.
+- **Special thanks:** **Deniz Gündüz** and **Mehmet Ölmez**. Gündüz's *Türkçe Açıklamalı Kürtçe Kırmancca/Zazaca Dil Dersleri* (*Weşanxaneyê Vateyî*) shaped the grammatical, morphological and syntactic rules.
+- **Writing guide:** `references/writing_guide.md` comes from the `zazaki-nustis` skill, the working rules of a Zazaki teacher and translator collected from his corrections.
 - **Data:** `.aff` and `.dic` derive from [KurdishHunspell](https://github.com/sinaahmadi/KurdishHunspell) (Veysel Yıldızhan & Sina Ahmadi).
 
 ## License
