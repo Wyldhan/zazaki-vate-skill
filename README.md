@@ -105,7 +105,7 @@ Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 ## Sources & Acknowledgments
 
 - **Primary orthographic reference:** *Rastnuştişê Kirmanckî (Zazakî)*, prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005).
-- **Special thanks:** **Deniz Gündüz** and **Mehmet Ölmez**. Gündüz's *Türkçe Açıklamalı Kürtçe Kırmancca/Zazaca Dil Dersleri* (*Weşanxaneyê Vateyî*) shaped the grammatical, morphological and syntactic rules.
+- **Special thanks:** **Deniz Gündüz** and **Mehmet Ölmez**.
 - **Writing guide:** `references/writing_guide.md` comes from the `zazaki-nustis` skill, the working rules of a Zazaki teacher and translator collected from his corrections.
 - **Data:** `.aff` and `.dic` derive from [KurdishHunspell](https://github.com/sinaahmadi/KurdishHunspell) (Veysel Yıldızhan & Sina Ahmadi).
 

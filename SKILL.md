@@ -10,7 +10,7 @@ This skill proofreads and translates Kirmanckî texts according to the Vate stan
 
 - **Profile:** `zza-Latn-v03-vate`. Dialect-specific suffixes have been removed. If you see a dialect form in the user's text, flag it; verify the standard equivalent against the dictionary, and ask if you do not know it.
 - **Notation:** `✓ correct | ✗ wrong`
-- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), Deniz Gündüz *Dil Dersleri*, translation-editing rules, and the writing guide in `references/writing_guide.md` (a Zazaki teacher's corrections). Thanks to Deniz Gündüz and Mehmet Ölmez.
+- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), translation-editing rules, and the writing guide in `references/writing_guide.md` (a Zazaki teacher's corrections). Thanks to Deniz Gündüz and Mehmet Ölmez.
 
 ## 1. Quick rules (apply in every reply)
 
