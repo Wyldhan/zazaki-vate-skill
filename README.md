@@ -12,28 +12,31 @@ A model-agnostic skill for proofreading and translating into **Kirmanckî (Zazak
 | `scripts/word_check.py` | Word check against the Vate dictionary and affix file |
 | `scripts/sentence_check.py` | Sentence-level check: pronouns, ezafe stacks, postposition order, commas, Kurmancî words |
 | `data/` | Runtime data: verb database (`verbs.json`), Vate affix profile (`zza-Latn-v03-vate.aff`, profile `zza-Latn-v03-vate`), dictionary (`zza-Latn-v03.dic`) |
-| `archive/` | Previous versions. `archive/v1.0.0/` keeps its original MIT notice; the current license is CC BY-SA 4.0 (see [License](#license)) |
+| `archive/v1.0.0/` | The **Lite** edition (single `SKILL.md`, no scripts). The folder name is historical so that old links keep working; its README keeps the original MIT notice, the repository license is CC BY-SA 4.0 (see [License](#license)) |
 
-## Which version to use
+## Which edition to use
 
-| Situation | Use | Why |
+There is one skill (version 1.4.0) in two editions with the same rules. Pick by how you use it:
+
+| | **Lite** | **Full** |
 |---|---|---|
-| Quick proofreading or translation in any chat LLM, no setup | v1.0.0 (`archive/v1.0.0/SKILL.md`) | Single file, paste the raw link, no code execution needed |
-| Verb paradigm lookups (exact forms, slots) | v1.4.0 (`scripts/verb_lookup.py`) | Exact forms from the database instead of model recall |
-| Checking long texts or many words | v1.4.0 (`scripts/word_check.py --summary`) | Returns compact counts and problem lists, so the full word list does not have to be loaded into context |
-| Repeatable checks across documents | v1.4.0 | Same input gives the same output; results can be compared over time |
-| Environments with Python 3 and skill support | v1.4.0 | Full rule set plus data and scripts (standard library only) |
+| Files | one file: [`archive/v1.0.0/SKILL.md`](archive/v1.0.0/SKILL.md) | `SKILL.md` + `references/` + `scripts/` + `data/` |
+| Setup | none: give the raw link to any chat model | copy the folder into a skills directory (needs Python 3 for the scripts) |
+| Best for | quick proofreading or translation, any chat LLM, low token use | verb paradigm lookups, dictionary checks, long texts, repeatable checks |
+| Dictionary, verb database, sentence checker | no | yes |
 
-Türkçe özet: Hızlı ve kurulumsuz bir düzeltme ya da çeviri için sohbet modeline v1.0.0 bağlantısını ver. Fiil çekimi, uzun metin ya da tekrarlanabilir kontroller için v1.3.0 kullan; betikler Python 3 gerektirir.
+The Lite file lives in `archive/v1.0.0/` only so that links shared earlier keep working; it is kept up to date with the Full edition.
+
+Türkçe özet: **Lite** = tek dosya, kurulum yok; ham bağlantıyı sohbet modeline ver (hızlı düzeltme ve çeviri için). **Full** = betikler, sözlük ve fiil veritabanı; fiil çekimi, uzun metin ya da tekrarlanabilir kontroller için (Python 3 gerekir). İkisi aynı sürümdür (1.4.0) ve aynı kuralları taşır.
 
 ## Usage
 
-### Option 1: Raw GitHub link (any chat LLM)
-Paste the raw URL of `SKILL.md` into your prompt or system instructions:
+### Lite: raw GitHub link (any chat LLM)
+Paste the raw URL of the Lite file into your prompt or system instructions:
 
-> *"Follow the rules in `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §6 checklist before answering."*
+> *"Follow the rules in `https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md` to proofread / translate the text below into Kirmanckî (Zazakî) according to the Vate standard, and run the §11 audit checklist before answering."*
 
-### Option 2: Agent skills / IDE integration
+### Full: agent skills / IDE integration
 Copy this folder into your project's skills directory (e.g., `.claude/skills/`, `.agent/skills/`).
 
 ### Scripts
@@ -48,12 +51,12 @@ echo "text" | python3 scripts/word_check.py --stdin --summary
 
 ### Türkçe kullanım
 
-**Seçenek 1: Ham GitHub bağlantısı (herhangi bir sohbet modeli)**
-`SKILL.md` dosyasının ham URL'sini istemine ya da sistem talimatlarına yapıştır:
+**Lite: ham GitHub bağlantısı (herhangi bir sohbet modeli)**
+Lite dosyasının ham URL'sini istemine ya da sistem talimatlarına yapıştır:
 
-> *"`https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/SKILL.md` dosyasındaki kurallara göre aşağıdaki metni Kirmanckî (Zazakî) Vate standardına uygun olarak redakte et / çevir ve yanıtlamadan önce §6 kontrol listesini uygula."*
+> *"`https://raw.githubusercontent.com/Wyldhan/zazaki-vate-skill/main/archive/v1.0.0/SKILL.md` dosyasındaki kurallara göre aşağıdaki metni Kirmanckî (Zazakî) Vate standardına uygun olarak redakte et / çevir ve yanıtlamadan önce §11 kontrol listesini uygula."*
 
-**Seçenek 2: Agent skill'leri / IDE entegrasyonu**
+**Full: agent skill'leri / IDE entegrasyonu**
 Bu klasörü projenin skill dizinine kopyala (ör. `.claude/skills/`, `.agent/skills/`).
 
 **Betikler**
@@ -98,11 +101,10 @@ Tested on *KKV.txt* (1,655,392 tokens, 127,477 sentences).
 
 ## Version history
 
-- **1.4.0 (current):** New `references/writing_guide.md` (rewrite method, case and ergative slips, names, gender, Turkish→Zazaki words, forms to replace); Kurmancî table extended (`ji`, `hev-`, `serok`, `daxuyanî`, ...); `PRON-MIN` check (`mi` → `min`); all Turkish text translated to English except the README usage sections; dictionary accepts `torr`, `tahlîl`, `resm`, `silam` and others; `mezin → gird`.
+- **1.4.0 (current):** New `references/writing_guide.md` (rewrite method, case and ergative slips, names, gender, Turkish→Zazaki words, forms to replace); Kurmancî table extended (`ji`, `hev-`, `serok`, `daxuyanî`, ...); `PRON-MIN` check (`mi` → `min`); all Turkish text translated to English except the README usage sections; dictionary accepts `torr`, `tahlîl`, `resm`, `silam` and others; `mezin → gird`. The Lite edition (single file) was brought to the same rules and now shares the version number.
 - **1.3.0:** Sentence-level `scripts/sentence_check.py` (pronouns, ezafe stacks, postposition order, commas, Kurmancî words); Kurmancî table and `bo`, `labelê`, `la`, `ne...ne` decisions; consistency fixes across docs and data header.
 - **1.2.1:** Affix-aware `word_check.py` with `dialect` status and `--summary`; updated rules in `SKILL.md` and `references/`.
-- **1.0.1 (archive update):** `archive/v1.0.0/` now also holds the writing guide (§12) and the spelling, month, date and ordinal alignment fixes. The `v1.0.0` tag still points to the original release.
-- **1.0.0 (previous):** Initial release. Archived in `archive/v1.0.0/` and tagged `v1.0.0`.
+- **1.0.0:** Initial release (single file). Tagged `v1.0.0`; the file now continues as the Lite edition.
 
 ## Sources & Acknowledgments
 

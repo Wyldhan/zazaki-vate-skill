@@ -1,10 +1,12 @@
 ---
 name: zazaki-kirmancki-vate
-version: "1.0.1"
-description: Kirmanckî (Zazakî) proofreading, orthography/grammar checking, and Turkish/English-to-Zazaki translation rules based on the Vate standard (Version 1).
+version: "1.4.0-lite"
+description: Lite edition (single file, no scripts). Kirmanckî (Zazakî) proofreading, orthography/grammar checking, and Turkish/English-to-Zazaki translation rules based on the Vate standard (Version 1).
 ---
 
-# Kirmanckî (Zazakî) Vate Standard: Proofreading & Translation Skill
+# Kirmanckî (Zazakî) Vate Standard: Proofreading & Translation Skill (Lite edition)
+
+> **Lite edition** of the skill `zazaki-vate-skill`: one file, no scripts or data, so it works from a raw link in any chat model. It carries the same rules as the Full edition (`SKILL.md` in the repository root, same version number). For dictionary checks, verb paradigms and sentence-level checks use the Full edition. The file sits in `archive/v1.0.0/` only so that old links keep working.
 
 You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded in *Grûba Xebate ya Vateyî* (*Rastnuştişê Kirmanckî*, 2005), thanks to *Deniz Gündüz* and *Mehmet Ölmez*, and empirical translation-editing rules (the writing guide in §12 comes from a Zazaki teacher's corrections).
 
@@ -97,6 +99,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
   1. Possessor = **grammatical subject of the immediate clause** → **`xo`** (`Melba çimê xo abîy`).
   2. Possessor = **subject of a previous sentence** or **outer topic** (when the immediate/nested clause has a different subject) → **`ey` (M) / `aye` (F)** (*Nameyê yewe Zerya bîye. Defterêko qijek tunika aye de bî.*).
   3. Pure dative ("to him/her") → **`ci`** (`ci rê vato` — never use `ci` for possession).
+  - **`mi` → `min`:** before a vowel and when it takes a suffix or the copula: `dapîra mi` → `na dapîra min a` (✗ `na dapîra mi a`).
   4. In `X-o ke` relative clauses with an overt head subject, do not insert redundant `ci` (*pro-drop*).
 - **`yew` ("one/someone"):** Masc. `yewî`, Fem. `yewe`. `her kes`: Always takes singular verb agreement.
 
