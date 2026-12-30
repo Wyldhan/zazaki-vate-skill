@@ -22,7 +22,7 @@ Copy `SKILL.md` into your project's skills directory (e.g., `.agent/skills/`, `.
 ## Sources & Acknowledgments
 
 - **Primary Orthographic Reference:** We benefited directly from ***Rastnuştişê Kirmanckî (Zazakî)*** prepared by **Grûba Xebate ya Vateyî** (*Weşanxaneyê Vateyî*, Istanbul, 2005) as our primary written standard.
-- **Special Thanks:** Heartfelt thanks to **Deniz Gündüz** and **Mehmet Ölmez** for sharing their invaluable translation experiences.
+- **Special Thanks:** Heartfelt thanks to **Deniz Gündüz**, **Mehmet Ölmez** and **Muzafer Xeylanij** for sharing their invaluable translation experiences.
 
 ## License
 

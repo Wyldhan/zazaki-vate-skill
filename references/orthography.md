@@ -18,7 +18,7 @@ Notation: `✓` correct, `✗` wrong.
 ## 2. Capitalization, dates, punctuation
 
 ### Written in lowercase
-- Days: `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme, îne`.
+- Days: `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme / panşeme, îne`.
 - Seasons: `wisar, hamnan, payîz, zimistan`.
 - Months: only `çele` is masculine (n); the other eleven months are feminine (m): `sibate, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, teşrîna verêne, teşrîna peyêne, kanûne` (✗ `oktobre`, `teşrîne`).
 - Language names are grammatically feminine: `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).

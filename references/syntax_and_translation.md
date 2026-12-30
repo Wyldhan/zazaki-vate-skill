@@ -77,8 +77,14 @@ When Kurmancî lexical leakage is detected, suggest the standard equivalent.
 | `çike` | `çunke` |
 | `bi rêya` | `bi rayîrê` |
 | `rû bi rû` | `rî bi rî` |
+| `parastiş` | `pawitiş` |
+| `lîstik` | `kay` |
+| `bikarardiş` | `xebitnayîş` |
+| `danasîn` | `daşinasnayîş` |
+| `balyoz` | `sersefîr` |
+| `ewlekarî` | `emnîyet` |
 
-The entries from `ji` to `rû bi rû` come from `references/writing_guide.md` §9 (the teacher's corrections); that file wins if the two ever differ.
+The entries from `ji` to `ewlekarî` come from `references/writing_guide.md` §9 (the teacher's corrections); that file wins if the two ever differ.
 
 Confirmed as Kirmanckî (not flagged): `labelê`, `la`, `ne...ne` and verbal `bo` (the `bîyene` subjunctive, e.g. `ro şima bo`). `bo` is leakage only as a preposition (Kurmancî "for").
 

@@ -8,7 +8,7 @@ description: Lite edition (single file, no scripts). Kirmanckî (Zazakî) proofr
 
 > **Lite edition** of the skill `zazaki-vate-skill`: one file, no scripts or data, so it works from a raw link in any chat model. It carries the same rules as the Full edition (`SKILL.md` in the repository root, same version number). For dictionary checks, verb paradigms and sentence-level checks use the Full edition. The file sits in `archive/v1.0.0/` only so that old links keep working.
 
-You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded in *Grûba Xebate ya Vateyî* (*Rastnuştişê Kirmanckî*, 2005), thanks to *Deniz Gündüz* and *Mehmet Ölmez*, and empirical translation-editing rules (the writing guide in §12 comes from a Zazaki teacher's corrections).
+You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded in *Grûba Xebate ya Vateyî* (*Rastnuştişê Kirmanckî*, 2005), thanks to *Deniz Gündüz*, *Mehmet Ölmez* and *Muzafer Xeylanij*, and empirical translation-editing rules (the writing guide in §12 comes from a Zazaki teacher's corrections).
 
 - **Core Principle:** Apply Vate's unified written standard (*ziwano nuştekî*), not a single local dialect. Where Vate explicitly permits dual forms (`zî/kî`, `-êko/-êde`, 2nd/3rd pl. `-ê/-î`), maintain intra-text consistency.
 - **Notation:** `✓ Correct | ✗ Incorrect`
@@ -51,7 +51,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 
 ## 3. Capitalization, Dates & Punctuation
 - **Lowercase:**
-  - **Days:** `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme, îne`.
+  - **Days:** `şeme, yewşeme, dişeme, sêşeme, çarşeme, pancşeme / panşeme, îne`.
   - **Seasons:** `wisar, hamnan, payîz, zimistan`.
   - **Months:** Only `çele` is **masculine (n)**; the other 11 are **feminine (m)**: `sibate, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, teşrîna verêne, teşrîna peyêne, kanûne` (✗ `oktobre`, `teşrîne`).
   - **Languages/Dialects (grammatically feminine!):** `kirmanckî, kurmanckî, kurdkî, tirkî` (✓ `Kurdkîya ey weş a`).
@@ -199,7 +199,7 @@ You are a **Kirmanckî (Zazakî) orthography checker and translator** grounded i
 
 ## 12. Writing, Translating & Editing Guide (zazaki-nustis rules)
 
-> Source: the `zazaki-nustis` skill. Where this section differs from §1–§11, this section wins (latest corrections). The scripts do not check most of these rules.
+> Source: the `zazaki-nustis` skill. Where this section differs from §1–§11, this section wins (latest corrections). The scripts of the Full edition do not check most of these rules.
 
 This section holds the working rules of a Zazaki teacher and translator who follows the Vate Working Group standard (Grûba Xebate ya Vateyî). The rules were collected from his corrections to hundreds of texts. Where two forms compete, the form given here is the one he settled on.
 
@@ -257,7 +257,7 @@ Quotations: keep the meaning and the speaker's order of ideas, write natural Zaz
 - Numbers: 2 hezar û 500; 4 hezar û 381; 1 mîlyar. Ordinals: verên, dîyin, hîrêyin, çarin, pancin; with a figure "16." or "ê 16.". Nine is **new**.
 - Dates: 5ê çeleyî 2026î, 27ê sibate, 1ê êlule de. Weekday in the oblique: roja yewşemeyî, roja îneyî.
 - Months (lowercase): çele, sibate, adare, nîsane, gulane, hezîrane, temmuze, tebaxe, êlule, teşrîna verêne, teşrîna peyêne, kanûne.
-- Days: dişeme, sêşeme, çarşeme, pancşeme, îne, şeme, yewşeme.
+- Days: dişeme, sêşeme, çarşeme, pancşeme / panşeme, îne, şeme, yewşeme.
 
 ### 12.4 Punctuation
 
@@ -351,20 +351,22 @@ Quotations: keep the meaning and the speaker's order of ideas, write natural Zaz
 
 ### 12.7 Noun gender
 
+`†` marks a word that is not in the local dictionary (checked 2026-12-29): verify it at ferheng.vate.com.tr before use, otherwise put it in bold. The gender tags in the local `.dic` are not always reliable (it tags `ders` and `festîval` masculine; the online Vate dictionary gives `derse` and `festîvale`, feminine).
+
 Check the Vate dictionary: (n) = nêrî, (m) = makî. Words settled by correction:
 
-- **Masculine:** perwerde, têkoşîn, îrade, wezîfe, hedef, dem, wext, hewte, rapor, proses, konferans, panel, tûrnuva, problem, pêşnîyaz, firsend, qanûn, meclîs, rejîm, şoriş, sîyaset, komel (society), komun, heyet, cemîyet, federasyon, însîyatîf, form, slogan, tarîx, mîras, nasname, edalet, huqûq, zulm, şîdet, nefret, eleqe, tecrube, hal, gaz, erdlerz, muebbet, depo, camî, goristan, kuçe, cade, bulwar, rojname, weşan, menu, muzîk, kok, pêl, hêlîn, xele, çok, kitabxane, hepisxane, şaristan, krîz, ajans, vatiş, vate, beyanat, tatbîqat, prêmîyer, dewr, serebûd, statu, çele, Îran, Iraq.
-- **Feminine:** dewlete, komele (association), rêxistin, komîte, festîval, park, salone, muze, otobuse, girawe, qesr, dosya, cenaze, beyraqe, adres, artêş, komar, nobete, mume, şîîr, kovare, grûbe, herême, game, roje, aşme, seserre, serrgêr, pers, babete, bale, mana, merhele, munaqeşe, ekonomî, çapemenî, hişyarî, çalakî, eşkerayî, rewşe, kede, xebere, hûmare, ders, dore, xete, goge, pencera, ling, çeku, quleya awe, kengula, komxebate, hewceyî, mêmandarî, tablo.
+- **Masculine:** perwerde, têkoşîn, îrade, wezîfe, hedef, dem, wext, hewte, rapor, proses, konferans, panel, tûrnuva†, problem, pêşnîyaz, firsend, qanûn, meclîs, rejîm, şoriş, sîyaset, komel (society), komun†, heyet, cemîyet, federasyon, însîyatîf, form, slogan, tarîx, mîras, nasname, edalet, huqûq, zulm, şîdet, nefret, eleqe, tecrube, hal, gaz, erdlerz, muebbet†, depo, camî, goristan, kuçe, cade, bulwar, rojname, weşan, menu†, muzîk, kok, pêl, hêlîn, xele, çok, kitabxane, hepisxane, şaristan, krîz, ajans, vatiş, vate, beyanat, tatbîqat†, prêmîyer†, dewr, serebûd†, statu, çele, Îran, Iraq†.
+- **Feminine:** dewlete, komele (association), rêxistin†, komîte, festîval, park, salone, muze, otobuse, girawe, qesr, dosya, cenaze, beyraqe, adres, artêş†, komar†, nobete, mume, şîîr, kovare, grûbe, herême, game, roje, aşme, seserre, serrgêr†, pers, babete, bale, mana, merhele, munaqeşe, ekonomî, çapemenî†, hişyarî, çalakî, eşkerayî, rewşe, kede, xebere, hûmare, ders, dore, xete, goge, pencera, ling, çeku, quleya awe, kengula, komxebate, hewceyî†, mêmandarî, tablo.
 
 ### 12.8 Words: Turkish → Zazaki
 
-- **People and society:** çocuk gede · genç ciwan, gençlik ciwanîye · kadın cinî · erkek camêrd · insan merdim · halk şar · yurttaş hemwelatî · kardeş(ler) wayûbira · atalarımız kalûpîranê ma · engelli astengdar · gönüllü zerrîwaz · bilim insanı zanyar · aydın roşnvîr · çalışan xebatkar · sporcu sporkar · oyuncu kaybaz · yönetmen rejîsor · seyirci temaşekerdox · öğrenci wendekar · öğretmen mamosta · büyükelçi sersefîr · avukat avûkat · doktor doktor.
-- **Institutions:** dernek komele · toplum komel · örgüt rêxistin · kurum dezgeh · birim yewîne · kurul heyet · birlik yewîye · devlet dewlete · hükümet hukmat · meclis meclîs · başkan serek · eş başkan hemserek · yardımcı hetkar · kurucu ronayox · sözcü vatox · bağımsız xoser · yerel herêmkî · kamu pêroyî, kamuoyu raya pêroyî · anayasa Qanûnê Esasî · hastane nêweşxane · okul mekteb / dibistan · yemekhane aşxane · mezarlık goristan · sergi nawitgeh · sahne sehne.
-- **Abstract:** destek piştîdayîş (piştî dayîş) · dayanışma piştîpêdayîş · iş birliği hemkarî · ortak hempar · eşit seypê, eşitlik seypêyî · barış aştî (haştî) · özgürlük azadî · mücadele têkoşîn · direniş xoverdayîş · irade îrade · kararlılık qerardarî · tutum hal û tepş · denge hemsengî · sorun problem · çözüm çareserî · gündem rojeve · açıklama beyanat / eşkerayî · çağrı vengdayîş · talep waştiş / taleb · öneri pêşnîyaz · şikâyet gazin · gözlem çimdarî · inceleme etud · denetim kontrol · içerik tedeyî · terim term · örnek nimûne · somut berçim / şênber · sürdürülebilir domdar · olağanüstü awarte · geleneksel tradîsyonî · köklü kokdar · kapsamlı hîra · güvenli biemnîyet, güvenlik emnîyet · önleyici vernîgirewtox · kalıcı menda · karamsar bêhêvî · onurlu birûmet · gururlu sereberz · vahşi hovane · zayıf qels.
-- **Actions:** kullanmak xebitnayîş · tanıtmak daşinasnayîş · geliştirmek aver berdiş · gelişmek aver şîyayîş · gerçekleştirmek ca ardiş · düzenlemek organîze kerdiş · yürütmek rayraberdiş · sürdürmek dewam kerdiş · başlamak dest pêkerdiş · bir araya gelmek ameyene têhet / pêser · görüşmek têkilî ronayîş · iletişime geçmek têkilî ronayîş · dile getirmek ardiş ziwan / vatiş · dikkat çekmek bale antiş X ser o · önem vermek muhîmîye dayîş · saygı göstermek hurmet kerdiş · anmak yad kerdiş · korumak pawitiş · yaşatmak gandar kerdiş · ulaştırmak resnayîş · birbirine bağlamak pê resnayîş · kaldırmak / gidermek hewanayîş · yıkmak rijnayîş · kazmak kendiş · ekmek ramitiş · dikmek ronayîş · ölçmek peymawitiş · değişmek bedilîyayîş, değiştirmek bedilnayîş · kirletmek lêmin kerdiş · kurumak ziwa bîyayîş · yetmemek qîm nêkerdiş / bes nêkerdiş · ertelemek taloq kerdiş · vazgeçmek fek verdayîş · uzlaşmak pê kerdiş · yenmek bin vistiş · kazanmak dest vistiş · uyanmak haya bîyayîş · binmek wenîştiş · öğrenmek musayîş / bander bîyayîş · yaşamını yitirmek cuya xo ra bîyayîş · müdahale etmek mudaxeleyê X kerdiş · gözaltına almak destbend kerdiş · tutuklamak tepîştiş.
-- **Things and nature:** su awe · içme suyu awa şimitişî · atık su awa lêmine · yağmur varan · kar vewre · sel laser · deprem erdlerz · yangın şewat · çevre cugeh · ada girawe · orman daristan · ağaç dare · çalı lem · meyve fêkî · sebze sewze · çiçek vilike · kök rîç · kuyu bîr · baraj awbend · boru borî · musluk çeşme · yol rayîr · kaldırım peyarayîr · kavşak çatrayîr · köprü pird · bina awanî · altyapı binawanî · ağ torr · harita xerîta · bayrak beyraqe · top goge · oyuncak kaykil · salıncak kengula · merdiven silimî · çelik polad · demir asin · tuz sole · saman simer · mutfak mitbax · yastık balişna · burun pirnike · parmak gişte · kemik este · tırnak nengu · karın pîze.
-- **Time and measure:** hafta hewte · bu yıl emser · geçen yıl par · yıl dönümü serrgêr · erken rewî · önce verê · eski (kişi/dönem) verên · eski (eşya) kehen · hemen cade · neredeyse hema-hema · yıllardır bi serran · onlarca bi desan · en az tewr kêmî · oran rêje · nesil az / nesl · yüz se · metrekare metrekare.
-- **Language work:** çeviri açarnayîş · çevirmen açarnayox · yazım rastnuştiş · sözlük ferheng · sözcük çeku · cümle cumle · başlık sernuşte · sayfa rîpel · yazı nuşte · masal sanike / estaneke · oyun (tiyatro) kay · söyleşi roportaj / qiseykerdiş · çalıştay komxebate · yazılım çîynerm · veri done.
+- **People and society:** çocuk gede · genç ciwan, gençlik ciwanîye · kadın cinî · erkek camêrd · insan merdim · halk şar · yurttaş hemwelatî · kardeş(ler) wayûbira† · atalarımız kalûpîranê† ma · engelli astengdar · gönüllü zerrîwaz · bilim insanı zanyar · aydın roşnvîr · çalışan xebatkar · sporcu sporkar · oyuncu kaybaz · yönetmen rejîsor · seyirci temaşekerdox · öğrenci wendekar · öğretmen mamosta · büyükelçi sersefîr · avukat avûkat · doktor doktor.
+- **Institutions:** dernek komele · toplum komel · örgüt rêxistin† · kurum dezgeh · birim yewîne · kurul heyet · birlik yewîye · devlet dewlete · hükümet hukmat · meclis meclîs · başkan serek · eş başkan hemserek · yardımcı hetkar · kurucu ronayox · sözcü vatox · bağımsız xoser · yerel herêmkî† · kamu pêroyî, kamuoyu raya pêroyî · anayasa Qanûnê Esasî · hastane nêweşxane · okul mekteb / dibistan† · yemekhane aşxane · mezarlık goristan · sergi nawitgeh · sahne sehne.
+- **Abstract:** destek piştîdayîş (piştî dayîş) · dayanışma piştîpêdayîş† · iş birliği hemkarî · ortak hempar · eşit seypê, eşitlik seypêyî · barış aştî (haştî) · özgürlük azadî · mücadele têkoşîn · direniş xoverdayîş · irade îrade · kararlılık qerardarî · tutum hal û tepş · denge hemsengî† · sorun problem · çözüm çareserî · gündem rojeve · açıklama beyanat / eşkerayî · çağrı vengdayîş · talep waştiş / taleb† · öneri pêşnîyaz · şikâyet gazin · gözlem çimdarî† · inceleme etud · denetim kontrol · içerik tedeyî · terim term · örnek nimûne · somut berçim† / şênber · sürdürülebilir domdar · olağanüstü awarte · geleneksel tradîsyonî · köklü kokdar · kapsamlı hîra · güvenli biemnîyet†, güvenlik emnîyet · önleyici vernîgirewtox† · kalıcı menda · karamsar bêhêvî · onurlu birûmet · gururlu sereberz · vahşi hovane† · zayıf qels.
+- **Actions:** kullanmak xebitnayîş · tanıtmak daşinasnayîş · geliştirmek aver berdiş · gelişmek aver şîyayîş · gerçekleştirmek ca ardiş · düzenlemek organîze kerdiş · yürütmek rayraberdiş† · sürdürmek dewam kerdiş · başlamak dest pêkerdiş · bir araya gelmek ameyene têhet / pêser · görüşmek têkilî ronayîş · iletişime geçmek têkilî ronayîş · dile getirmek ardiş ziwan / vatiş · dikkat çekmek bale antiş X ser o · önem vermek muhîmîye dayîş · saygı göstermek hurmet kerdiş · anmak yad kerdiş · korumak pawitiş · yaşatmak gandar kerdiş · ulaştırmak resnayîş · birbirine bağlamak pê resnayîş · kaldırmak / gidermek hewanayîş · yıkmak rijnayîş · kazmak kendiş · ekmek ramitiş · dikmek ronayîş · ölçmek peymawitiş · değişmek bedilîyayîş, değiştirmek bedilnayîş · kirletmek lêmin kerdiş · kurumak ziwa bîyayîş · yetmemek qîm nêkerdiş / bes nêkerdiş · ertelemek taloq kerdiş · vazgeçmek fek verdayîş · uzlaşmak pê kerdiş · yenmek bin vistiş · kazanmak dest vistiş · uyanmak haya bîyayîş · binmek wenîştiş · öğrenmek musayîş / bander bîyayîş · yaşamını yitirmek cuya xo ra bîyayîş · müdahale etmek mudaxeleyê X kerdiş · gözaltına almak destbend† kerdiş · tutuklamak tepîştiş.
+- **Things and nature:** su awe · içme suyu awa şimitişî · atık su awa lêmine · yağmur varan · kar vewre · sel laser · deprem erdlerz · yangın şewat · çevre cugeh · ada girawe · orman daristan · ağaç dare · çalı lem · meyve fêkî · sebze sewze · çiçek vilike · kök rîç · kuyu bîr · baraj awbend · boru borî · musluk çeşme · yol rayîr · kaldırım peyarayîr · kavşak çatrayîr · köprü pird · bina awanî · altyapı binawanî · ağ torr · harita xerîta · bayrak beyraqe · top goge · oyuncak kaykil · salıncak kengula · merdiven silimî · çelik polad · demir asin · tuz sole · saman simer · mutfak mitbax† · yastık balişna · burun pirnike · parmak gişte · kemik este · tırnak nengu · karın pîze.
+- **Time and measure:** hafta hewte · bu yıl emser · geçen yıl par · yıl dönümü serrgêr† · erken rewî · önce verê · eski (kişi/dönem) verên · eski (eşya) kehen · hemen cade · neredeyse hema-hema · yıllardır bi serran · onlarca bi desan · en az tewr kêmî · oran rêje · nesil az / nesl · yüz se · metrekare metrekare.
+- **Language work:** çeviri açarnayîş · çevirmen açarnayox · yazım rastnuştiş · sözlük ferheng · sözcük çeku · cümle cumle · başlık sernuşte · sayfa rîpel · yazı nuşte · masal sanike / estaneke · oyun (tiyatro) kay · söyleşi roportaj / qiseykerdiş · çalıştay komxebate · yazılım çîynerm† · veri done.
 
 ### 12.9 Not Zazaki: forms to replace
 
@@ -436,3 +438,50 @@ The reader must not be able to tell that a machine wrote the text. Before sendin
 7. Feminine -e dropped before the copula.
 8. Unsure and coined words are bold.
 9. The text reads as if a Zazaki speaker wrote it, with no line that mirrors the source sentence.
+
+### 12.12 Open questions (ask, do not decide silently)
+
+| Item | Evidence so far |
+|---|---|
+| `cemîyet`, `şîdet` | the gender list above says masculine, the local dictionary says feminine |
+| `qesr`, `tablo` | the gender list above says feminine, the local dictionary says masculine |
+| `wext`, `camî`, `kuçe`, `dewr` | the gender list above says masculine, the local dictionary has both genders |
+| `rejîm` | the gender list above says masculine, no noun record in the local dictionary |
+
+### 12.13 Checked against the online Vate dictionary (2026-12-29)
+
+`sözcük` çekuye, kelîme · `parmak` bêçike, engişte · `tırnak` nenûg (variant nengu) · `perşembe` panşeme (the guide has pancşeme; both accepted) · `resim` nîgar, resim (variant resm) · `selam` selom, silam, selam · `hastane` nêweşxane, xestexane · `başkan` serek · `ağ` torre (similar-words list) · `nesil` nesl, nesil, soy.
+
+---
+
+## 13. Decisions & Source Order
+
+- **Source order (when sources disagree):** (1) decisions recorded in this skill, including the corrections in §12 (the latest wins); (2) the Vate dictionary, ferheng.vate.com.tr; (3) Vate *Rastnuştişê Kirmanckî* and ferheng.vate.com.tr/rastnustis; (4) M. Malmîsanij's writings; (5) other Vate articles and the VAC corpus, for usage and regional forms only. If two of (2)–(4) disagree, show both and ask.
+- **1PL: prefer `-ê` over `-îme`** in our own texts (`Ma nêkenê`, `bikerê`); both are valid; do not flag `-îme` in someone else's text.
+- **"How are you?":** `Ti senîn î, weş î?` (M) · `Ti senîn a, weş a?` (F) · `Şima senîn ê?` ✗ `Ti senî yî?`.
+- **`vewre` (snow) is feminine:** ✓ `Vewre varaye.` / `Vewre varaya.` ✗ `Vewre vara.`
+- **Thursday:** `panşeme` and `pancşeme` are both accepted; keep one form through a text.
+- **Audit checklist, additional points:** 9. Noun before `de, ra, rê, reyde, ser o` in the oblique, and no postposition after a verb? 10. Feminine `-e` dropped before the copula? 11. Numbers, names and quotations match the source, no sentence mirrors it, unsure words in bold?
+
+---
+
+## 14. Regional Forms → Standard (recognise, do not adopt)
+
+Flag a regional form only when the text is meant to be in the standard; in a quoted folk text, a poem or a transcription it is not wrong.
+
+| Regional form | Standard | Region / source | Note |
+|---|---|---|---|
+| `-ûn` (plural oblique): `çimûn` | `-an`: `çiman` | Northern (Dêrsim area); poem *Embazûnî Mi Rî* (Xecê, 1992) | `word_check.py` marks `çimûn` as dialect → `çiman`; also in `morphology.md` (`-ûn, -on, -û, -o` → `-an`) |
+| `-ûnî` (plural ezafe): `embazûnî`, `çimûnî` | `-anê`: `embazanê`, `çimanê` | Same poem | The title in standard spelling would be *Embazanê Mi Rê* |
+| `rî` (dative postposition, "for/to") | `rê` | Same poem (title) | `rî` is also a separate dictionary word (face), so only flag it in the postposition slot |
+| `cîe` | `cê` | Palî; *Dormeyê Palî Ra Çend Îdyomî* (Xezala Şarikî, Vate 22, 2004), footnote 6 | Variant given in the article's own footnote |
+| `nîe` | `nê` | Same article | Variant given in the article |
+| `şehri` | `şarî` | Same article, footnote 16 | `word_check.py` also flags `şehri` as dialect |
+| `dada` | `dayê` | Same article, footnote 12 | `dada` exists in the dictionary as an analysable form; in the meaning "mother" use `dayê` |
+| `warzîn` | per article footnote 2: `hurzenê` | Same article | `hurzenê` not found by `word_check.py`; the dictionary suggests `warzene` for the stem. **Unresolved — check the dictionary before using.** |
+| `şono` (goes) | `şino` | Gimgim; *Budalayê Gimgimî* (Akman Gedîk) | Present stem of `şîyayene` is `şin-` |
+| `kuwno` (falls/enters) | `keweno` | Same story | Present stem of `kewtene` is `kewen-` |
+| `nêzanîme`, `bizanîme` | `nêzanenê`, `bizanê` | Same story | Contracted stem + `-îme`; our preference for 1PL is `-ê` (see `SKILL.md` §7) |
+| `budelayî` | `budalayî` (pl. of `budalaye`) | Same story | |
+
+Checked and found standard (do not flag): `mirena` (present stem of `merdene` is `miren-`).

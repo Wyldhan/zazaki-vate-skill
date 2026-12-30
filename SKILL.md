@@ -10,7 +10,7 @@ This skill proofreads and translates Kirmanckî texts according to the Vate stan
 
 - **Profile:** `zza-Latn-v03-vate`. Dialect-specific suffixes have been removed. If you see a dialect form in the user's text, flag it; verify the standard equivalent against the dictionary, and ask if you do not know it.
 - **Notation:** `✓ correct | ✗ wrong`
-- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), translation-editing rules, and the writing guide in `references/writing_guide.md` (a Zazaki teacher's corrections). Thanks to Deniz Gündüz and Mehmet Ölmez.
+- **Sources:** Vate *Rastnuştişê Kirmanckî* (2005), translation-editing rules, and the writing guide in `references/writing_guide.md` (a Zazaki teacher's corrections). Thanks to Deniz Gündüz, Mehmet Ölmez and Muzafer Xeylanij.
 
 ## 1. Quick rules (apply in every reply)
 
@@ -53,12 +53,15 @@ Do not load large databases into the context. Run the query scripts and use only
 
 ## 3. Reference files
 
+**Source order (when sources disagree):** (1) decisions recorded in this skill, including the corrections in `references/writing_guide.md` (the latest correction wins); (2) the Vate dictionary, ferheng.vate.com.tr (the local `.dic` is a snapshot and may lag behind it); (3) Vate *Rastnuştişê Kirmanckî* and ferheng.vate.com.tr/rastnustis; (4) M. Malmîsanij's writings, the first model of standard usage among authors; (5) other Vate magazine articles and the VAC corpus, for usage and regional forms only. If two of (2)–(4) disagree, show both and ask; do not choose silently. The standard is the basis; regional forms are recognised, not adopted (`references/dialects.md`).
+
 | File | When to read |
 |---|---|
 | `references/orthography.md` | Spelling, capitalization, dates, punctuation, word boundaries, compound verbs |
 | `references/morphology.md` | Suffixes, pronouns, noun inflection, ezafe, gender, numerals, postpositions |
 | `references/verbs.md` | Verb inflection, ergativity, subjunctive and imperative, passive, idioms |
 | `references/syntax_and_translation.md` | Translation strategy, Kurmancî vocabulary, colophon and institution terms |
+| `references/dialects.md` | Regional forms (Dêrsim, Palî, Gimgim …) with their standard equivalents, sources, and forms that look regional but are standard |
 | `references/writing_guide.md` | Writing, translating or editing a Zazaki text: rewrite method, case and ergative slips, names, gender, Turkish→Zazaki words, forms to replace, "sounding like a person". Wins over other files where they differ |
 
 ## 4. Proofreading workflow
@@ -88,6 +91,9 @@ Do not load large databases into the context. Run the query scripts and use only
 6. **Verbs:** No `-o` participle in a single-event past? In the subjunctive 2SG `-e` or `-î`, 1PL `-ê` or `-îme`? No `-î` in the imperative? Verb-initial order (`kerd berz`)?
 7. **Syntax:** Were stacks of three or more `-ê/-yê/-îşê` rewritten with a finite verb? Were connectors used in relative patterns?
 8. **Kurmancî:** None of the words from §2 left (`bo` when not a verb, `şax, mijar, gelek, parastene, di X de`)?
+9. **Postpositions:** Is the noun before `de, ra, rê, reyde, ser o` in the oblique, and does no postposition follow a verb?
+10. **Copula:** Was the feminine `-e` dropped before the copula (`cuya demokratîk a`)?
+11. **Facts and style:** Do all numbers, names and quotations match the source? Does no sentence mirror the source sentence? Are unsure and coined words in bold?
 
 ## 7. Decisions (for the Vate standard)
 
@@ -96,5 +102,9 @@ Do not load large databases into the context. Run the query scripts and use only
 - `-dar` (possession) is valid.
 - In the subjunctive `-î` is valid (`bikerî`, `bivînî`); there is no `-î` in the imperative. `-îme` stays. The rule is about the suffix; the stem is as in the dictionary.
 - `mekerdêne`: negative potential, the `me-` prefix without a circumflex.
+- **1PL: prefer `-ê` over `-îme`** in our own texts and translations (present and subjunctive): ✓ `Ma nêkenê`, `ma nêmusenê`, `bikerê` ✗ `nêkenîme`. Both are valid in the Vate standard; `-îme` is typical of the Dêrsim dialect. When proofreading someone else's text, do not flag `-îme`; mention the preference only if asked.
+- **"How are you?" uses `senîn`, not `senî`** (Vate dictionary, entry "Nasılsın, iyi misin"). ✓ `Ti senîn î, weş î?` (to a man) · `Ti senîn a, weş a?` (to a woman) · `Şima senîn ê?` (plural) ✗ `Ti senî yî?`. `senî` is the manner adverb with a verb (`Ti senî pîyê xo ra wina vanî?`). `word_check.py` accepts both words, so check this by hand.
+- **`vewre` (snow) is feminine; intransitive past verbs agree with it** (Vate dictionary, entry "kar"). `varayene`: preterite `vara` (M) / `varaye` (F) / `varayî` (PL); perfect `varayo` / `varaya` / `varayê`. ✓ `Vewre varaye.` (it snowed) · `Vewre varaya.` (it has snowed) ✗ `Vewre vara.` `verb_lookup.py` returns only the bare stem (`vara`); apply the gender agreement by hand.
+- **Thursday:** `panşeme` (Vate dictionary) and `pancşeme` (writing guide) are both accepted; keep one form through a text.
 
 The detailed decision log is not part of this repository; for the version history see the Version history section of `README.md`.
